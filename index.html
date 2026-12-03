@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cam_receipt — Resep Setingan & Manual Ringkas Kamera</title>
+<meta name="description" content="cam_receipt: kumpulan resep setingan kamera dan ringkasan buku manual. Camera setting recipes and distilled camera manuals, bilingual ID/EN.">
+<link rel="canonical" href="https://h4f1nd.github.io/cam_receipt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="cam_receipt — Resep Setingan & Manual Ringkas Kamera">
+<meta property="og:description" content="Resep setingan siap pakai dan ringkasan manual kamera. Ready-to-shoot recipes and camera manual digests. ID / EN.">
+<meta property="og:url" content="https://h4f1nd.github.io/cam_receipt/">
+<meta property="og:image" content="https://h4f1nd.github.io/cam_receipt/ricoh_gx100/images/gx100-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Google+Sans+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E1013;
+    --panel: #14181E;
+    --panel-2: #171C23;
+    --ink: #F4F5F7;
+    --ink-2: #D4D8DF;
+    --muted: #A4ABB6;
+    --line: #262B34;
+    --accent: #E24A33;
+    --accent-soft: #FF8E7A;
+    --blue: #56A8D8;
+    --blue-soft: #85C7ED;
+    --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'Google Sans Code', 'SFMono-Regular', Consolas, monospace;
+    --pad: clamp(20px, 5vw, 56px);
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16.5px;
+    line-height: 1.65;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(226, 74, 51, 0.14), transparent 62%),
+      radial-gradient(760px 500px at -10% 18%, rgba(86, 168, 216, 0.10), transparent 58%),
+      var(--bg);
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  ul, ol { list-style: none; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-soft);
+    outline-offset: 4px;
+  }
+
+  .skip {
+    position: absolute;
+    left: 16px;
+    top: -80px;
+    z-index: 100;
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .skip:focus { top: 16px; }
+
+  .wrap {
+    width: min(100%, var(--max));
+    margin: 0 auto;
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+
+  /* ---------- Header ---------- */
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: rgba(14, 16, 19, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .site-head .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 66px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .brand .dot { color: var(--accent); font-size: 22px; line-height: 0; }
+
+  .head-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 30px);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .head-nav a { transition: color 0.2s ease; }
+  .head-nav a:hover { color: var(--ink); }
+  .head-nav .nav-cta {
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 8px 13px;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .head-nav .nav-cta:hover {
+    border-color: var(--accent);
+    background: rgba(226, 74, 51, 0.10);
+  }
+
+  /* ---------- Shared type ---------- */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #F05A43; border-color: #F05A43; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--muted); background: rgba(255,255,255,0.03); }
+  .btn-sm { min-height: 42px; padding: 10px 17px; font-size: 11.5px; }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 3px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .text-link:hover { color: var(--ink); border-color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-top: clamp(58px, 9vw, 116px); padding-bottom: clamp(46px, 7vw, 82px); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.14fr 0.86fr;
+    gap: clamp(36px, 5.5vw, 76px);
+    align-items: end;
+  }
+
+  .hero h1 {
+    margin: 22px 0 26px;
+    font-family: var(--serif);
+    font-size: clamp(50px, 7vw, 94px);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-soft);
+  }
+  .hero h1 .thin { color: var(--ink-2); }
+
+  .hero-lede {
+    max-width: 53ch;
+    color: var(--muted);
+    font-size: clamp(15px, 1.25vw, 17px);
+    line-height: 1.72;
+  }
+  .hero-lede strong { color: var(--ink); font-weight: 600; }
+  .hero-lede .en {
+    display: block;
+    margin-top: 12px;
+    color: #8F97A3;
+    font-size: 0.94em;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    margin-top: 32px;
+  }
+
+  .hero-figure {
+    position: relative;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 10px;
+  }
+  .hero-figure::before,
+  .hero-figure::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 5px;
+    background-image: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 20px);
+    opacity: 0.9;
+  }
+  .hero-figure::before { top: -3px; }
+  .hero-figure::after { bottom: -3px; }
+  .hero-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .hero-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 4px 2px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-caption .accent { color: var(--accent-soft); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: clamp(46px, 6vw, 74px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stats > div {
+    padding: 22px clamp(14px, 2.4vw, 30px) 24px;
+    border-left: 1px solid var(--line);
+  }
+  .stats > div:first-child { border-left: 0; padding-left: 0; }
+  .stats dt {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.5vw, 44px);
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stats dd {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- Section heading ---------- */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    margin-bottom: 34px;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .section-head p {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* ---------- Catalogue ---------- */
+  .catalogue { padding-top: clamp(50px, 7vw, 88px); padding-bottom: clamp(50px, 7vw, 88px); }
+
+  .camera-card {
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .card-media {
+    position: relative;
+    display: block;
+    min-height: 100%;
+    background: #0A0C0F;
+    overflow: hidden;
+  }
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+  }
+  .card-media:hover img { transform: scale(1.025); }
+  .card-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 9px;
+    background: rgba(14, 16, 19, 0.82);
+    border: 1px solid rgba(244, 245, 247, 0.16);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    backdrop-filter: blur(6px);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(26px, 3.6vw, 48px);
+  }
+  .card-kicker {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-soft);
+  }
+  .card-body h3 {
+    margin: 14px 0 14px;
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .card-body h3 a { transition: color 0.2s ease; }
+  .card-body h3 a:hover { color: var(--accent-soft); }
+  .card-desc {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.68;
+    max-width: 46ch;
+  }
+  .card-desc .en {
+    display: block;
+    margin-top: 8px;
+    color: #8F97A3;
+    font-size: 0.94em;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 22px 0 26px;
+  }
+  .chips li {
+    border: 1px solid var(--line);
+    padding: 5px 9px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    background: rgba(255,255,255,0.015);
+  }
+
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .coming {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+    padding: 18px 20px;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .coming strong { color: var(--ink); font-weight: 600; }
+  .coming a { color: var(--accent-soft); }
+
+  /* ---------- How to ---------- */
+  .how { padding-top: clamp(30px, 4vw, 48px); padding-bottom: clamp(58px, 8vw, 96px); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  .steps li {
+    padding: 26px clamp(18px, 2.6vw, 34px) 8px 0;
+    border-right: 1px solid var(--line);
+  }
+  .steps li:last-child { border-right: 0; padding-right: 0; }
+  .steps li:not(:first-child) { padding-left: clamp(18px, 2.6vw, 34px); }
+  .step-num {
+    display: block;
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .steps h3 {
+    margin: 16px 0 10px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .steps p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .steps .en { display: block; margin-top: 6px; color: #8F97A3; font-size: 0.93em; }
+
+  /* ---------- Maintain ---------- */
+  .maintain {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(34px, 5vw, 70px);
+    align-items: start;
+    padding-top: clamp(46px, 6vw, 74px);
+    padding-bottom: clamp(64px, 8vw, 100px);
+    border-top: 1px solid var(--line);
+  }
+  .maintain h2 {
+    margin: 18px 0 18px;
+    font-family: var(--serif);
+    font-size: clamp(34px, 4.3vw, 56px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .maintain > div > p {
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .maintain .btn { margin-top: 26px; }
+
+  .doc-list { border-top: 1px solid var(--line); }
+  .doc-list a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 17px 2px;
+    border-bottom: 1px solid var(--line);
+    transition: padding 0.2s ease, background 0.2s ease;
+  }
+  .doc-list a:hover {
+    padding-left: 10px;
+    padding-right: 10px;
+    background: rgba(255,255,255,0.025);
+  }
+  .doc-list span { font-size: 15px; font-weight: 500; }
+  .doc-list small {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .doc-list a:hover span { color: var(--accent-soft); }
+
+  /* ---------- Footer ---------- */
+  .site-foot {
+    border-top: 1px solid var(--line);
+    padding: 30px 0 44px;
+  }
+  .foot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .foot-brand {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .foot-brand .dot { color: var(--accent); }
+  .foot-note {
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .foot-links a:hover { color: var(--ink); }
+
+  /* ---------- Motion ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * {
+      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .hero-copy > :nth-child(2) { animation-delay: 0.06s; }
+    .hero-copy > :nth-child(3) { animation-delay: 0.12s; }
+    .hero-copy > :nth-child(4) { animation-delay: 0.18s; }
+    .hero-figure { animation: rise 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; align-items: start; }
+    .hero-figure { max-width: 640px; }
+    .hero h1 { font-size: clamp(48px, 10.5vw, 84px); }
+    .camera-card { grid-template-columns: 1fr; }
+    .card-media img { min-height: 0; aspect-ratio: 16 / 9; }
+    .maintain { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .site-head .wrap { min-height: 58px; }
+    .head-nav { gap: 14px; }
+    .head-nav .hide-sm { display: none; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stats > div:nth-child(3),
+    .stats > div:nth-child(4) { border-top: 1px solid var(--line); }
+    .stats > div:nth-child(3) { padding-left: 0; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .section-head p { text-align: left; }
+    .steps { grid-template-columns: 1fr; }
+    .steps li,
+    .steps li:not(:first-child) {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+    .steps li:last-child { border-bottom: 0; }
+    .card-body { padding: 26px 22px 30px; }
+    .card-links { align-items: flex-start; flex-direction: column; }
+    .doc-list small { display: none; }
+    .foot-links { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Lewati ke konten / Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="cam_receipt — beranda">cam_receipt<span class="dot">.</span></a>
+    <nav class="head-nav" aria-label="Navigasi utama / Main navigation">
+      <a href="#katalog">Katalog</a>
+      <a href="#cara-pakai" class="hide-sm">Cara pakai</a>
+      <a href="#dokumentasi" class="hide-sm">Dokumentasi</a>
+      <a class="nav-cta" href="https://github.com/h4f1nd/cam_receipt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open camera notebook · ID / EN</p>
+        <h1 id="hero-title">Resep setingan.<br><em>Manual ringkas.</em><br><span class="thin">Siap dipakai.</span></h1>
+        <p class="hero-lede">
+          <strong>cam_receipt</strong> menyimpan resep setingan kamera dan ringkasan buku manual dalam satu tempat. Pilih kamera, temukan nilai aperture, shutter, ISO, white balance, dan profil warna yang bisa langsung diputar di kamera.
+          <span class="en" lang="en"><strong>cam_receipt</strong> keeps camera setting recipes and condensed camera manuals in one place. Pick a camera, then find aperture, shutter, ISO, white balance, and colour profiles you can dial in immediately.</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="ricoh_gx100/">Buka panduan GX100 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://github.com/h4f1nd/cam_receipt" target="_blank" rel="noopener noreferrer">Lihat repository ↗</a>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="ricoh_gx100/images/gx100-hero.jpg" width="1344" height="756" alt="Ricoh Caplio GX100 dengan lensa zoom lebar dan viewfinder elektronik" fetchpriority="high" decoding="async">
+        <figcaption class="hero-caption">
+          <span>Ricoh Caplio GX100</span>
+          <span class="accent">01 / Recipes &amp; Manual</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <dl class="stats" aria-label="Ringkasan koleksi / Collection summary">
+      <div>
+        <dt>01</dt>
+        <dd>Kamera / Camera</dd>
+      </div>
+      <div>
+        <dt>18</dt>
+        <dd>Resep / Recipes</dd>
+      </div>
+      <div>
+        <dt>ID/EN</dt>
+        <dd>Dwibahasa / Bilingual</dd>
+      </div>
+      <div>
+        <dt>0</dt>
+        <dd>JavaScript</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="catalogue wrap" id="katalog" aria-labelledby="katalog-title">
+    <div class="section-head">
+      <h2 id="katalog-title">Katalog kamera</h2>
+      <p>Camera catalogue · 01 entry</p>
+    </div>
+
+    <article class="camera-card">
+      <a class="card-media" href="ricoh_gx100/" aria-label="Buka panduan Ricoh Caplio GX100">
+        <img src="ricoh_gx100/images/gx100-film-simulations.jpg" width="1344" height="756" alt="Perbandingan simulasi film: Velvia, Portra, Technicolor, dan Leica Monochrome" loading="lazy" decoding="async">
+        <span class="card-tag">01 / Ricoh</span>
+      </a>
+      <div class="card-body">
+        <p class="card-kicker">Premium compact · CCD · 2007</p>
+        <h3><a href="ricoh_gx100/">Ricoh Caplio GX100</a></h3>
+        <p class="card-desc">
+          Resep untuk lanskap, potret, street, makro, dan malam — plus 12 simulasi film analog yang diracik dari <span style="font-family:var(--mono);font-size:0.92em;">IMG SET</span>.
+          <span class="en" lang="en">Recipes for landscape, portrait, street, macro, and night — plus 12 analog film simulations built from <span style="font-family:var(--mono);font-size:0.92em;">IMG SET</span>.</span>
+        </p>
+        <ul class="chips" aria-label="Sorotan spesifikasi / Specification highlights">
+          <li>24–72 mm</li>
+          <li>10 MP CCD</li>
+          <li>RAW .DNG</li>
+          <li>Film simulations</li>
+        </ul>
+        <div class="card-links">
+          <a class="btn btn-primary btn-sm" href="ricoh_gx100/">Buka panduan / Open guide <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="https://github.com/h4f1nd/cam_receipt/blob/main/ricoh_gx100/README.md" target="_blank" rel="noopener noreferrer">Dokumentasi resep ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="coming">
+      <p><strong>Kamera berikutnya?</strong> Setiap kamera mendapat folder, resep, dan ringkasannya sendiri.</p>
+      <a href="https://github.com/h4f1nd/cam_receipt/blob/main/docs/CARA_UPDATE.md" target="_blank" rel="noopener noreferrer">Cara menambah kamera →</a>
+    </div>
+  </section>
+
+  <section class="how wrap" id="cara-pakai" aria-labelledby="cara-title">
+    <div class="section-head">
+      <h2 id="cara-title">Cara pakai</h2>
+      <p>How to use · 3 steps</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-num" aria-hidden="true">01</span>
+        <h3>Pilih kamera</h3>
+        <p>
+          Buka katalog dan pilih kamera yang sedang Anda pakai.
+          <span class="en" lang="en">Open the catalogue and pick the camera you are shooting with.</span>
+        </p>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">02</span>
+        <h3>Pilih resep</h3>
+        <p>
+          Gunakan resep genre untuk kondisi harian, atau simulasi film untuk karakter warna tertentu.
+          <span class="en" lang="en">Use genre recipes for everyday conditions, or film simulations for a specific colour character.</span>
+        </p>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">03</span>
+        <h3>Putar &amp; simpan</h3>
+        <p>
+          Masukkan nilai ke kamera, uji satu-dua frame, lalu simpan favorit ke memori kustom.
+          <span class="en" lang="en">Dial the values in, test a frame or two, then save your favourites to custom memory.</span>
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="maintain wrap" id="dokumentasi" aria-labelledby="dok-title">
+    <div>
+      <p class="eyebrow">Maintain · Update · Grow</p>
+      <h2 id="dok-title">Dokumentasi untuk Anda sendiri.</h2>
+      <p>
+        Alur update dibuat eksplisit supaya menambah resep atau kamera baru tidak berakhir dengan struktur yang berantakan. Semua panduan tersedia dalam Bahasa Indonesia dan English.
+        <span class="en" lang="en" style="display:block;margin-top:10px;color:#8F97A3;font-size:0.94em;">The update workflow is explicit so adding a recipe or a new camera never turns into a mess. Every guide is available in Indonesian and English.</span>
+      </p>
+      <a class="btn btn-primary" href="https://github.com/h4f1nd/cam_receipt/blob/main/docs/CARA_UPDATE.md" target="_blank" rel="noopener noreferrer">Baca alur update ↗</a>
+    </div>
+
+    <ul class="doc-list">
+      <li>
+        <a href="https://github.com/h4f1nd/cam_receipt/blob/main/docs/CARA_UPDATE.md" target="_blank" rel="noopener noreferrer">
+          <span>Cara update &amp; publish</span><small>ID / EN · Workflow</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/h4f1nd/cam_receipt/blob/main/docs/TEMPLATE_README_KAMERA.md" target="_blank" rel="noopener noreferrer">
+          <span>Template kamera baru</span><small>README template</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/h4f1nd/cam_receipt/blob/main/ricoh_gx100/README.md" target="_blank" rel="noopener noreferrer">
+          <span>Dokumentasi Ricoh GX100</span><small>Resep &amp; manual</small>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/h4f1nd/cam_receipt/blob/main/README.md" target="_blank" rel="noopener noreferrer">
+          <span>README project</span><small>Tujuan &amp; struktur</small>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">cam_receipt<span class="dot">.</span></p>
+      <p class="foot-note" style="margin-top:10px;">
+        Project pengguna independen; tidak berafiliasi dengan Ricoh. Merek dan rujukan manual milik pemegang hak masing-masing. Resep adalah titik awal, bukan jaminan hasil.
+        <span lang="en" style="display:block;margin-top:6px;">Independent user project; not affiliated with Ricoh. Trademarks and manual references belong to their respective owners. Recipes are starting points, not guaranteed results.</span>
+      </p>
+    </div>
+    <nav class="foot-links" aria-label="Tautan footer / Footer links">
+      <a href="#katalog">Katalog</a>
+      <a href="https://github.com/h4f1nd/cam_receipt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/h4f1nd/cam_receipt/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      <a href="sitemap.xml">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://h4f1nd.github.io/cam_receipt/sitemap.xml

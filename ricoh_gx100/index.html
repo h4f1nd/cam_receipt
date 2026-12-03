@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ricoh Caplio GX100 — Panduan Fotografi, Setingan &amp; Simulasi Film (ID / EN)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Expressive (Tier 1) · Darkroom Photography Magazine · Bilingual ID/EN CSS :target switcher (zero JS) · Headline above full-width hero · Answer-first -> Exposure Basics -> IMG SET Filters -> Shooting Recipes -> 12 Famous Film Simulations -> Light Gallery Band (Mode Dial, Focus, Metering, Flash) -> Controls & RAW/Files -> Playback/Setup/Accessories -> Sources · Instrument Serif + Plus Jakarta Sans + Google Sans Code · Darkroom #0E1013 + Shutter Crimson #E24A33/#FF8E7A · 0px film-frame radius */
+
+:root {
+  --paper: #0E1013;
+  --ink: #F4F5F7;
+  --ink2: #D4D8DF;
+  --mute: #A4ABB6;
+  --hair: #262B34;
+  --accent: #E24A33;
+  --accent-text: #FF8E7A;
+  --accent-2: #56A8D8;
+  --accent-2-text: #85C7ED;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: 48px clamp(24px, 10.4vw, 112px) 96px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Bilingual Pure-CSS Switcher (Zero JS, Zero form controls) */
+.lang-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.lang-link {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--mute);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.lang-link:hover {
+  color: var(--ink);
+}
+
+#lang-en {
+  display: none;
+}
+
+#lang-en:target {
+  display: block;
+}
+
+#lang-en:target ~ #lang-id {
+  display: none;
+}
+
+body:not(:has(#lang-en:target)) .btn-id {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+body:has(#lang-en:target) .btn-en {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.page {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+}
+
+.span-12 { grid-column: 1 / -1; }
+.span-10 { grid-column: 1 / span 10; }
+.span-8  { grid-column: 1 / span 8; }
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Typography */
+h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(54px, 7vw, 106px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 22px;
+}
+
+.deck {
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 62ch;
+  margin-bottom: 44px;
+}
+
+h2 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 3.8vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+p {
+  margin-bottom: 16px;
+  color: var(--ink2);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+code, .mono {
+  font-family: 'Google Sans Code', ui-monospace, monospace;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+/* Sections */
+.sec {
+  margin-top: 108px;
+  padding-top: 36px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Hero & Images */
+.hero-wrap {
+  margin-bottom: 52px;
+}
+
+.img-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+figure {
+  margin: 36px 0 44px;
+}
+
+figure .fig-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+figcaption {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--mute);
+  margin-top: 12px;
+}
+
+/* Asymmetric Split */
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  row-gap: 28px;
+}
+
+.split-l {
+  grid-column: 1 / span 4;
+}
+
+.split-r {
+  grid-column: 5 / -1;
+}
+
+@media (max-width: 860px) {
+  .split-l, .split-r, .span-10, .span-8 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Emphasis Specs Strip */
+.stat-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px 56px;
+  padding: 32px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: 40px;
+}
+
+.stat-item {
+  min-width: 150px;
+}
+
+.stat-num {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(46px, 4.8vw, 68px);
+  line-height: 1;
+  color: var(--accent-text);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.45;
+}
+
+/* Open Multi-Column Strips */
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 28px;
+  margin-top: 28px;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 40px;
+  margin-top: 28px;
+}
+
+@media (max-width: 860px) {
+  .cols-3, .cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.strip-item {
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Open Tables (no zebra stripes) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 28px 0 36px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.58;
+}
+
+th {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mute);
+  padding: 12px 18px 12px 0;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+td {
+  padding: 16px 18px 16px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+}
+
+td.num, td code, td .mono {
+  white-space: nowrap;
+}
+
+/* Lists */
+ul, ol {
+  padding-left: 20px;
+  margin-bottom: 20px;
+  color: var(--ink2);
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+/* Full-Bleed Light Gallery Band */
+.band {
+  grid-column: 1 / -1;
+  margin: 104px calc(clamp(24px, 10.4vw, 112px) * -1) 0;
+  padding: 76px clamp(24px, 10.4vw, 112px);
+  background: #F4F5F7;
+  color: #111317;
+}
+
+.band h2, .band h3, .band strong, .band code, .band .mono {
+  color: #111317;
+}
+
+.band p, .band li, .band td {
+  color: #2A2E37;
+}
+
+.band th {
+  color: #474D57;
+  border-bottom-color: #111317;
+}
+
+.band td, .band .strip-item {
+  border-color: #D2D7DF;
+}
+
+.band a {
+  color: #8E2C19;
+}
+
+/* Pull Quote */
+.pull-quote {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(30px, 3.2vw, 44px);
+  line-height: 1.22;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding-left: 26px;
+  margin: 48px 0;
+  max-width: 34ch;
+}
+
+/* SVG */
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+</style>
+</head>
+<body>
+
+<nav class="lang-bar" aria-label="Pilihan Bahasa / Language Switcher">
+  <a href="#lang-id" class="lang-link btn-id">Bahasa Indonesia</a>
+  <a href="#lang-en" class="lang-link btn-en">English</a>
+</nav>
+
+<!-- ==================== ENGLISH VERSION ==================== -->
+<div id="lang-en" class="page" lang="en">
+
+  <header class="span-12">
+    <h1>Ricoh Caplio GX100: Photography Basics, Settings &amp; Film Simulations</h1>
+    <p class="deck">A complete field guide built from the official <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Caplio GX100 Camera User Guide</a>—turning this 25 mm pocket classic into a tactile creative tool with DSLR-grade manual controls, genre-specific shooting recipes, and 12 analog film simulation formulas.</p>
+  </header>
+
+  <div class="span-12 hero-wrap">
+    <figure style="margin:0;">
+      <div class="fig-title">Matte-black compact body with a 24–72 mm wide zoom lens and detachable electronic viewfinder</div>
+      <div class="img-wrap">
+        <img src="images/gx100-hero.jpg" width="1344" height="756" fetchpriority="high" decoding="async" alt="Studio photograph of a matte-black compact camera with wide-angle zoom lens and detachable electronic viewfinder">
+      </div>
+      <figcaption>Design concept of the Ricoh Caplio GX100 featuring a hot shoe for the VF-1 LCD Viewfinder or external flash (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">GX100 Manual pp. 4, 14–16</a>).</figcaption>
+    </figure>
+  </div>
+
+  <section class="span-12">
+    <div class="stat-hero">
+      <div class="stat-item">
+        <span class="stat-num">24–72 mm</span>
+        <span class="stat-label">3&times; wide-angle optical zoom (35mm equiv.), F2.5–F4.4</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1 cm</span>
+        <span class="stat-label">Closest macro focus at wide-angle (4 cm at telephoto)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10.01 MP</span>
+        <span class="stat-label">1/1.75-inch CCD sensor with RAW (.DNG) &amp; JPEG capture</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">180 sec</span>
+        <span class="stat-label">Longest shutter speed for night trails, up to 1/2000 sec fastest</span>
+      </div>
+    </div>
+
+    <div class="measure">
+      <p>The <strong>Ricoh Caplio GX100</strong> stands apart from ordinary point-and-shoots thanks to its one-handed ergonomics and organic CCD sensor rendering. You can adjust aperture, shutter speed, ISO, color profiles (<span class="mono">IMG SET</span>), and instant zone focus (<span class="mono">SNAP 2.5 m</span>) through dedicated hardware controls without digging through nested menus (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 4–5, 83</a>).</p>
+    </div>
+  </section>
+
+  <!-- EN: BASICS -->
+  <section class="span-12 sec">
+    <div class="split">
+      <div class="split-l">
+        <h2>Photography Basics Through GX100 Controls</h2>
+        <p>Every well-exposed photograph balances the <strong>Exposure Triangle</strong> (Aperture, Shutter Speed, ISO) alongside accurate metering, Histogram feedback, and White Balance.</p>
+      </div>
+      <div class="split-r">
+        <div class="cols-2" style="margin-top:0;">
+          <div class="strip-item">
+            <h3>1. Aperture (F-Number)</h3>
+            <p>Controls how wide the 7-blade iris opens. A <strong>small F-number (F2.5)</strong> gathers more light and blurs the background for portraits. A <strong>large F-number (F8–F15.8)</strong> keeps foreground to horizon sharp for landscapes and street work (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual p. 71</a>).</p>
+          </div>
+          <div class="strip-item">
+            <h3>2. Shutter Speed</h3>
+            <p>Ranges from <strong>1/2000 sec</strong> (freezing fast motion) to <strong>180 sec</strong> (long-exposure light trails). At &ge; 1 sec, CCD shake correction turns off (use a tripod); at &ge; 15 sec, automatic noise reduction runs after exposure (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 72–73</a>).</p>
+          </div>
+          <div class="strip-item">
+            <h3>3. ISO Sensitivity</h3>
+            <p>Options: <span class="mono">AUTO</span>, <span class="mono">AUTO-HI</span> (cap at 400/800/1600 in <span class="mono">SETUP</span>), and manual <span class="mono">ISO 80–1600</span>. Use <strong>ISO 80–100</strong> for clean daylight files, or <strong>ISO 400–800</strong> for classic CCD film-like grain (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 104–105, 143</a>).</p>
+          </div>
+          <div class="strip-item">
+            <h3>4. Exposure Comp., Histogram &amp; WB</h3>
+            <p><strong>Exposure Comp. (-2.0 to +2.0 EV)</strong> brightens backlit scenes (+) or protects bright highlights (-). Press <span class="mono">DISP.</span> for a live <strong>Histogram</strong>, composition Grid Guide, and White Saturation highlight warnings (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 59–61, 100</a>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">Maximum aperture narrows from F2.5 at 24 mm wide-angle to F4.4 at 72 mm telephoto</div>
+      <svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" aria-label="GX100 aperture range and step zoom focal lengths">
+        <line x1="150" y1="60" x2="620" y2="60" stroke="#262B34" stroke-width="1"/>
+        <line x1="150" y1="150" x2="620" y2="150" stroke="#262B34" stroke-width="1"/>
+        <line x1="150" y1="240" x2="620" y2="240" stroke="#262B34" stroke-width="1"/>
+        <line x1="150" y1="320" x2="620" y2="320" stroke="#A4ABB6" stroke-width="1.5"/>
+
+        <text x="150" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F2.0</text>
+        <text x="250" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F5.0</text>
+        <text x="383" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F9.0</text>
+        <text x="483" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F12.0</text>
+        <text x="616" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F16.0</text>
+        <text x="385" y="374" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6" text-anchor="middle">Aperture range (F-stop)</text>
+
+        <text x="18" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Wide 24 mm</text>
+        <text x="18" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">1 cm Macro · 5 m Flash</text>
+        <rect x="167" y="84" width="219" height="28" fill="#E24A33"/>
+        <text x="398" y="103" font-family="Google Sans Code, monospace" font-size="14" font-weight="500" fill="#FF8E7A">F2.5 – F9.1</text>
+
+        <text x="18" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Tele 72 mm</text>
+        <text x="18" y="208" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">4 cm Macro · 3 m Flash</text>
+        <rect x="230" y="174" width="380" height="28" fill="#56A8D8"/>
+        <text x="230" y="164" font-family="Google Sans Code, monospace" font-size="14" font-weight="500" fill="#85C7ED">F4.4 – F15.8</text>
+
+        <text x="18" y="276" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Step Zoom</text>
+        <text x="18" y="296" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">5 fixed focal stops</text>
+        <line x1="170" y1="280" x2="570" y2="280" stroke="#F4F5F7" stroke-width="2"/>
+        <circle cx="170" cy="280" r="6" fill="#E24A33"/>
+        <text x="170" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">24mm</text>
+        <circle cx="255" cy="280" r="6" fill="#F4F5F7"/>
+        <text x="255" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">28mm</text>
+        <circle cx="340" cy="280" r="6" fill="#F4F5F7"/>
+        <text x="340" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">35mm</text>
+        <circle cx="445" cy="280" r="6" fill="#F4F5F7"/>
+        <text x="445" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">50mm</text>
+        <circle cx="570" cy="280" r="6" fill="#56A8D8"/>
+        <text x="570" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">72mm</text>
+      </svg>
+      <figcaption>Aperture span, closest macro focus, built-in flash reach, and Step Zoom stops (19, 22, 28, 40, 57 mm with the DW-6 wide conversion lens). Source: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">GX100 Manual pp. 43–44, 71, 142</a>.</figcaption>
+    </figure>
+  </section>
+
+  <!-- EN: IMG SET FILTERS -->
+  <section class="span-12 sec">
+    <h2>Built-In Image Filters (IMG SET Menu)</h2>
+    <div class="measure">
+      <p>The <span class="mono">IMG SET</span> menu shapes contrast, sharpness, and color depth directly in JPEG files. When shooting <strong>RAW</strong>, <span class="mono">IMG SET</span> applies only to the companion JPEG while the <span class="mono">.DNG</span> preserves untouched sensor data (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 81, 91–92</a>).</p>
+    </div>
+
+    <figure>
+      <div class="fig-title">Four native GX100 profiles—Hard, Soft, B&amp;W, and Sepia—transform the mood of the same scene</div>
+      <div class="img-wrap">
+        <img src="images/gx100-img-set-profiles.jpg" width="1344" height="756" loading="lazy" decoding="async" alt="2x2 comparison of a street cafe corner: top-left Hard, top-right Soft, bottom-left B&W, bottom-right Sepia">
+      </div>
+      <figcaption>Visual comparison of <span class="mono">IMG SET</span> profiles: top-left <strong>HARD</strong> (punchy contrast &amp; color), top-right <strong>SOFT</strong> (gentle tones), bottom-left <strong>B&amp;W</strong> (monochrome), bottom-right <strong>SEPIA</strong> (warm vintage brown). Source: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">GX100 Manual p. 91</a>.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>IMG SET Profile</th>
+            <th>How the Camera Processes It</th>
+            <th>Best Use Cases</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HARD</strong></td>
+            <td>Boosts contrast, sharpness, and color depth simultaneously.</td>
+            <td>Architecture, vivid blue skies, street murals, and sunny daylight scenes needing punch.</td>
+          </tr>
+          <tr>
+            <td><strong>NORMAL</strong></td>
+            <td>Balanced factory default tone and sharpness.</td>
+            <td>Everyday shooting, travel documentation, or images meant for later computer editing.</td>
+          </tr>
+          <tr>
+            <td><strong>SOFT</strong></td>
+            <td>Lowers contrast, sharpness, and color saturation.</td>
+            <td>Portraits (softens skin texture), pastel florals, or misty morning atmospheres.</td>
+          </tr>
+          <tr>
+            <td><strong>B&amp;W</strong></td>
+            <td>Renders pure black-and-white monochrome.</td>
+            <td>Street photography, harsh shadows, silhouettes, and textures. (<span class="mono">WB-BKT</span> is disabled here).</td>
+          </tr>
+          <tr>
+            <td><strong>SEPIA</strong></td>
+            <td>Applies warm nostalgic brown tones.</td>
+            <td>Historic buildings, antiques, classic cafes, or timeless vintage portraits.</td>
+          </tr>
+          <tr>
+            <td><strong>SETTING1 &amp; SETTING2</strong></td>
+            <td>Custom 5-level adjustments for <em>Contrast</em>, <em>Sharpness</em>, and <em>Color Depth</em>.</td>
+            <td>Used to build custom looks and the <strong>Analog Film Simulations</strong> detailed below.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EN: GENRE RECIPES -->
+  <section class="span-12 sec">
+    <h2>Ready-to-Shoot Genre Settings (Landscape, Portrait, Street &amp; More)</h2>
+    <div class="measure">
+      <p>Use these starting recipes for popular photography genres. Save your two favorites to <strong>MY1</strong> and <strong>MY2</strong> via <span class="mono">SETUP &rarr; REG. MY SETTINGS</span> for instant one-dial recall (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 140–141</a>).</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Genre</th>
+            <th>Mode &amp; Exposure</th>
+            <th>Focus &amp; Metering</th>
+            <th>Color, Zoom &amp; Field Tips</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Landscape</strong></td>
+            <td>Mode <span class="mono">A</span> · <span class="mono">F7.1–F9.1</span> · <span class="mono">ISO 80–100</span> · <span class="mono">EV -0.3</span></td>
+            <td><span class="mono">&infin;</span> (Infinity) or <span class="mono">MULTI AF</span> · <span class="mono">MULTI</span></td>
+            <td><span class="mono">24 mm</span> wide · WB <span class="mono">Outdoors</span> · <span class="mono">IMG SET: HARD</span>. Enable Grid Guide via <span class="mono">DISP.</span> for level horizons.</td>
+          </tr>
+          <tr>
+            <td><strong>Portrait</strong></td>
+            <td>Mode <span class="mono">A</span> · <span class="mono">F3.5–F4.4</span> · <span class="mono">ISO 100–200</span> · <span class="mono">EV +0.3</span></td>
+            <td><span class="mono">SPOT AF</span> (on eye) · <span class="mono">CENTER</span></td>
+            <td><span class="mono">50–72 mm</span> tele for flattering perspective · WB <span class="mono">Cloudy</span> (warm skin) · <span class="mono">IMG SET: SOFT</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Street Photography</strong></td>
+            <td>Mode <span class="mono">A</span> · <span class="mono">F5.6–F8.0</span> · <span class="mono">ISO 400</span> (or <span class="mono">AUTO-HI</span>)</td>
+            <td><span class="mono">SNAP</span> (~2.5 m fixed) · <span class="mono">MULTI</span></td>
+            <td><span class="mono">24 mm</span> or <span class="mono">28 mm</span> (Step Zoom) · <span class="mono">B&amp;W</span> or <span class="mono">HARD</span> · Mute beeps in <span class="mono">SETUP</span> for discreet shooting.</td>
+          </tr>
+          <tr>
+            <td><strong>Macro &amp; Product</strong></td>
+            <td>Mode <span class="mono">A</span> · <span class="mono">F4.0–F5.6</span> · <span class="mono">ISO 80–100</span></td>
+            <td><span class="mono">Macro</span> + <span class="mono">AF Target Shift</span> · <span class="mono">SPOT</span></td>
+            <td>Focus down to <strong>1 cm</strong> (Wide) or <strong>4 cm</strong> (Tele). Use <span class="mono">SOFT FLASH</span> for close fill light (15–20 cm).</td>
+          </tr>
+          <tr>
+            <td><strong>Nightscape &amp; Trails</strong></td>
+            <td>Mode <span class="mono">M</span> · <span class="mono">F8.0</span> · Shutter <span class="mono">4–30s</span> · <span class="mono">ISO 80–100</span></td>
+            <td><span class="mono">MF</span> or <span class="mono">&infin;</span> · Turn <span class="mono">SHAKE COR</span> off</td>
+            <td>Use a tripod + <span class="mono">2s Self-Timer</span> (or <span class="mono">CA-1</span> cable). Use <span class="mono">FLASH SYNCHRO.</span> for night portraits.</td>
+          </tr>
+          <tr>
+            <td><strong>Whiteboards &amp; Docs</strong></td>
+            <td>Mode <span class="mono">SCENE</span> &rarr; <span class="mono">TEXT MODE</span> / <span class="mono">SKEW COR</span></td>
+            <td><span class="mono">MULTI AF</span> · <span class="mono">MULTI</span></td>
+            <td><span class="mono">TEXT MODE</span> outputs crisp B&amp;W text (Deep/Normal/Light); <span class="mono">SKEW COR</span> straightens angled shots.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EN: 12 FILM SIMULATIONS -->
+  <section class="span-12 sec">
+    <h2>12 Famous Film Simulation Recipes for the GX100</h2>
+    <div class="measure">
+      <p>While the GX100 predates named film presets, its <span class="mono">IMG SET &rarr; SETTING1 / SETTING2</span> offers <strong>5 adjustment levels</strong> (<span class="mono">-2, -1, 0, +1, +2</span>) for <em>Contrast</em>, <em>Sharpness</em>, and <em>Color Depth</em> (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual p. 92</a>). Pairing those with <strong>White Balance</strong>, <strong>Exposure Comp.</strong>, and CCD <strong>ISO grain</strong> lets you emulate 12 iconic film stocks straight out of camera.</p>
+    </div>
+
+    <figure>
+      <div class="fig-title">Tuning Contrast, Color Depth, and White Balance produces four distinct analog film signatures</div>
+      <div class="img-wrap">
+        <img src="images/gx100-film-simulations.jpg" width="1344" height="756" loading="lazy" decoding="async" alt="2x2 film simulation comparison: Fujifilm Velvia, Kodak Portra, Technicolor, and Leica Monochrome">
+      </div>
+      <figcaption>Visual simulation of classic film aesthetics: top-left <strong>Fujifilm Velvia</strong>, top-right <strong>Kodak Portra</strong>, bottom-left <strong>Technicolor</strong>, bottom-right <strong>Leica Monochrome</strong>.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Film Stock</th>
+            <th>IMG SET (SETTING 1/2)</th>
+            <th>WB, ISO &amp; EV</th>
+            <th>Visual Character &amp; Best Subjects</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fujifilm Velvia 50</strong><br><span class="mono">(Slide Vivid)</span></td>
+            <td>Contrast: <span class="mono">+2</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">+2</span></td>
+            <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">80–100</span> · EV <span class="mono">-0.3</span></td>
+            <td>Ultra-saturated blues, lush greens, and deep shadows. Ideal for landscapes, sunsets, and bold architecture.</td>
+          </tr>
+          <tr>
+            <td><strong>Fujifilm Provia 100F</strong><br><span class="mono">(Balanced Slide)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+1</span></td>
+            <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">100</span> · EV <span class="mono">0.0</span></td>
+            <td>Crisp, true-to-life slide color with clean contrast. A versatile all-rounder for travel and daylight street.</td>
+          </tr>
+          <tr>
+            <td><strong>Fujifilm Classic Chrome</strong><br><span class="mono">(Documentary)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">-2</span></td>
+            <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">200</span> · EV <span class="mono">-0.3</span></td>
+            <td>Restrained, muted colors with punchy shadow depth reminiscent of 20th-century photojournalism.</td>
+          </tr>
+          <tr>
+            <td><strong>Fujifilm Pro 400H</strong><br><span class="mono">(Airy Pastel)</span></td>
+            <td>Contrast: <span class="mono">-2</span> · Sharp: <span class="mono">-1</span> · Color: <span class="mono">-1</span></td>
+            <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">+0.7</span></td>
+            <td>Bright, airy pastels with gentle highlight roll-off. Great for bright cafes, florals, and lifestyle portraits.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodak Portra 400</strong><br><span class="mono">(Warm Portrait)</span></td>
+            <td>Contrast: <span class="mono">-1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">-1</span></td>
+            <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">200–400</span> · EV <span class="mono">+0.3/+0.7</span></td>
+            <td>Warm golden skin tones, soft contrast, and forgiving highlights for portraits and golden-hour light.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodak Kodachrome 64</strong><br><span class="mono">(Classic Editorial)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">0</span></td>
+            <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">0.0</span></td>
+            <td>Nostalgic 1970s magazine warmth with crisp detail and grounded, realistic reds and yellows.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodak Ektar 100</strong><br><span class="mono">(Rich Earth &amp; Red)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">+2</span></td>
+            <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">80–100</span> · EV <span class="mono">-0.3</span></td>
+            <td>Punchy warm reds, rich earth tones, and fine detail—perfect for desert roads, vintage cars, and autumn foliage.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodak Gold 200</strong><br><span class="mono">(Sunny Nostalgia)</span></td>
+            <td>Contrast: <span class="mono">0</span> · Sharp: <span class="mono">-1</span> · Color: <span class="mono">+1</span></td>
+            <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">200</span> · EV <span class="mono">+0.3</span></td>
+            <td>Warm amber-yellow summer glow with slightly softened edges for casual vacation and family snapshots.</td>
+          </tr>
+          <tr>
+            <td><strong>Technicolor 3-Strip</strong><br><span class="mono">(Cinema Bold)</span></td>
+            <td>Contrast: <span class="mono">+2</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+2</span></td>
+            <td>WB: <span class="mono">Fluorescent</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">-0.3</span></td>
+            <td>Bold crimson reds against cool teal-cyan shadows—evokes classic Hollywood cinema on neon streets and retro signs.</td>
+          </tr>
+          <tr>
+            <td><strong>CineStill 800T</strong><br><span class="mono">(Tungsten Night)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+1</span></td>
+            <td>WB: <span class="mono">Incandescent</span> · ISO <span class="mono">800</span> · EV <span class="mono">-0.3</span></td>
+            <td>Cool tungsten-balanced night blues that make warm streetlamps and neon signs pop cinematically after dark.</td>
+          </tr>
+          <tr>
+            <td><strong>Leica Monochrom / Tri-X</strong><br><span class="mono">(Gritty B&amp;W)</span></td>
+            <td>Use <span class="mono">B&amp;W</span> profile (or <span class="mono">HARD</span> + desaturate)</td>
+            <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">400–800</span> · EV <span class="mono">-0.3/-0.7</span></td>
+            <td>Deep, rich blacks and organic CCD sensor grain at ISO 400–800 for dramatic high-contrast street monochrome.</td>
+          </tr>
+          <tr>
+            <td><strong>Ilford HP5 / Vintage Sepia</strong><br><span class="mono">(Tonal &amp; Classic)</span></td>
+            <td>Use <span class="mono">B&amp;W</span> (EV <span class="mono">+0.3</span>) or <span class="mono">SEPIA</span></td>
+            <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">400</span> · EV <span class="mono">+0.3</span></td>
+            <td>Open shadow detail with smooth midtone grays (<span class="mono">B&amp;W</span> +0.3 EV) or warm archival brown (<span class="mono">SEPIA</span>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EN: LIGHT GALLERY BAND (MODES, FOCUS, METERING, FLASH) -->
+  <section class="band">
+    <div class="split">
+      <div class="split-l">
+        <h2>Complete Map: Mode Dial, Focus, Metering &amp; Flash</h2>
+        <p>Every core hardware and menu tool built into the Caplio GX100 body.</p>
+      </div>
+      <div class="split-r">
+        <div class="cols-2" style="margin-top:0;">
+          <div class="strip-item">
+            <h3>Mode Dial (7 Positions)</h3>
+            <ul>
+              <li><strong>AUTO:</strong> Full automatic aperture and shutter.</li>
+              <li><strong>P (Program Shift):</strong> Rotate Up-down Dial to shift F-stop/shutter pairs while keeping exposure constant.</li>
+              <li><strong>A (Aperture Priority):</strong> Set F-stop; camera sets shutter.</li>
+              <li><strong>M (Manual):</strong> Up-down Dial for F-stop; <span class="mono">ADJ. Lever</span> for shutter.</li>
+              <li><strong>MY1 / MY2:</strong> Instant recall of saved custom setups.</li>
+              <li><strong>SCENE (8 Modes):</strong> Portrait, Sports, Landscape, Nightscape, High Sens, Zoom Macro, Text Mode, Skew Cor Mode.</li>
+              <li><strong>Movie:</strong> AVI video with audio (<span class="mono">640&times;480</span> / <span class="mono">320&times;240</span>, <span class="mono">30/15 fps</span>).</li>
+            </ul>
+          </div>
+          <div class="strip-item">
+            <h3>5 Focus Modes &amp; 1 cm Macro</h3>
+            <ul>
+              <li><strong>MULTI AF:</strong> Evaluates up to 5 of 17 AF areas, locking the nearest.</li>
+              <li><strong>SPOT AF:</strong> Single center AF point for precision.</li>
+              <li><strong>MF (Manual Focus):</strong> Up/down buttons with <span class="mono">MAGNIFY</span> zoom.</li>
+              <li><strong>SNAP (~2.5 m):</strong> Zero-lag fixed zone focus for street shooting.</li>
+              <li><strong>&infin; (Infinity):</strong> Locks focus at infinity for landscapes.</li>
+              <li><strong>Macro + AF Target Shift:</strong> 1 cm (Wide) / 4 cm (Tele), plus shiftable AF crosshairs via <span class="mono">ADJ.</span> on a tripod.</li>
+            </ul>
+          </div>
+          <div class="strip-item">
+            <h3>3 Metering Modes &amp; AE Lock</h3>
+            <p><strong>MULTI</strong> (256-segment), <strong>CENTER</strong> (center-weighted), and <strong>SPOT</strong> (center point only—ideal for stage lighting). Assign <span class="mono">AE LOCK</span> to the <span class="mono">Fn</span> button to lock exposure before recomposing (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 70, 86</a>).</p>
+          </div>
+          <div class="strip-item">
+            <h3>6 Flash Modes &amp; Hot Shoe</h3>
+            <p>Slide <span class="mono">OPEN</span> to pop up the flash: <strong>OFF</strong>, <strong>AUTO</strong>, <strong>RED-EYE</strong>, <strong>ON</strong>, <strong>FLASH SYNCHRO.</strong> (slow shutter for night portraits), and <strong>SOFT FLASH</strong> (reduced output for 15–20 cm macro). Hot shoe supports external flashes (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 44–45, 201</a>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EN: CONTROLS, RAW & ADVANCED -->
+  <section class="span-12 sec">
+    <h2>Quick Controls, RAW (.DNG) &amp; Advanced Shooting Tools</h2>
+    <div class="cols-3">
+      <div class="strip-item">
+        <h3>ADJ. Lever &amp; Fn Button</h3>
+        <p>Press <span class="mono">ADJ.</span> for 4 customizable shortcuts (<span class="mono">EXPO.CMP</span>, <span class="mono">WHT.BAL</span>, <span class="mono">ISO</span>, <span class="mono">IMG SET</span>, etc.). The front <span class="mono">Fn</span> button toggles <strong>AF/MF</strong> (or <strong>AE LOCK</strong>) with one press (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 64–70, 148–150</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>Step Zoom &amp; 3:2 / 1:1 Ratios</h3>
+        <p>Enable <span class="mono">STEP ZOOM</span> to snap to <strong>24, 28, 35, 50, and 72 mm</strong>. Choose 4:3, 35mm film <strong>3:2</strong>, or square medium-format <strong>1:1</strong> in <span class="mono">PIC QUALITY/SIZE</span> (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 80, 142</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>Multi-Shot, Bracket &amp; Interval</h3>
+        <p><strong>S-CONT</strong> (16 frames in 2s), <strong>M-CONT</strong> (saves last 2s on release), <strong>AUTO BRACKET</strong> (&plusmn;0.3/0.5 EV), <strong>WB-BKT</strong> (3 color variants), <strong>INTERVAL</strong> (5s–3h time-lapse), and <strong>IMAGE WITH SOUND</strong> (8s voice memo) (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 87–98</a>).</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">RAW (.DNG) files take 14.4 MB per shot—nearly 4 times the size of 10 MP Fine JPEG</div>
+      <svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" aria-label="Average file size per shot across GX100 quality settings">
+        <line x1="170" y1="30" x2="170" y2="345" stroke="#A4ABB6" stroke-width="1.5"/>
+        <line x1="280" y1="30" x2="280" y2="345" stroke="#262B34" stroke-width="1"/>
+        <line x1="390" y1="30" x2="390" y2="345" stroke="#262B34" stroke-width="1"/>
+        <line x1="500" y1="30" x2="500" y2="345" stroke="#262B34" stroke-width="1"/>
+        <line x1="610" y1="30" x2="610" y2="345" stroke="#262B34" stroke-width="1"/>
+
+        <text x="170" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">0 MB</text>
+        <text x="280" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">4 MB</text>
+        <text x="390" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">8 MB</text>
+        <text x="500" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">12 MB</text>
+        <text x="610" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">16 MB</text>
+        <text x="390" y="396" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6" text-anchor="middle">File size per shot (Megabytes)</text>
+
+        <text x="160" y="58" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">RAW (10M)</text>
+        <rect x="170" y="40" width="396" height="24" fill="#E24A33"/>
+        <text x="576" y="57" font-family="Google Sans Code, monospace" font-size="13" fill="#FF8E7A">14.4 MB</text>
+
+        <text x="160" y="106" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">RAW 3:2 (9M)</text>
+        <rect x="170" y="88" width="352" height="24" fill="#E24A33"/>
+        <text x="532" y="105" font-family="Google Sans Code, monospace" font-size="13" fill="#FF8E7A">12.8 MB</text>
+
+        <text x="160" y="154" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">F3648 (10M)</text>
+        <rect x="170" y="136" width="99" height="24" fill="#56A8D8"/>
+        <text x="279" y="153" font-family="Google Sans Code, monospace" font-size="13" fill="#85C7ED">3.61 MB</text>
+
+        <text x="160" y="202" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">F1:1 (7M)</text>
+        <rect x="170" y="184" width="75" height="24" fill="#56A8D8"/>
+        <text x="255" y="201" font-family="Google Sans Code, monospace" font-size="13" fill="#85C7ED">2.71 MB</text>
+
+        <text x="160" y="250" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N3648 (10M)</text>
+        <rect x="170" y="232" width="57" height="24" fill="#A4ABB6"/>
+        <text x="237" y="249" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">2.07 MB</text>
+
+        <text x="160" y="298" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N2048 (3M)</text>
+        <rect x="170" y="280" width="18" height="24" fill="#A4ABB6"/>
+        <text x="198" y="297" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">0.67 MB</text>
+
+        <text x="160" y="340" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N640 (VGA)</text>
+        <rect x="170" y="322" width="4" height="24" fill="#A4ABB6"/>
+        <text x="184" y="339" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">0.08 MB</text>
+      </svg>
+      <figcaption>File size per image. In RAW mode, Multi-shot, Auto Bracket, Digital Zoom, and Image with Sound are disabled. Source: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/specs.html" target="_blank" rel="noopener noreferrer">Ricoh GX100 Specifications</a> &amp; <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 80–81</a>.</figcaption>
+    </figure>
+  </section>
+
+  <!-- EN: PLAYBACK, SETUP, POWER & ACCESSORIES -->
+  <section class="span-12 sec">
+    <h2>Playback, Key SETUP Options, Power &amp; System Accessories</h2>
+    <div class="cols-2">
+      <div class="strip-item">
+        <h3>Playback &amp; In-Camera Tools</h3>
+        <p>Press <span class="mono">Q</span> for Quick Review and zoom up to <strong>16&times;</strong> to verify focus. Playback offers <strong>PROTECT</strong>, <strong>DPOF</strong> &amp; <strong>PictBridge</strong> direct print, <strong>RESIZE</strong> (<span class="mono">1280/640</span>), <strong>COPY TO CARD</strong> (26 MB internal memory to SD/SDHC), <strong>SKEW CORRECTION</strong>, and TV output (<span class="mono">NTSC/PAL</span>) (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 51–55, 113–128</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>Essential SETUP Settings</h3>
+        <p>Format new SD/SDHC cards (up to 4 GB SDHC) via <span class="mono">FORMAT [CARD]</span>; set <span class="mono">DIGITAL ZOOM IMG</span> to <span class="mono">AUTO RSZ</span> for lossless crop zooming; keep <span class="mono">USB CONNECTION</span> on <span class="mono">MASS STR</span> for driverless transfers; and keep <span class="mono">SHTG STGS WARNG.</span> on to flag non-default settings (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 137, 153–157</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>Three Power Sources</h3>
+        <p>Rechargeable <strong>DB-60</strong> (~340 shots normal, ~290 with EVF), <strong>2&times; AAA batteries</strong> (Alkaline ~30 shots in emergencies, Oxyride, or NiMH), and optional <strong>AC-4c</strong> AC adapter for long intervals (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 25–26</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>System Accessories</h3>
+        <p>Remove the front Ring Cap to attach the <strong>HA-2 Hood &amp; Adapter</strong> (takes <strong>43 mm</strong> filters) and <strong>DW-6 19 mm Wide Conversion Lens</strong>. Hot shoe accepts the 90&deg;-tilting <strong>VF-1 LCD Viewfinder</strong> or external flash; USB port accepts the <strong>CA-1 Cable Switch</strong> (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 14–16</a>).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="span-12 sec">
+    <h2>Sources &amp; References</h2>
+    <ol class="measure">
+      <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Ricoh Co., Ltd. — Caplio GX100 Camera User Guide (Official PDF Manual, 212 Pages)</a></li>
+      <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/specs.html" target="_blank" rel="noopener noreferrer">Ricoh Global — Caplio GX100 Major Specifications</a></li>
+      <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/features2.html" target="_blank" rel="noopener noreferrer">Ricoh Global — Caplio GX100 Features Overview</a></li>
+    </ol>
+  </section>
+</div>
+
+<!-- ==================== INDONESIAN VERSION ==================== -->
+<div id="lang-id" class="page" lang="id">
+
+  <header class="span-12">
+    <h1>Ricoh Caplio GX100: Seni Memotret, Setingan &amp; Simulasi Film</h1>
+    <p class="deck">Panduan lengkap berbasis <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Caplio GX100 Camera User Guide</a>—mengubah kamera saku berbodi 25 mm ini menjadi alat ekspresi visual dengan kontrol manual ala DSLR, resep setingan siap pakai, dan 12 simulasi karakter film analog legendaris.</p>
+  </header>
+
+  <div class="span-12 hero-wrap">
+    <figure style="margin:0;">
+      <div class="fig-title">Desain klasik hitam doff dengan lensa zoom lebar 24–72 mm dan viewfinder elektronik yang dapat dilepas</div>
+      <div class="img-wrap">
+        <img src="images/gx100-hero.jpg" width="1344" height="756" loading="lazy" decoding="async" alt="Ilustrasi studio kamera saku hitam klasik dengan lensa zoom lebar dan viewfinder elektronik di atasnya">
+      </div>
+      <figcaption>Konsep bodi ringkas Ricoh Caplio GX100 dengan hot shoe untuk LCD Viewfinder VF-1 maupun flash eksternal (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual GX100 hal. 4, 14–16</a>).</figcaption>
+    </figure>
+  </div>
+
+  <section class="span-12">
+    <div class="stat-hero">
+      <div class="stat-item">
+        <span class="stat-num">24–72 mm</span>
+        <span class="stat-label">Lensa zoom optik 3&times; (ekuivalen 35mm), bukaan F2.5–F4.4</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1 cm</span>
+        <span class="stat-label">Jarak fokus makro terdekat di wide-angle (4 cm di tele)</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">10,01 MP</span>
+        <span class="stat-label">Sensor CCD 1/1.75 inci dengan format RAW (.DNG) &amp; JPEG</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">180 dtk</span>
+        <span class="stat-label">Shutter speed terlama untuk foto malam, tercepat 1/2000 dtk</span>
+      </div>
+    </div>
+
+    <div class="measure">
+      <p>Kekuatan <strong>Ricoh Caplio GX100</strong> terletak pada ergonomi satu tangan dan karakter sensor CCD-nya yang organik. Anda bisa mengatur bukaan diafragma, kecepatan rana, ISO, profil warna (<span class="mono">IMG SET</span>), hingga mengunci jarak fokus instan (<span class="mono">SNAP 2,5 m</span>) lewat tombol cepat tanpa terjebak di dalam menu (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 4–5, 83</a>).</p>
+    </div>
+  </section>
+
+  <!-- ID: DASAR FOTOGRAFI -->
+  <section class="span-12 sec">
+    <div class="split">
+      <div class="split-l">
+        <h2>Dasar Fotografi: Mengendalikan Cahaya &amp; Ruang Tajam</h2>
+        <p>Setiap foto terbentuk dari keseimbangan <strong>Segitiga Eksposur</strong> (Aperture, Shutter Speed, ISO) ditambah pembacaan cahaya lewat Histogram dan White Balance.</p>
+      </div>
+      <div class="split-r">
+        <div class="cols-2" style="margin-top:0;">
+          <div class="strip-item">
+            <h3>1. Aperture (Bukaan Lensa / F-Stop)</h3>
+            <p>Mengatur lebar bukaan diafragma 7-bilah. Angka <strong>F kecil (F2.5)</strong> memasukkan cahaya maksimal dan memberi efek latar buram (<em>bokeh</em>) untuk potret. Angka <strong>F besar (F8–F15.8)</strong> membuat latar depan hingga jauh tetap tajam untuk lanskap dan arsitektur (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 71</a>).</p>
+          </div>
+          <div class="strip-item">
+            <h3>2. Shutter Speed (Kecepatan Rana)</h3>
+            <p>Rentang dari <strong>1/2000 detik</strong> (membekukan gerakan cepat) hingga <strong>180 detik</strong> (menangkap jejak cahaya malam). Pada rana &ge; 1 detik, peredam getar otomatis mati (gunakan tripod); pada &ge; 15 detik, kamera menjalankan pengurangan <em>noise</em> otomatis (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 72–73</a>).</p>
+          </div>
+          <div class="strip-item">
+            <h3>3. ISO Setting (Sensitivitas Sensor)</h3>
+            <p>Pilihan: <span class="mono">AUTO</span>, <span class="mono">AUTO-HI</span> (batas atas bisa diatur 400/800/1600 di <span class="mono">SETUP</span>), serta manual <span class="mono">ISO 80–1600</span>. Gunakan <strong>ISO 80–100</strong> di siang hari untuk hasil bersih, atau naikkan ke <strong>ISO 400–800</strong> untuk tekstur <em>grain</em> klasik khas sensor CCD (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 104–105, 143</a>).</p>
+          </div>
+          <div class="strip-item">
+            <h3>4. Exposure Comp., Histogram &amp; White Balance</h3>
+            <p>Gunakan <strong>Exposure Comp. (-2.0 s.d. +2.0 EV)</strong> untuk mengoreksi terang-gelap: tambah (+) saat subjek membelakangi matahari, kurangi (-) untuk menjaga detail langit. Tekan <span class="mono">DISP.</span> untuk menampilkan <strong>Histogram</strong>, garis bantu komposisi (<em>Grid Guide</em>), dan peringatan area putih terbakar (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 59–61, 100</a>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">Bukaan maksimum GX100 melebar di F2.5 pada 24 mm dan menyempit ke F4.4 pada zoom 72 mm</div>
+      <svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" aria-label="Grafik rentang apertur dan jarak fokus GX100 pada posisi wide dan telephoto">
+        <line x1="150" y1="60" x2="620" y2="60" stroke="#262B34" stroke-width="1"/>
+        <line x1="150" y1="150" x2="620" y2="150" stroke="#262B34" stroke-width="1"/>
+        <line x1="150" y1="240" x2="620" y2="240" stroke="#262B34" stroke-width="1"/>
+        <line x1="150" y1="320" x2="620" y2="320" stroke="#A4ABB6" stroke-width="1.5"/>
+
+        <text x="150" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F2.0</text>
+        <text x="250" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F5.0</text>
+        <text x="383" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F9.0</text>
+        <text x="483" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F12.0</text>
+        <text x="616" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F16.0</text>
+        <text x="385" y="374" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6" text-anchor="middle">Rentang bukaan lensa (F-stop)</text>
+
+        <text x="18" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Wide 24 mm</text>
+        <text x="18" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">Makro 1 cm · Flash 5 m</text>
+        <rect x="167" y="84" width="219" height="28" fill="#E24A33"/>
+        <text x="398" y="103" font-family="Google Sans Code, monospace" font-size="14" font-weight="500" fill="#FF8E7A">F2.5 – F9.1</text>
+
+        <text x="18" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Tele 72 mm</text>
+        <text x="18" y="208" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">Makro 4 cm · Flash 3 m</text>
+        <rect x="230" y="174" width="380" height="28" fill="#56A8D8"/>
+        <text x="230" y="164" font-family="Google Sans Code, monospace" font-size="14" font-weight="500" fill="#85C7ED">F4.4 – F15.8</text>
+
+        <text x="18" y="276" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Step Zoom</text>
+        <text x="18" y="296" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">5 titik fokal tetap</text>
+        <line x1="170" y1="280" x2="570" y2="280" stroke="#F4F5F7" stroke-width="2"/>
+        <circle cx="170" cy="280" r="6" fill="#E24A33"/>
+        <text x="170" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">24mm</text>
+        <circle cx="255" cy="280" r="6" fill="#F4F5F7"/>
+        <text x="255" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">28mm</text>
+        <circle cx="340" cy="280" r="6" fill="#F4F5F7"/>
+        <text x="340" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">35mm</text>
+        <circle cx="445" cy="280" r="6" fill="#F4F5F7"/>
+        <text x="445" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">50mm</text>
+        <circle cx="570" cy="280" r="6" fill="#56A8D8"/>
+        <text x="570" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">72mm</text>
+      </svg>
+      <figcaption>Rentang apertur, jarak makro, jangkauan flash bawaan, serta titik Step Zoom (menjadi 19, 22, 28, 40, 57 mm dengan lensa konversi DW-6). Sumber: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual GX100 hal. 43–44, 71, 142</a>.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ID: FILTER GAMBAR (IMG SET) -->
+  <section class="span-12 sec">
+    <h2>Filter Gambar Bawaan (Menu IMG SET)</h2>
+    <div class="measure">
+      <p>Menu <span class="mono">IMG SET</span> mengatur karakter kontras, ketajaman, dan kepekatan warna langsung pada file JPEG. Jika Anda memotret dalam mode <strong>RAW</strong>, profil <span class="mono">IMG SET</span> hanya memengaruhi file JPEG pendamping, sedangkan file <span class="mono">.DNG</span> tetap menyimpan data sensor murni (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 81, 91–92</a>).</p>
+    </div>
+
+    <figure>
+      <div class="fig-title">Empat profil bawaan GX100—Hard, Soft, B&amp;W, dan Sepia—mengubah atmosfer visual pada adegan yang sama</div>
+      <div class="img-wrap">
+        <img src="images/gx100-img-set-profiles.jpg" width="1344" height="756" loading="lazy" decoding="async" alt="Perbandingan 2x2 sudut kafe jalanan: kiri atas Hard, kanan atas Soft, kiri bawah B&W, kanan bawah Sepia">
+      </div>
+      <figcaption>Simulasi perbandingan visual profil <span class="mono">IMG SET</span>: kiri atas <strong>HARD</strong> (kontras dan saturasi tinggi), kanan atas <strong>SOFT</strong> (nada lembut), kiri bawah <strong>B&amp;W</strong> (monokrom hitam-putih), kanan bawah <strong>SEPIA</strong> (cokelat klasik). Sumber: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual GX100 hal. 91</a>.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Profil IMG SET</th>
+            <th>Cara Kerja Kamera</th>
+            <th>Contoh Penggunaan Terbaik</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HARD</strong></td>
+            <td>Menaikkan kontras, ketajaman (<em>sharpness</em>), dan kedalaman warna (<em>color depth</em>).</td>
+            <td>Foto arsitektur, langit biru cerah, grafiti, atau jalanan siang hari agar tampil tegas dan hidup.</td>
+          </tr>
+          <tr>
+            <td><strong>NORMAL</strong></td>
+            <td>Pengaturan netral standar pabrik yang seimbang.</td>
+            <td>Dokumentasi harian, perjalanan, atau foto yang akan diolah ulang di komputer.</td>
+          </tr>
+          <tr>
+            <td><strong>SOFT</strong></td>
+            <td>Menurunkan kontras, ketajaman, dan kepekatan warna.</td>
+            <td>Potret wajah (menghaluskan tekstur kulit), bunga warna pastel, atau suasana pagi berkabut.</td>
+          </tr>
+          <tr>
+            <td><strong>B&amp;W</strong></td>
+            <td>Mengubah hasil menjadi hitam-putih monokrom murni.</td>
+            <td><em>Street photography</em>, siluet, bayangan kontras, dan tekstur beton/kayu. (<em>WB-BKT</em> nonaktif di mode ini).</td>
+          </tr>
+          <tr>
+            <td><strong>SEPIA</strong></td>
+            <td>Memberikan nada cokelat hangat bergaya foto lawas.</td>
+            <td>Kota tua, benda antik, kedai kopi klasik, atau potret bernuansa nostalgia.</td>
+          </tr>
+          <tr>
+            <td><strong>SETTING1 &amp; SETTING2</strong></td>
+            <td>Profil kustom dengan 5 tingkat penyesuaian terpisah untuk <em>Contrast</em>, <em>Sharpness</em>, dan <em>Color Depth</em>.</td>
+            <td>Digunakan untuk meracik resep warna pribadi maupun <strong>12 Simulasi Film Analog</strong> di bawah ini.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ID: CONTOH SETINGAN PEMOTRETAN -->
+  <section class="span-12 sec">
+    <h2>Resep Setingan Siap Pakai untuk Berbagai Genre Fotografi</h2>
+    <div class="measure">
+      <p>Gunakan tabel setingan berikut sebagai titik awal untuk memotret skenario populer dengan GX100. Anda dapat menyimpan dua resep favorit ke posisi <strong>MY1</strong> dan <strong>MY2</strong> lewat <span class="mono">SETUP &rarr; REG. MY SETTINGS</span> agar siap dipakai dalam satu putaran dial (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 140–141</a>).</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Genre Foto</th>
+            <th>Mode &amp; Eksposur</th>
+            <th>Fokus &amp; Metering</th>
+            <th>Warna, Zoom &amp; Tips Praktis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Landscape (Pemandangan)</strong></td>
+            <td>Mode <span class="mono">A</span> · <span class="mono">F7.1–F9.1</span> · <span class="mono">ISO 80–100</span> · <span class="mono">EV -0.3</span></td>
+            <td><span class="mono">&infin;</span> (Infinity) atau <span class="mono">MULTI AF</span> · <span class="mono">MULTI</span></td>
+            <td><span class="mono">24 mm</span> (lebar) · WB <span class="mono">Outdoors</span> · <span class="mono">IMG SET: HARD</span>. Aktifkan <em>Grid Guide</em> lewat <span class="mono">DISP.</span> agar garis cakrawala lurus.</td>
+          </tr>
+          <tr>
+            <td><strong>Portrait (Potret Wajah)</strong></td>
+            <td>Mode <span class="mono">A</span> · <span class="mono">F3.5–F4.4</span> · <span class="mono">ISO 100–200</span> · <span class="mono">EV +0.3</span></td>
+            <td><span class="mono">SPOT AF</span> (arahkan ke mata) · <span class="mono">CENTER</span></td>
+            <td><span class="mono">50–72 mm</span> (tele agar wajah proporsional &amp; latar buram) · WB <span class="mono">Cloudy</span> (kulit lebih hangat) · <span class="mono">IMG SET: SOFT</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Street Photography</strong></td>
+            <td>Mode <span class="mono">A</span> · <span class="mono">F5.6–F8.0</span> · <span class="mono">ISO 400</span> (atau <span class="mono">AUTO-HI</span>)</td>
+            <td><span class="mono">SNAP</span> (kunci ~2,5 m) · <span class="mono">MULTI</span></td>
+            <td><span class="mono">24 mm</span> atau <span class="mono">28 mm</span> (<em>Step Zoom</em>) · <span class="mono">IMG SET: B&amp;W</span> atau <span class="mono">HARD</span> · Matikan suara beep di <span class="mono">SETUP</span> agar tidak mencolok.</td>
+          </tr>
+          <tr>
+            <td><strong>Macro &amp; Produk Kecil</strong></td>
+            <td>Mode <span class="mono">A</span> · <span class="mono">F4.0–F5.6</span> · <span class="mono">ISO 80–100</span></td>
+            <td>Tombol <span class="mono">Macro</span> + <span class="mono">AF Target Shift</span> · <span class="mono">SPOT</span></td>
+            <td>Dekatkan lensa hingga <strong>1 cm</strong> (Wide) atau <strong>4 cm</strong> (Tele). Pakai <span class="mono">SOFT FLASH</span> bila butuh cahaya tambahan jarak dekat (15–20 cm).</td>
+          </tr>
+          <tr>
+            <td><strong>Nightscape &amp; Light Trail</strong></td>
+            <td>Mode <span class="mono">M</span> · <span class="mono">F8.0</span> · Rana <span class="mono">4–30 dtk</span> · <span class="mono">ISO 80–100</span></td>
+            <td><span class="mono">MF</span> atau <span class="mono">&infin;</span> · Matikan <span class="mono">CAMERA SHAKE COR</span></td>
+            <td>Wajib tripod + <span class="mono">Self-Timer 2 dtk</span> (atau kabel <span class="mono">CA-1</span>) agar tidak goyang. Pakai <span class="mono">FLASH SYNCHRO.</span> jika memotret orang di malam hari.</td>
+          </tr>
+          <tr>
+            <td><strong>Catatan &amp; Papan Tulis</strong></td>
+            <td>Mode <span class="mono">SCENE</span> &rarr; <span class="mono">TEXT MODE</span> / <span class="mono">SKEW COR</span></td>
+            <td><span class="mono">MULTI AF</span> · <span class="mono">MULTI</span></td>
+            <td><span class="mono">TEXT MODE</span> menghasilkan teks hitam-putih tajam (atur densitas Deep/Normal/Light via <span class="mono">ADJ.</span>); <span class="mono">SKEW COR</span> meluruskan foto miring.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ID: 12 FILM SIMULATION RECIPES -->
+  <section class="span-12 sec">
+    <h2>12 Resep Simulasi Film Analog Terkenal di GX100</h2>
+    <div class="measure">
+      <p>Berbeda dari kamera modern yang memiliki preset film bernama khusus, Ricoh GX100 memberi Anda <strong>5 tingkat penyesuaian</strong> (<span class="mono">-2, -1, 0, +1, +2</span>) untuk <em>Contrast</em>, <em>Sharpness</em>, dan <em>Color Depth</em> di dalam <span class="mono">IMG SET &rarr; SETTING1 / SETTING2</span> (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 92</a>). Dengan memadukannya bersama <strong>White Balance</strong>, <strong>Exposure Comp.</strong>, dan <em>grain</em> <strong>ISO</strong> CCD, Anda bisa meniru 12 karakter film ikonik langsung dari kamera.</p>
+    </div>
+
+    <figure>
+      <div class="fig-title">Racikan Contrast, Color Depth, dan White Balance yang berbeda melahirkan empat karakter film ikonik pada adegan yang sama</div>
+      <div class="img-wrap">
+        <img src="images/gx100-film-simulations.jpg" width="1344" height="756" loading="lazy" decoding="async" alt="Perbandingan 2x2 simulasi film: kiri atas Fujifilm Velvia, kanan atas Kodak Portra, kiri bawah Technicolor, kanan bawah Leica Monochrome">
+      </div>
+      <figcaption>Simulasi tampilan karakter film analog: kiri atas <strong>Fujifilm Velvia</strong> (biru &amp; hijau sangat pekat), kanan atas <strong>Kodak Portra</strong> (hangat keemasan &amp; highlight lembut), kiri bawah <strong>Technicolor</strong> (merah-cyan sinematik), kanan bawah <strong>Leica Monochrome</strong> (hitam pekat kontras tinggi).</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Karakter Film</th>
+            <th>IMG SET (SETTING 1/2)</th>
+            <th>White Balance, ISO &amp; EV</th>
+            <th>Karakteristik &amp; Skenario Cocok</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fujifilm Velvia 50</strong><br><span class="mono">(Slide Vivid)</span></td>
+            <td>Contrast: <span class="mono">+2</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">+2</span></td>
+            <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">80–100</span> · EV <span class="mono">-0.3</span></td>
+            <td>Warna biru langit, hijau daun, dan merah menyala sangat pekat dengan bayangan dalam. Ideal untuk lanskap alam dan matahari terbenam.</td>
+          </tr>
+          <tr>
+            <td><strong>Fujifilm Provia 100F</strong><br><span class="mono">(Slide Seimbang)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+1</span></td>
+            <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">100</span> · EV <span class="mono">0.0</span></td>
+            <td>Warna akurat yang segar dan kontras bersih. Pilihan serbaguna untuk travel dan <em>street photography</em> siang hari.</td>
+          </tr>
+          <tr>
+            <td><strong>Fujifilm Classic Chrome</strong><br><span class="mono">(Dokumenter Kalem)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">-2</span></td>
+            <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">200</span> · EV <span class="mono">-0.3</span></td>
+            <td>Warna lembut agak desaturasi dengan bayangan tegas ala fotojurnalisme majalah dokumenter abad ke-20.</td>
+          </tr>
+          <tr>
+            <td><strong>Fujifilm Pro 400H</strong><br><span class="mono">(Airy Pastel)</span></td>
+            <td>Contrast: <span class="mono">-2</span> · Sharp: <span class="mono">-1</span> · Color: <span class="mono">-1</span></td>
+            <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">+0.7</span></td>
+            <td>Tampilan terang, bersih, dan warna pastel ringan ala fotografi gaya hidup Jepang. Cocok untuk kafe cerah dan bunga.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodak Portra 400</strong><br><span class="mono">(Warm Portrait)</span></td>
+            <td>Contrast: <span class="mono">-1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">-1</span></td>
+            <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">200–400</span> · EV <span class="mono">+0.3/+0.7</span></td>
+            <td>Warna kulit hangat keemasan, kontras lembut, dan highlight tidak mudah pecah. Terbaik untuk potret dan <em>golden hour</em>.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodak Kodachrome 64</strong><br><span class="mono">(Classic Editorial)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">0</span></td>
+            <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">0.0</span></td>
+            <td>Nada hangat bernostalgia ala majalah era 1970-an dengan ketajaman tegas namun warna merah dan kuning tetap realistis.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodak Ektar 100</strong><br><span class="mono">(Rich Earth &amp; Red)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">+2</span></td>
+            <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">80–100</span> · EV <span class="mono">-0.3</span></td>
+            <td>Merah pekat dan nada tanah yang kaya dengan detail tajam—cocok untuk jalanan, mobil klasik, dan lanskap kering.</td>
+          </tr>
+          <tr>
+            <td><strong>Kodak Gold 200</strong><br><span class="mono">(Sunny Nostalgia)</span></td>
+            <td>Contrast: <span class="mono">0</span> · Sharp: <span class="mono">-1</span> · Color: <span class="mono">+1</span></td>
+            <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">200</span> · EV <span class="mono">+0.3</span></td>
+            <td>Pendar kuning keemasan hangat khas foto liburan musim panas dengan ketajaman sedikit lembut.</td>
+          </tr>
+          <tr>
+            <td><strong>Technicolor 3-Strip</strong><br><span class="mono">(Cinema Bold)</span></td>
+            <td>Contrast: <span class="mono">+2</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+2</span></td>
+            <td>WB: <span class="mono">Fluorescent</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">-0.3</span></td>
+            <td>Memisahkan merah menyala dan bayangan biru-kehijauan (<em>cyan/teal</em>) ala film Hollywood klasik. Pas untuk neon kota &amp; papan retro.</td>
+          </tr>
+          <tr>
+            <td><strong>CineStill 800T</strong><br><span class="mono">(Tungsten Night)</span></td>
+            <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+1</span></td>
+            <td>WB: <span class="mono">Incandescent</span> · ISO <span class="mono">800</span> · EV <span class="mono">-0.3</span></td>
+            <td>Nuansa malam biru dingin khas film tungsten yang membuat lampu jalan hangat dan neon malam tampil sinematik.</td>
+          </tr>
+          <tr>
+            <td><strong>Leica Monochrom / Tri-X</strong><br><span class="mono">(Gritty B&amp;W)</span></td>
+            <td>Pakai profil <span class="mono">B&amp;W</span> (atau <span class="mono">HARD</span> lalu ubah B&amp;W)</td>
+            <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">400–800</span> · EV <span class="mono">-0.3/-0.7</span></td>
+            <td>EV negatif membuat hitam semakin pekat, sementara <strong>ISO 400–800</strong> pada sensor CCD memunculkan <em>grain</em> organik mirip Tri-X.</td>
+          </tr>
+          <tr>
+            <td><strong>Ilford HP5 / Vintage Sepia</strong><br><span class="mono">(Tonal &amp; Classic)</span></td>
+            <td>Pakai <span class="mono">B&amp;W</span> (EV <span class="mono">+0.3</span>) atau <span class="mono">SEPIA</span></td>
+            <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">400</span> · EV <span class="mono">+0.3</span></td>
+            <td>Detail bayangan lebih terbuka dengan gradasi abu-abu halus (<span class="mono">B&amp;W</span> +0.3 EV) atau nuansa cokelat klasik (<span class="mono">SEPIA</span>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ID: LIGHT GALLERY BAND -->
+  <section class="band">
+    <div class="split">
+      <div class="split-l">
+        <h2>Peta Lengkap Mode Dial, Fokus, Metering &amp; Flash</h2>
+        <p>Semua fitur inti yang tersedia di bodi dan menu GX100 agar Anda tidak melewatkan satu pun kemampuan kamera.</p>
+      </div>
+      <div class="split-r">
+        <div class="cols-2" style="margin-top:0;">
+          <div class="strip-item">
+            <h3>Mode Dial (7 Posisi)</h3>
+            <ul>
+              <li><strong>AUTO:</strong> Otomatis penuh untuk pemula atau jepret cepat.</li>
+              <li><strong>P (Program Shift):</strong> Putar <em>Up-down Dial</em> untuk menggeser kombinasi F-stop &amp; shutter tanpa mengubah kecerahan.</li>
+              <li><strong>A (Aperture Priority):</strong> Anda pilih F-stop; kamera hitung shutter.</li>
+              <li><strong>M (Manual):</strong> <em>Up-down Dial</em> atur F-stop, <span class="mono">ADJ. Lever</span> atur Shutter Speed.</li>
+              <li><strong>MY1 / MY2:</strong> Panggil resep pengaturan tersimpan.</li>
+              <li><strong>SCENE (8 Mode):</strong> <span class="mono">PORTRAIT</span>, <span class="mono">SPORTS</span>, <span class="mono">LANDSCAPE</span>, <span class="mono">NIGHTSCAPE</span>, <span class="mono">HIGH SENS</span>, <span class="mono">ZOOM MACRO</span> (hingga 4,2 &times; 3,2 mm), <span class="mono">TEXT MODE</span>, <span class="mono">SKEW COR MODE</span>.</li>
+              <li><strong>Movie:</strong> Video AVI bersuara (<span class="mono">640&times;480</span> / <span class="mono">320&times;240</span>, <span class="mono">30/15 fps</span>).</li>
+            </ul>
+          </div>
+          <div class="strip-item">
+            <h3>5 Mode Fokus &amp; Makro 1 cm</h3>
+            <ul>
+              <li><strong>MULTI AF:</strong> Membaca hingga 5 dari 17 area fokus terdekat.</li>
+              <li><strong>SPOT AF:</strong> Mengunci presisi pada 1 titik tengah.</li>
+              <li><strong>MF (Manual Focus):</strong> Atur jarak fokus manual; tekan tombol kanan untuk fitur pembesaran (<span class="mono">MAGNIFY</span>).</li>
+              <li><strong>SNAP (~2,5 m):</strong> Fokus tetap tanpa jeda AF untuk <em>street</em> instan.</li>
+              <li><strong>&infin; (Infinity):</strong> Fokus tak terhingga untuk lanskap/malam.</li>
+              <li><strong>Macro + AF Target Shift:</strong> Fokus 1 cm (Wide) / 4 cm (Tele), plus geser titik silang fokus via <span class="mono">ADJ.</span> tanpa menggeser tripod.</li>
+            </ul>
+          </div>
+          <div class="strip-item">
+            <h3>3 Mode Metering &amp; AE Lock</h3>
+            <p><strong>MULTI</strong> membagi layar menjadi 256 segmen cahaya; <strong>CENTER</strong> memprioritaskan bagian tengah; <strong>SPOT</strong> hanya mengukur titik pusat (penting untuk objek di sorotan lampu panggung). Gunakan tombol <span class="mono">Fn</span> yang diatur ke <span class="mono">AE LOCK</span> untuk mengunci eksposur sebelum menggeser komposisi (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 70, 86</a>).</p>
+          </div>
+          <div class="strip-item">
+            <h3>6 Mode Flash &amp; Hot Shoe</h3>
+            <p>Buka flash lewat tuas <span class="mono">OPEN</span>: <strong>OFF</strong>, <strong>AUTO</strong>, <strong>RED-EYE</strong>, <strong>FLASH ON</strong>, <strong>FLASH SYNCHRO.</strong> (rana lambat untuk potret malam + latar lampu kota), dan <strong>SOFT FLASH</strong> (cahaya halus untuk makro 15–20 cm). Dudukan <em>Hot Shoe</em> mendukung flash eksternal (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 44–45, 201</a>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ID: KONTROL CEPAT, RAW & FITUR LANJUTAN -->
+  <section class="span-12 sec">
+    <h2>Kontrol Cepat (ADJ., Fn, Step Zoom) &amp; Format File RAW (.DNG)</h2>
+    <div class="cols-3">
+      <div class="strip-item">
+        <h3>Tuas ADJ. &amp; Tombol Fn</h3>
+        <p>Tekan tuas <span class="mono">ADJ.</span> untuk mengakses 4 pintasan langsung (<span class="mono">ADJ LEVER SET.1–4</span>), seperti <span class="mono">EXPO.CMP</span>, <span class="mono">WHT.BAL</span>, <span class="mono">ISO</span>, dan <span class="mono">IMG SET</span>. Tombol <span class="mono">Fn</span> di depan lensa bawaannya berfungsi sebagai sakelar cepat <strong>AF/MF</strong> atau bisa diubah menjadi <strong>AE LOCK</strong> (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 64–70, 148–150</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>Step Zoom &amp; Rasio 3:2 / 1:1</h3>
+        <p>Aktifkan <span class="mono">STEP ZOOM</span> agar tuas zoom berhenti presisi di <strong>24, 28, 35, 50, dan 72 mm</strong>. Di menu <span class="mono">PIC QUALITY/SIZE</span>, selain format standar 4:3, Anda bisa memilih rasio film <strong>3:2</strong> (<span class="mono">RAW3:2</span> / <span class="mono">F3:2</span>) atau kotak <strong>1:1</strong> (<span class="mono">F1:1</span>) ala kamera medium format (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 80, 142</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>Multi-Shot, Bracket &amp; Interval</h3>
+        <p><strong>S-CONT</strong> merekam 16 foto dalam 2 detik; <strong>M-CONT</strong> menyimpan 2 detik terakhir saat jari dilepas; <strong>AUTO BRACKET</strong> (&plusmn;0.3/0.5 EV) dan <strong>WB-BKT</strong> mengambil 3 variasi eksposur/warna sekaligus; <strong>INTERVAL</strong> memotret <em>time-lapse</em> tiap 5 detik–3 jam; <strong>IMAGE WITH SOUND</strong> merekam memo suara 8 detik (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 87–98</a>).</p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">File RAW (.DNG) berukuran 14,4 MB per foto—hampir 4 kali lipat JPEG Fine 10 MP</div>
+      <svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" aria-label="Grafik ukuran file rata-rata per foto untuk setiap pilihan PIC QUALITY/SIZE pada GX100">
+        <line x1="170" y1="30" x2="170" y2="345" stroke="#A4ABB6" stroke-width="1.5"/>
+        <line x1="280" y1="30" x2="280" y2="345" stroke="#262B34" stroke-width="1"/>
+        <line x1="390" y1="30" x2="390" y2="345" stroke="#262B34" stroke-width="1"/>
+        <line x1="500" y1="30" x2="500" y2="345" stroke="#262B34" stroke-width="1"/>
+        <line x1="610" y1="30" x2="610" y2="345" stroke="#262B34" stroke-width="1"/>
+
+        <text x="170" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">0 MB</text>
+        <text x="280" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">4 MB</text>
+        <text x="390" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">8 MB</text>
+        <text x="500" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">12 MB</text>
+        <text x="610" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">16 MB</text>
+        <text x="390" y="396" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6" text-anchor="middle">Ukuran file per foto (Megabyte)</text>
+
+        <text x="160" y="58" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">RAW (10M)</text>
+        <rect x="170" y="40" width="396" height="24" fill="#E24A33"/>
+        <text x="576" y="57" font-family="Google Sans Code, monospace" font-size="13" fill="#FF8E7A">14,4 MB</text>
+
+        <text x="160" y="106" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">RAW 3:2 (9M)</text>
+        <rect x="170" y="88" width="352" height="24" fill="#E24A33"/>
+        <text x="532" y="105" font-family="Google Sans Code, monospace" font-size="13" fill="#FF8E7A">12,8 MB</text>
+
+        <text x="160" y="154" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">F3648 (10M)</text>
+        <rect x="170" y="136" width="99" height="24" fill="#56A8D8"/>
+        <text x="279" y="153" font-family="Google Sans Code, monospace" font-size="13" fill="#85C7ED">3,61 MB</text>
+
+        <text x="160" y="202" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">F1:1 (7M)</text>
+        <rect x="170" y="184" width="75" height="24" fill="#56A8D8"/>
+        <text x="255" y="201" font-family="Google Sans Code, monospace" font-size="13" fill="#85C7ED">2,71 MB</text>
+
+        <text x="160" y="250" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N3648 (10M)</text>
+        <rect x="170" y="232" width="57" height="24" fill="#A4ABB6"/>
+        <text x="237" y="249" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">2,07 MB</text>
+
+        <text x="160" y="298" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N2048 (3M)</text>
+        <rect x="170" y="280" width="18" height="24" fill="#A4ABB6"/>
+        <text x="198" y="297" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">0,67 MB</text>
+
+        <text x="160" y="340" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N640 (VGA)</text>
+        <rect x="170" y="322" width="4" height="24" fill="#A4ABB6"/>
+        <text x="184" y="339" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">0,08 MB</text>
+      </svg>
+      <figcaption>Perbandingan ukuran file per foto. Pada mode RAW, fitur Multi-shot, Auto Bracket, Digital Zoom, dan Image with Sound nonaktif otomatis. Sumber: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/specs.html" target="_blank" rel="noopener noreferrer">Spesifikasi Resmi Ricoh GX100</a> &amp; <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 80–81</a>.</figcaption>
+    </figure>
+
+    <blockquote class="pull-quote">“Kunci memotret dengan GX100 bukan mengejar piksel terbanyak, melainkan memadukan Step Zoom, Snap Focus 2,5 m, dan profil SETTING1/2 agar kamera merespons secepat mata Anda.”</blockquote>
+  </section>
+
+  <!-- ID: PLAYBACK, SETUP, DAYA & AKSESORI -->
+  <section class="span-12 sec">
+    <h2>Playback, Pengaturan SETUP, Daya &amp; Aksesori Sistem</h2>
+    <div class="cols-2">
+      <div class="strip-item">
+        <h3>Playback &amp; Utilitas Pasca-Foto</h3>
+        <p>Tekan <span class="mono">Q</span> untuk <em>Quick Review</em> dan perbesar hingga <strong>16&times;</strong> guna mengecek ketajaman. Di menu Playback tersedia <strong>PROTECT</strong> (kunci file), <strong>DPOF</strong> &amp; <strong>PictBridge</strong> (cetak langsung), <strong>RESIZE</strong> (<span class="mono">1280/640</span>), <strong>COPY TO CARD</strong> (memindahkan dari memori internal 26 MB ke kartu SD/SDHC), <strong>SKEW CORRECTION</strong>, serta keluaran TV (<span class="mono">NTSC/PAL</span>) (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 51–55, 113–128</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>Pengaturan SETUP Penting</h3>
+        <p>Format kartu SD/SDHC (maks. 4 GB SDHC) lewat <span class="mono">FORMAT [CARD]</span>; aktifkan <span class="mono">AUTO RSZ</span> pada <span class="mono">DIGITAL ZOOM IMG</span> untuk <em>crop</em> zoom tanpa penurunan piksel; biarkan <span class="mono">USB CONNECTION</span> di <span class="mono">MASS STR</span> agar terbaca langsung sebagai <em>flash drive</em>; dan nyalakan <span class="mono">SHTG STGS WARNG.</span> sebagai pengingat pengaturan non-standar (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 137, 153–157</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>3 Sumber Daya Fleksibel</h3>
+        <p>Baterai isi ulang <strong>DB-60</strong> (~340 foto normal, ~290 foto dengan EVF), <strong>2 baterai AAA</strong> (Alkaline ~30 foto untuk darurat, Oxyride, atau NiMH isi ulang), dan adaptor listrik <strong>AC-4c</strong> untuk <em>time-lapse</em> panjang atau transfer data (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 25–26</a>).</p>
+      </div>
+      <div class="strip-item">
+        <h3>Aksesori Sistem &amp; Lensa Tambahan</h3>
+        <p>Lepas <em>Ring Cap</em> depan untuk memasang <strong>Hood &amp; Adapter HA-2</strong> (mendukung filter <strong>43 mm</strong> seperti CPL/ND) dan lensa super-lebar <strong>DW-6 (19 mm)</strong>. Dudukan <em>Hot Shoe</em> mendukung <strong>LCD Viewfinder VF-1</strong> (dapat ditekuk 90&deg; ke atas untuk sudut rendah) maupun flash eksternal, serta port USB mendukung kabel rana <strong>CA-1</strong> (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 14–16</a>).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="span-12 sec">
+    <h2>Sumber &amp; Referensi</h2>
+    <ol class="measure">
+      <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Ricoh Co., Ltd. — Caplio GX100 Camera User Guide (Manual Resmi PDF, 212 Halaman)</a></li>
+      <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/specs.html" target="_blank" rel="noopener noreferrer">Ricoh Global — Caplio GX100 Major Specifications</a></li>
+      <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/features2.html" target="_blank" rel="noopener noreferrer">Ricoh Global — Caplio GX100 Features Overview</a></li>
+    </ol>
+  </section>
+</div>
+
+</body>
+</html>

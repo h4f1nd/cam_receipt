@@ -1,0 +1,21 @@
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# Dependencies (if tooling is added later)
+node_modules/
+
+# Local environment
+.env
+.env.*
