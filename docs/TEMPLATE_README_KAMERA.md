@@ -129,6 +129,7 @@
 ## Catatan teknis / Technical notes
 
 - Panduan utama: `index.html`, satu file, tanpa JavaScript. / Main guide: `index.html`, single file, no JavaScript.
+- Font disimpan lokal di `../fonts/` (woff2, SIL OFL) dan dimuat lewat `@font-face` + `preload`; tidak ada permintaan ke Google Fonts. / Fonts are stored locally in `../fonts/` (woff2, SIL OFL) and loaded with `@font-face` + `preload`; no Google Fonts requests.
 - Gambar disimpan di `images/` dan dimuat relatif; ilustrasi diberi keterangan sebagai ilustrasi. / Images live in `images/` and use relative paths; illustrations are captioned as illustrations.
 - Encoding: UTF-8 tanpa BOM. / Encoding: UTF-8 without BOM.
 - Versi ID dan EN berada dalam satu dokumen. / ID and EN versions live in one document.

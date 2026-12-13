@@ -219,6 +219,7 @@
 **ID:**
 
 - Panduan utama adalah **satu file HTML mandiri** (`index.html`) dengan CSS dan SVG inline, **tanpa JavaScript**.
+- Tiga keluarga font (Instrument Serif, Plus Jakarta Sans, Google Sans Code) disimpan sebagai file `woff2` di [`../fonts/`](../fonts/), bukan diambil langsung dari Google Fonts. Lisensi SIL OFL ada di folder yang sama. Semua halaman memakai folder ini, jadi tidak ada permintaan font ke pihak ketiga.
 - Pergantian bahasa memakai prefiks anchor: semua ID bagian berawalan `id-` atau `en-`, halaman default Bahasa Indonesia, dan `body:has(:target[id^="en-"])` menampilkan versi English. Tautan seperti `…/#en-recipes` langsung membuka bagian yang benar dalam bahasa Inggris.
 - Ini membutuhkan CSS `:has()` (Firefox 121+, Chrome 105+, Safari 15.4+). Tanpa `:has()`, halaman tetap terbaca dalam Bahasa Indonesia.
 - Empat gambar berasal dari delapan gambar base64 pada file sumber 9 MB. Semuanya diekstrak, dipotong ke 1200×675, dikompresi (q82, progressive, EXIF dihapus), dan diberi keterangan sebagai **ilustrasi**, bukan hasil kamera.
@@ -227,6 +228,7 @@
 **EN:**
 
 - The main guide is a **single self-contained HTML file** (`index.html`) with inline CSS and SVG, **no JavaScript**.
+- The three type families (Instrument Serif, Plus Jakarta Sans, Google Sans Code) live as `woff2` files in [`../fonts/`](../fonts/), not pulled from Google Fonts at runtime. The SIL OFL licences sit beside them. Every page uses that folder, so there are no third-party font requests.
 - Language switching uses anchor prefixes: every section ID starts with `id-` or `en-`, Indonesian is the default, and `body:has(:target[id^="en-"])` reveals the English page. Links such as `…/#en-recipes` open the right section in English.
 - This needs CSS `:has()` (Firefox 121+, Chrome 105+, Safari 15.4+). Without `:has()`, the page still reads in Indonesian.
 - The four images came from eight base64 images in a 9 MB source file. They were extracted, cropped to 1200×675, compressed (q82, progressive, EXIF stripped), and captioned as **illustrations**, not camera output.

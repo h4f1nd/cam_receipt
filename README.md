@@ -45,7 +45,7 @@ Saat ini ada dua kamera dan **24 resep** yang seluruhnya bisa dimasukkan ke kame
 - **Satu kamera, satu rumah.** Resep tiap kamera tidak tercampur dengan kamera lain, tetapi katalog di halaman depan menyatukan keduanya.
 - **Jujur soal hardware.** Kalau sebuah kamera tidak punya suatu fitur, panduannya mengatakan begitu dan menawarkan pengganti yang benar-benar ada di menu.
 - **Dwibahasa.** Setiap panduan dapat dibaca dalam Bahasa Indonesia dan English, tanpa JavaScript.
-- **Mudah diakses.** Tersedia sebagai situs statis (GitHub Pages) dan tetap bisa dibuka offline karena panduan utama berupa satu file HTML mandiri.
+- **Mudah diakses.** Tersedia sebagai situs statis (GitHub Pages) dan tetap bisa dibuka offline karena panduan utama berupa satu file HTML mandiri plus folder `fonts/` bersama.
 - **Mudah dirawat.** Struktur folder, template, dan alur update disediakan agar penambahan kamera atau resep baru tidak membingungkan.
 
 ### Struktur repository
@@ -57,6 +57,7 @@ cam_receipt/
 ├── README.md                      # Dokumen ini (tujuan, struktur, alur)
 ├── LICENSE                        # Lisensi MIT
 ├── robots.txt / sitemap.xml       # SEO dasar untuk GitHub Pages
+├── fonts/                         # Font web lokal, SIL OFL (dipakai semua halaman)
 ├── docs/
 │   ├── CARA_UPDATE.md             # Alur update & publish (ID/EN)
 │   └── TEMPLATE_README_KAMERA.md  # Template untuk kamera baru
@@ -159,7 +160,7 @@ There are currently two cameras and **24 recipes**, all enterable on a stock cam
 - **One camera, one home.** Recipes for different cameras never get mixed together, while the front page still puts both in one catalogue.
 - **Honest about hardware.** If a camera lacks a feature, the guide says so and offers a replacement that really exists in its menus.
 - **Bilingual by design.** Every guide is readable in Indonesian and English, without JavaScript.
-- **Easy to access.** Published as a static site on GitHub Pages, while the main guide remains a self-contained HTML file that works offline.
+- **Easy to access.** Published as a static site on GitHub Pages, while the main guide remains a self-contained HTML file plus a shared `fonts/` folder that work offline.
 - **Easy to maintain.** A clear folder structure, template, and update workflow make new cameras and recipes painless to add.
 
 ### Repository layout
@@ -171,6 +172,7 @@ cam_receipt/
 ├── README.md                      # This document (purpose, structure, workflow)
 ├── LICENSE                        # MIT license
 ├── robots.txt / sitemap.xml       # Basic SEO for GitHub Pages
+├── fonts/                         # Self-hosted webfonts, SIL OFL (used by every page)
 ├── docs/
 │   ├── CARA_UPDATE.md             # Update & publish workflow (ID/EN)
 │   └── TEMPLATE_README_KAMERA.md  # Template for a new camera

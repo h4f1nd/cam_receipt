@@ -209,6 +209,8 @@ Pastikan kartu kamera baru muncul, tautannya bekerja, dan panduan terbuka di des
 5. Hapus gambar lama hanya jika tidak dipakai lagi di halaman lain.
 
 > **Kenapa bukan base64?** Base64 menambah ukuran HTML ±33% dan membuat seluruh halaman berat sebelum gambar pertama tampil. File gambar terpisah bisa di-cache browser, di-lazy-load, dan dipakai ulang oleh versi ID/EN.
+
+Font tidak perlu diubah saat mengganti gambar. Ketiga keluarga font disimpan di `fonts/` (woff2, SIL OFL) dan dirujuk setiap halaman lewat `@font-face` + `preload`; jangan mengganti tautannya kembali ke Google Fonts, karena font lokal membuat halaman tetap cepat, bebas permintaan pihak ketiga, dan tidak bergeser saat dimuat.
 > **Why not base64?** Base64 inflates HTML by ~33% and forces the whole page to download before the first image appears. Separate image files are browser-cacheable, lazy-loadable, and reusable across ID/EN versions.
 
 ---
@@ -238,6 +240,7 @@ Yang perlu dicek:
 - [ ] Tabel dan kartu resep tidak terpotong di layar ponsel.
 - [ ] Tautan internal dan tautan sumber bekerja.
 - [ ] Tidak ada teks `data:image` yang tersisa di HTML.
+- [ ] Font dimuat dari folder `fonts/` lokal (tidak ada tautan `fonts.googleapis.com`).
 - [ ] Tidak ada karakter aneh akibat salah encoding (misalnya tanda baca berubah menjadi simbol aneh).
 - [ ] Setiap resep X-M1 punya `DR` dan `ISO ≥` yang konsisten dengan aturan 200/400/800.
 - [ ] Tidak ada path lokal (`C:\Users\...`), token, atau data pribadi di file.
@@ -393,5 +396,6 @@ git push origin main
 - **Label look-alikes.** If a look imitates another camera or a simulation the camera lacks, say so.
 - **Cite the manual.** Add the page reference for every feature claim.
 - **Keep images outside HTML.** Use `images/...`, `loading="lazy"`, and `alt`; caption illustrations as illustrations.
+- **Keep fonts local.** Every page loads the three type families from `fonts/` (SIL OFL) with `@font-face` and `preload`; do not link to Google Fonts.
 - **No build step, no JavaScript.** The site is plain static HTML with CSS and anchors.
 - **No personal data.** No local paths, tokens, or private information in files or git history.

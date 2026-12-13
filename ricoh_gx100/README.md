@@ -199,6 +199,7 @@ The GX100 has no built-in named film presets. Film character is recreated throug
 **ID:**
 
 - Panduan utama adalah **satu file HTML mandiri** (`index.html`) dengan CSS dan SVG inline, **tanpa JavaScript**.
+- Tiga keluarga font (Instrument Serif, Plus Jakarta Sans, Google Sans Code) disimpan sebagai file `woff2` di [`../fonts/`](../fonts/), bukan diambil langsung dari Google Fonts. Lisensi SIL OFL ada di folder yang sama. Semua halaman memakai folder ini, jadi tidak ada permintaan font ke pihak ketiga.
 - Pergantian bahasa memakai prefiks anchor: setiap ID bagian berawalan `id-` atau `en-`; halaman default Bahasa Indonesia, dan `body:has(:target[id^="en-"])` menampilkan versi English. Tautan seperti `…/#en-recipes` langsung membuka bagian yang benar dalam bahasa Inggris.
 - Ini membutuhkan CSS `:has()` (Firefox 121+, Chrome 105+, Safari 15.4+). Tanpa `:has()`, halaman tetap terbaca dalam Bahasa Indonesia.
 - Enam gambar base64 pada file asli telah **diekstrak menjadi tiga gambar unik** karena versi ID dan EN memakai gambar yang sama. Hasilnya: HTML turun dari **±6,97 MB menjadi ±90 KB**, gambar dimuat *lazy* (kecuali hero).
@@ -209,6 +210,7 @@ The GX100 has no built-in named film presets. Film character is recreated throug
 **EN:**
 
 - The main guide is a **single self-contained HTML file** (`index.html`) with inline CSS and SVG, **no JavaScript**.
+- The three type families (Instrument Serif, Plus Jakarta Sans, Google Sans Code) live as `woff2` files in [`../fonts/`](../fonts/), not pulled from Google Fonts at runtime. The SIL OFL licences sit beside them. Every page uses that folder, so there are no third-party font requests.
 - Language switching uses anchor prefixes: every section ID starts with `id-` or `en-`; Indonesian is the default, and `body:has(:target[id^="en-"])` reveals the English page. Links such as `…/#en-recipes` open the right section in English.
 - This needs CSS `:has()` (Firefox 121+, Chrome 105+, Safari 15.4+). Without `:has()`, the page still reads in Indonesian.
 - The original file's six base64 images were **extracted into three unique files** because the ID and EN versions shared the same artwork. Result: HTML dropped from **~6.97 MB to ~90 KB**, with images lazy-loaded (except the hero).
