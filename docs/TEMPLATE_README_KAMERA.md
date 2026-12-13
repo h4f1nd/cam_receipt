@@ -3,12 +3,16 @@
 
 ![Nama kamera](images/hero.jpg)
 
+[![Buka Panduan](https://img.shields.io/badge/🌐_Buka_Panduan-[folder_kamera]-E24A33?style=for-the-badge)](https://h4f1nd.github.io/cam_receipt/[folder_kamera]/)
+[![Kembali](https://img.shields.io/badge/🏠_cam__receipt-Katalog-0E1013?style=for-the-badge)](../README.md)
+[![License](https://img.shields.io/badge/License-MIT-56A8D8?style=for-the-badge)](../LICENSE)
+
 > **ID:** Folder ini berisi resep setingan siap pakai dan ringkasan manual untuk **[Nama Kamera]**.
 >
 > **EN:** This folder contains ready-to-shoot recipes and a manual digest for the **[Camera Name]**.
 
 **Panduan interaktif / Interactive guide:** `https://h4f1nd.github.io/cam_receipt/[folder_kamera]/`  
-**Kembali ke katalog / Back to catalogue:** [`../README.md`](../README.md)
+**File sumber / Source file:** [`index.html`](index.html) · **Gambar / Images:** `images/`
 
 ---
 
@@ -16,6 +20,7 @@
 
 - [Tujuan / Purpose](#tujuan--purpose)
 - [Ringkasan kamera / Camera at a glance](#ringkasan-kamera--camera-at-a-glance)
+- [Batas hardware / Hardware limits](#batas-hardware--hardware-limits)
 - [Resep genre / Genre recipes](#resep-genre--genre-recipes)
 - [Resep warna & film / Colour & film recipes](#resep-warna--film-recipes)
 - [Cara memakai / How to use](#cara-memakai--how-to-use)
@@ -47,6 +52,17 @@
 
 ---
 
+## Batas hardware / Hardware limits
+
+**ID:** Daftar fitur yang **tidak** dimiliki kamera dan pengganti yang benar-benar ada di menunya. Ini mencegah resep mengandalkan setingan yang tidak mungkin.
+
+**EN:** List the features the camera **does not** have and the real menu alternative. This stops recipes from relying on impossible settings.
+
+- ...
+- ...
+
+---
+
 ## Resep genre / Genre recipes
 
 | Genre | Mode & eksposur / exposure | Fokus & metering | Warna, zoom & tips |
@@ -58,8 +74,8 @@
 | **Night** | ... | ... | ... |
 | **Documents** | ... | ... | ... |
 
-> **ID:** Sebutkan cara menyimpan resep ke memori kustom kamera (mis. `MY1`/`MY2`).
-> **EN:** Mention how to save recipes to the camera's custom memory (e.g. `MY1`/`MY2`).
+> **ID:** Sebutkan cara menyimpan resep ke memori kustom kamera (mis. `MY1`/`MY2`, atau mode `C`).
+> **EN:** Mention how to save recipes to the camera's custom memory (e.g. `MY1`/`MY2`, or `C` mode).
 
 ---
 
@@ -70,6 +86,9 @@
 | **Recipe 1** | `...` | `...` · `...` · `...` | ... | ... |
 | **Recipe 2** | `...` | `...` · `...` · `...` | ... | ... |
 | **Recipe 3** | `...` | `...` · `...` · `...` | ... | ... |
+
+> **ID:** Tandai look yang meniru kamera/fitur lain sebagai **tiruan**, bukan profil bawaan.
+> **EN:** Mark looks that imitate another camera or feature as **look-alikes**, not built-in profiles.
 
 ---
 
@@ -110,9 +129,11 @@
 ## Catatan teknis / Technical notes
 
 - Panduan utama: `index.html`, satu file, tanpa JavaScript. / Main guide: `index.html`, single file, no JavaScript.
-- Gambar disimpan di `images/` dan dimuat relatif. / Images live in `images/` and use relative paths.
+- Gambar disimpan di `images/` dan dimuat relatif; ilustrasi diberi keterangan sebagai ilustrasi. / Images live in `images/` and use relative paths; illustrations are captioned as illustrations.
 - Encoding: UTF-8 tanpa BOM. / Encoding: UTF-8 without BOM.
 - Versi ID dan EN berada dalam satu dokumen. / ID and EN versions live in one document.
+- Bahasa memakai prefiks anchor `id-` / `en-` + `body:has(:target[id^="en-"])`, jadi deep link seperti `#en-recipes` tetap membuka bahasa yang benar. Butuh `:has()` (Chrome 105+, Firefox 121+, Safari 15.4+). / Language uses `id-` / `en-` anchor prefixes plus `body:has(:target[id^="en-"])`, so deep links such as `#en-recipes` keep the right language. Needs `:has()`.
+- Header situs, breadcrumb, dan tautan kamera lain ada di bagian atas halaman. / The site header, breadcrumb, and camera links live at the top of the page.
 - Tidak ada proses build. / No build step.
 
 ---
@@ -120,10 +141,12 @@
 ## Cara update / How to update
 
 1. Edit `index.html` pada bagian versi ID **dan** EN.
-2. Perbarui tabel di README ini.
-3. Tambahkan baris di **Riwayat versi / Version history**.
-4. Uji dengan `python -m http.server 8000`.
-5. Commit dan push; GitHub Pages deploy otomatis.
+2. Cocokkan setiap nama menu, rentang nilai, dan batas ISO dengan manual/kamera. Jangan mengarang.
+3. Perbarui tabel di README ini, chip indeks, dan angka jumlah resep di hero/katalog.
+4. Tambahkan baris di **Riwayat versi / Version history**.
+5. Uji dengan `python -m http.server 8000` di desktop dan lebar ponsel.
+6. Periksa anchor `#id-…` / `#en-…`, tautan sumber, dan tidak ada path lokal/token.
+7. Commit dan push; GitHub Pages deploy otomatis.
 
 Panduan lengkap: [`../docs/CARA_UPDATE.md`](../docs/CARA_UPDATE.md).  
 Full guide: [`../docs/CARA_UPDATE.md`](../docs/CARA_UPDATE.md).

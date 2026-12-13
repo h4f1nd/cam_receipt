@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Expressive (Tier 1) · Darkroom Photography Magazine · Bilingual ID/EN CSS :target switcher (zero JS) · Headline above full-width hero · Answer-first -> Exposure Basics -> IMG SET Filters -> Shooting Recipes -> 12 Famous Film Simulations -> Light Gallery Band (Mode Dial, Focus, Metering, Flash) -> Controls & RAW/Files -> Playback/Setup/Accessories -> Sources · Instrument Serif + Plus Jakarta Sans + Google Sans Code · Darkroom #0E1013 + Shutter Crimson #E24A33/#FF8E7A · 0px film-frame radius */
+/* Expressive (Tier 1) · Darkroom Photography Magazine · Bilingual ID/EN switcher (zero JS, hash-prefix + :has) · Headline above full-width hero · Answer-first -> Exposure Basics -> IMG SET Filters -> Shooting Recipes -> 12 Famous Film Simulations -> Light Gallery Band (Mode Dial, Focus, Metering, Flash) -> Controls & RAW/Files -> Playback/Setup/Accessories -> Sources · Instrument Serif + Plus Jakarta Sans + Google Sans Code · Darkroom #0E1013 + Shutter Crimson #E24A33/#FF8E7A · 0px film-frame radius */
 
 :root {
   --paper: #0E1013;
@@ -34,60 +34,154 @@ html {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16.5px;
   line-height: 1.68;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
-  padding: 48px clamp(24px, 10.4vw, 112px) 96px;
+  padding: 0 clamp(24px, 10.4vw, 112px) 96px;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Bilingual Pure-CSS Switcher (Zero JS, Zero form controls) */
-.lang-bar {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 20px;
-  padding-bottom: 24px;
-  margin-bottom: 36px;
-  border-bottom: 1px solid var(--hair);
-}
-
-.lang-link {
-  font-family: 'Google Sans Code', monospace;
-  font-size: 13px;
-  text-decoration: none;
-  color: var(--mute);
-  padding-bottom: 4px;
-  border-bottom: 2px solid transparent;
-}
-
-.lang-link:hover {
-  color: var(--ink);
-}
-
-#lang-en {
-  display: none;
-}
-
-#lang-en:target {
+/* Shared site chrome + anchor-safe bilingual switcher (zero JS).
+   Every anchor is prefixed id- / en-, so deep links keep the right language.
+   Default language is Indonesian; any en-* target reveals the English page. */
+.lang-anchor {
   display: block;
+  height: 0;
+  overflow: hidden;
 }
 
-#lang-en:target ~ #lang-id {
-  display: none;
+.site-head {
+  margin: 0 calc(clamp(24px, 10.4vw, 112px) * -1);
+  border-bottom: 1px solid var(--hair);
+  background: rgba(14, 16, 19, 0.96);
 }
 
-body:not(:has(#lang-en:target)) .btn-id {
+.site-head .inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 13px clamp(24px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  border-bottom-color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-body:has(#lang-en:target) .btn-en {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
+.brand:hover { color: var(--ink); }
+.brand .slash { color: var(--hair); padding: 0 6px; }
+.brand .here { color: var(--accent-text); }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
+
+.site-nav a {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 7px 10px;
+  border: 1px solid var(--hair);
+  color: var(--ink2);
+  text-decoration: none;
+}
+
+.site-nav a:hover { color: #fff; border-color: var(--mute); }
+.site-nav a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #0E1013; }
+.site-nav .lang { display: flex; margin-left: 6px; }
+.site-nav .lang a + a { border-left: 0; }
+body:has(:target[id^="en-"]) .lang .en,
+body:not(:has(:target[id^="en-"])) .lang .id {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+#en-page { display: none; }
+body:has(:target[id^="en-"]) #en-page { display: grid; }
+body:has(:target[id^="en-"]) #id-page { display: none; }
+
+.crumbs {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 0 0;
+  font-family: 'Google Sans Code', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.crumbs a {
+  color: var(--mute);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.crumbs a:hover { color: #fff; border-bottom-color: var(--mute); }
+.crumbs .sep { color: var(--hair); }
+.crumbs .here { color: var(--ink2); }
+
+.toc {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 11px 0;
+  margin: 8px 0 0;
+  border-bottom: 1px solid var(--hair);
+  background: var(--paper);
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+}
+
+.toc::-webkit-scrollbar { display: none; }
+
+.toc a {
+  flex: 0 0 auto;
+  font-family: 'Google Sans Code', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border: 1px solid var(--hair);
+  padding: 5px 9px;
+  text-decoration: none;
+}
+
+.toc a:hover { color: #fff; border-color: var(--mute); }
+
+section[id], tr[id] { scroll-margin-top: 64px; }
+
+#en-page > header:first-of-type,
+#id-page > header:first-of-type { padding-top: 26px; }
 
 .page {
   display: grid;
@@ -401,13 +495,41 @@ svg {
 </head>
 <body>
 
-<nav class="lang-bar" aria-label="Pilihan Bahasa / Language Switcher">
-  <a href="#lang-id" class="lang-link btn-id">Bahasa Indonesia</a>
-  <a href="#lang-en" class="lang-link btn-en">English</a>
-</nav>
+<span class="lang-anchor" id="en-top"></span><span class="lang-anchor" id="id-top"></span>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../">cam_receipt<span class="slash">/</span><span class="here">GX100</span></a>
+    <nav class="site-nav" aria-label="Navigasi situs / Site navigation">
+      <a href="../">Katalog</a>
+      <a href="./" aria-current="page">Ricoh GX100</a>
+      <a href="../fujifilm_xm1/">Fujifilm X-M1</a>
+      <span class="lang" aria-label="Bahasa / Language">
+        <a class="id" href="#id-top" hreflang="id" lang="id">ID</a>
+        <a class="en" href="#en-top" hreflang="en" lang="en">EN</a>
+      </span>
+    </nav>
+  </div>
+</header>
 
 <!-- ==================== ENGLISH VERSION ==================== -->
-<div id="lang-en" class="page" lang="en">
+<div id="en-page" class="page" lang="en">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../">Catalogue</a><span class="sep">/</span><span class="here">Ricoh GX100</span>
+  </nav>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#en-basics">Basics</a>
+    <a href="#en-imgset">IMG SET</a>
+    <a href="#en-genres">Genres</a>
+    <a href="#en-recipes">12 recipes</a>
+    <a href="#en-map">Controls</a>
+    <a href="#en-raw">RAW &amp; quick controls</a>
+    <a href="#en-setup">Setup</a>
+    <a href="#en-sources">Sources</a>
+  </nav>
+
 
   <header class="span-12">
     <h1>Ricoh Caplio GX100: Photography Basics, Settings &amp; Film Simulations</h1>
@@ -450,7 +572,7 @@ svg {
   </section>
 
   <!-- EN: BASICS -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="en-basics">
     <div class="split">
       <div class="split-l">
         <h2>Photography Basics Through GX100 Controls</h2>
@@ -522,7 +644,7 @@ svg {
   </section>
 
   <!-- EN: IMG SET FILTERS -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="en-imgset">
     <h2>Built-In Image Filters (IMG SET Menu)</h2>
     <div class="measure">
       <p>The <span class="mono">IMG SET</span> menu shapes contrast, sharpness, and color depth directly in JPEG files. When shooting <strong>RAW</strong>, <span class="mono">IMG SET</span> applies only to the companion JPEG while the <span class="mono">.DNG</span> preserves untouched sensor data (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 81, 91–92</a>).</p>
@@ -582,7 +704,7 @@ svg {
   </section>
 
   <!-- EN: GENRE RECIPES -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="en-genres">
     <h2>Ready-to-Shoot Genre Settings (Landscape, Portrait, Street &amp; More)</h2>
     <div class="measure">
       <p>Use these starting recipes for popular photography genres. Save your two favorites to <strong>MY1</strong> and <strong>MY2</strong> via <span class="mono">SETUP &rarr; REG. MY SETTINGS</span> for instant one-dial recall (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 140–141</a>).</p>
@@ -641,7 +763,7 @@ svg {
   </section>
 
   <!-- EN: 12 FILM SIMULATIONS -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="en-recipes">
     <h2>12 Famous Film Simulation Recipes for the GX100</h2>
     <div class="measure">
       <p>While the GX100 predates named film presets, its <span class="mono">IMG SET &rarr; SETTING1 / SETTING2</span> offers <strong>5 adjustment levels</strong> (<span class="mono">-2, -1, 0, +1, +2</span>) for <em>Contrast</em>, <em>Sharpness</em>, and <em>Color Depth</em> (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual p. 92</a>). Pairing those with <strong>White Balance</strong>, <strong>Exposure Comp.</strong>, and CCD <strong>ISO grain</strong> lets you emulate 12 iconic film stocks straight out of camera.</p>
@@ -666,73 +788,73 @@ svg {
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr id="en-r01">
             <td><strong>Fujifilm Velvia 50</strong><br><span class="mono">(Slide Vivid)</span></td>
             <td>Contrast: <span class="mono">+2</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">+2</span></td>
             <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">80–100</span> · EV <span class="mono">-0.3</span></td>
             <td>Ultra-saturated blues, lush greens, and deep shadows. Ideal for landscapes, sunsets, and bold architecture.</td>
           </tr>
-          <tr>
+          <tr id="en-r02">
             <td><strong>Fujifilm Provia 100F</strong><br><span class="mono">(Balanced Slide)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+1</span></td>
             <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">100</span> · EV <span class="mono">0.0</span></td>
             <td>Crisp, true-to-life slide color with clean contrast. A versatile all-rounder for travel and daylight street.</td>
           </tr>
-          <tr>
+          <tr id="en-r03">
             <td><strong>Fujifilm Classic Chrome</strong><br><span class="mono">(Documentary)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">-2</span></td>
             <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">200</span> · EV <span class="mono">-0.3</span></td>
             <td>Restrained, muted colors with punchy shadow depth reminiscent of 20th-century photojournalism.</td>
           </tr>
-          <tr>
+          <tr id="en-r04">
             <td><strong>Fujifilm Pro 400H</strong><br><span class="mono">(Airy Pastel)</span></td>
             <td>Contrast: <span class="mono">-2</span> · Sharp: <span class="mono">-1</span> · Color: <span class="mono">-1</span></td>
             <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">+0.7</span></td>
             <td>Bright, airy pastels with gentle highlight roll-off. Great for bright cafes, florals, and lifestyle portraits.</td>
           </tr>
-          <tr>
+          <tr id="en-r05">
             <td><strong>Kodak Portra 400</strong><br><span class="mono">(Warm Portrait)</span></td>
             <td>Contrast: <span class="mono">-1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">-1</span></td>
             <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">200–400</span> · EV <span class="mono">+0.3/+0.7</span></td>
             <td>Warm golden skin tones, soft contrast, and forgiving highlights for portraits and golden-hour light.</td>
           </tr>
-          <tr>
+          <tr id="en-r06">
             <td><strong>Kodak Kodachrome 64</strong><br><span class="mono">(Classic Editorial)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">0</span></td>
             <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">0.0</span></td>
             <td>Nostalgic 1970s magazine warmth with crisp detail and grounded, realistic reds and yellows.</td>
           </tr>
-          <tr>
+          <tr id="en-r07">
             <td><strong>Kodak Ektar 100</strong><br><span class="mono">(Rich Earth &amp; Red)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">+2</span></td>
             <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">80–100</span> · EV <span class="mono">-0.3</span></td>
             <td>Punchy warm reds, rich earth tones, and fine detail—perfect for desert roads, vintage cars, and autumn foliage.</td>
           </tr>
-          <tr>
+          <tr id="en-r08">
             <td><strong>Kodak Gold 200</strong><br><span class="mono">(Sunny Nostalgia)</span></td>
             <td>Contrast: <span class="mono">0</span> · Sharp: <span class="mono">-1</span> · Color: <span class="mono">+1</span></td>
             <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">200</span> · EV <span class="mono">+0.3</span></td>
             <td>Warm amber-yellow summer glow with slightly softened edges for casual vacation and family snapshots.</td>
           </tr>
-          <tr>
+          <tr id="en-r09">
             <td><strong>Technicolor 3-Strip</strong><br><span class="mono">(Cinema Bold)</span></td>
             <td>Contrast: <span class="mono">+2</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+2</span></td>
             <td>WB: <span class="mono">Fluorescent</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">-0.3</span></td>
             <td>Bold crimson reds against cool teal-cyan shadows—evokes classic Hollywood cinema on neon streets and retro signs.</td>
           </tr>
-          <tr>
+          <tr id="en-r10">
             <td><strong>CineStill 800T</strong><br><span class="mono">(Tungsten Night)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+1</span></td>
             <td>WB: <span class="mono">Incandescent</span> · ISO <span class="mono">800</span> · EV <span class="mono">-0.3</span></td>
             <td>Cool tungsten-balanced night blues that make warm streetlamps and neon signs pop cinematically after dark.</td>
           </tr>
-          <tr>
+          <tr id="en-r11">
             <td><strong>Leica Monochrom / Tri-X</strong><br><span class="mono">(Gritty B&amp;W)</span></td>
             <td>Use <span class="mono">B&amp;W</span> profile (or <span class="mono">HARD</span> + desaturate)</td>
             <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">400–800</span> · EV <span class="mono">-0.3/-0.7</span></td>
             <td>Deep, rich blacks and organic CCD sensor grain at ISO 400–800 for dramatic high-contrast street monochrome.</td>
           </tr>
-          <tr>
+          <tr id="en-r12">
             <td><strong>Ilford HP5 / Vintage Sepia</strong><br><span class="mono">(Tonal &amp; Classic)</span></td>
             <td>Use <span class="mono">B&amp;W</span> (EV <span class="mono">+0.3</span>) or <span class="mono">SEPIA</span></td>
             <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">400</span> · EV <span class="mono">+0.3</span></td>
@@ -744,7 +866,7 @@ svg {
   </section>
 
   <!-- EN: LIGHT GALLERY BAND (MODES, FOCUS, METERING, FLASH) -->
-  <section class="band">
+  <section class="band" id="en-map">
     <div class="split">
       <div class="split-l">
         <h2>Complete Map: Mode Dial, Focus, Metering &amp; Flash</h2>
@@ -789,7 +911,7 @@ svg {
   </section>
 
   <!-- EN: CONTROLS, RAW & ADVANCED -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="en-raw">
     <h2>Quick Controls, RAW (.DNG) &amp; Advanced Shooting Tools</h2>
     <div class="cols-3">
       <div class="strip-item">
@@ -855,7 +977,7 @@ svg {
   </section>
 
   <!-- EN: PLAYBACK, SETUP, POWER & ACCESSORIES -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="en-setup">
     <h2>Playback, Key SETUP Options, Power &amp; System Accessories</h2>
     <div class="cols-2">
       <div class="strip-item">
@@ -877,7 +999,7 @@ svg {
     </div>
   </section>
 
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="en-sources">
     <h2>Sources &amp; References</h2>
     <ol class="measure">
       <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Ricoh Co., Ltd. — Caplio GX100 Camera User Guide (Official PDF Manual, 212 Pages)</a></li>
@@ -888,7 +1010,23 @@ svg {
 </div>
 
 <!-- ==================== INDONESIAN VERSION ==================== -->
-<div id="lang-id" class="page" lang="id">
+<div id="id-page" class="page" lang="id">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../">Katalog</a><span class="sep">/</span><span class="here">Ricoh GX100</span>
+  </nav>
+
+  <nav class="toc" aria-label="Isi halaman">
+    <a href="#id-basics">Dasar</a>
+    <a href="#id-imgset">IMG SET</a>
+    <a href="#id-genres">Genre</a>
+    <a href="#id-recipes">12 resep</a>
+    <a href="#id-map">Kontrol</a>
+    <a href="#id-raw">RAW &amp; kontrol cepat</a>
+    <a href="#id-setup">Setup</a>
+    <a href="#id-sources">Sumber</a>
+  </nav>
+
 
   <header class="span-12">
     <h1>Ricoh Caplio GX100: Seni Memotret, Setingan &amp; Simulasi Film</h1>
@@ -931,7 +1069,7 @@ svg {
   </section>
 
   <!-- ID: DASAR FOTOGRAFI -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="id-basics">
     <div class="split">
       <div class="split-l">
         <h2>Dasar Fotografi: Mengendalikan Cahaya &amp; Ruang Tajam</h2>
@@ -1003,7 +1141,7 @@ svg {
   </section>
 
   <!-- ID: FILTER GAMBAR (IMG SET) -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="id-imgset">
     <h2>Filter Gambar Bawaan (Menu IMG SET)</h2>
     <div class="measure">
       <p>Menu <span class="mono">IMG SET</span> mengatur karakter kontras, ketajaman, dan kepekatan warna langsung pada file JPEG. Jika Anda memotret dalam mode <strong>RAW</strong>, profil <span class="mono">IMG SET</span> hanya memengaruhi file JPEG pendamping, sedangkan file <span class="mono">.DNG</span> tetap menyimpan data sensor murni (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 81, 91–92</a>).</p>
@@ -1063,7 +1201,7 @@ svg {
   </section>
 
   <!-- ID: CONTOH SETINGAN PEMOTRETAN -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="id-genres">
     <h2>Resep Setingan Siap Pakai untuk Berbagai Genre Fotografi</h2>
     <div class="measure">
       <p>Gunakan tabel setingan berikut sebagai titik awal untuk memotret skenario populer dengan GX100. Anda dapat menyimpan dua resep favorit ke posisi <strong>MY1</strong> dan <strong>MY2</strong> lewat <span class="mono">SETUP &rarr; REG. MY SETTINGS</span> agar siap dipakai dalam satu putaran dial (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 140–141</a>).</p>
@@ -1122,7 +1260,7 @@ svg {
   </section>
 
   <!-- ID: 12 FILM SIMULATION RECIPES -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="id-recipes">
     <h2>12 Resep Simulasi Film Analog Terkenal di GX100</h2>
     <div class="measure">
       <p>Berbeda dari kamera modern yang memiliki preset film bernama khusus, Ricoh GX100 memberi Anda <strong>5 tingkat penyesuaian</strong> (<span class="mono">-2, -1, 0, +1, +2</span>) untuk <em>Contrast</em>, <em>Sharpness</em>, dan <em>Color Depth</em> di dalam <span class="mono">IMG SET &rarr; SETTING1 / SETTING2</span> (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 92</a>). Dengan memadukannya bersama <strong>White Balance</strong>, <strong>Exposure Comp.</strong>, dan <em>grain</em> <strong>ISO</strong> CCD, Anda bisa meniru 12 karakter film ikonik langsung dari kamera.</p>
@@ -1147,73 +1285,73 @@ svg {
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr id="id-r01">
             <td><strong>Fujifilm Velvia 50</strong><br><span class="mono">(Slide Vivid)</span></td>
             <td>Contrast: <span class="mono">+2</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">+2</span></td>
             <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">80–100</span> · EV <span class="mono">-0.3</span></td>
             <td>Warna biru langit, hijau daun, dan merah menyala sangat pekat dengan bayangan dalam. Ideal untuk lanskap alam dan matahari terbenam.</td>
           </tr>
-          <tr>
+          <tr id="id-r02">
             <td><strong>Fujifilm Provia 100F</strong><br><span class="mono">(Slide Seimbang)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+1</span></td>
             <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">100</span> · EV <span class="mono">0.0</span></td>
             <td>Warna akurat yang segar dan kontras bersih. Pilihan serbaguna untuk travel dan <em>street photography</em> siang hari.</td>
           </tr>
-          <tr>
+          <tr id="id-r03">
             <td><strong>Fujifilm Classic Chrome</strong><br><span class="mono">(Dokumenter Kalem)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">-2</span></td>
             <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">200</span> · EV <span class="mono">-0.3</span></td>
             <td>Warna lembut agak desaturasi dengan bayangan tegas ala fotojurnalisme majalah dokumenter abad ke-20.</td>
           </tr>
-          <tr>
+          <tr id="id-r04">
             <td><strong>Fujifilm Pro 400H</strong><br><span class="mono">(Airy Pastel)</span></td>
             <td>Contrast: <span class="mono">-2</span> · Sharp: <span class="mono">-1</span> · Color: <span class="mono">-1</span></td>
             <td>WB: <span class="mono">Outdoors</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">+0.7</span></td>
             <td>Tampilan terang, bersih, dan warna pastel ringan ala fotografi gaya hidup Jepang. Cocok untuk kafe cerah dan bunga.</td>
           </tr>
-          <tr>
+          <tr id="id-r05">
             <td><strong>Kodak Portra 400</strong><br><span class="mono">(Warm Portrait)</span></td>
             <td>Contrast: <span class="mono">-1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">-1</span></td>
             <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">200–400</span> · EV <span class="mono">+0.3/+0.7</span></td>
             <td>Warna kulit hangat keemasan, kontras lembut, dan highlight tidak mudah pecah. Terbaik untuk potret dan <em>golden hour</em>.</td>
           </tr>
-          <tr>
+          <tr id="id-r06">
             <td><strong>Kodak Kodachrome 64</strong><br><span class="mono">(Classic Editorial)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">0</span></td>
             <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">0.0</span></td>
             <td>Nada hangat bernostalgia ala majalah era 1970-an dengan ketajaman tegas namun warna merah dan kuning tetap realistis.</td>
           </tr>
-          <tr>
+          <tr id="id-r07">
             <td><strong>Kodak Ektar 100</strong><br><span class="mono">(Rich Earth &amp; Red)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">+1</span> · Color: <span class="mono">+2</span></td>
             <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">80–100</span> · EV <span class="mono">-0.3</span></td>
             <td>Merah pekat dan nada tanah yang kaya dengan detail tajam—cocok untuk jalanan, mobil klasik, dan lanskap kering.</td>
           </tr>
-          <tr>
+          <tr id="id-r08">
             <td><strong>Kodak Gold 200</strong><br><span class="mono">(Sunny Nostalgia)</span></td>
             <td>Contrast: <span class="mono">0</span> · Sharp: <span class="mono">-1</span> · Color: <span class="mono">+1</span></td>
             <td>WB: <span class="mono">Cloudy</span> · ISO <span class="mono">200</span> · EV <span class="mono">+0.3</span></td>
             <td>Pendar kuning keemasan hangat khas foto liburan musim panas dengan ketajaman sedikit lembut.</td>
           </tr>
-          <tr>
+          <tr id="id-r09">
             <td><strong>Technicolor 3-Strip</strong><br><span class="mono">(Cinema Bold)</span></td>
             <td>Contrast: <span class="mono">+2</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+2</span></td>
             <td>WB: <span class="mono">Fluorescent</span> · ISO <span class="mono">100–200</span> · EV <span class="mono">-0.3</span></td>
             <td>Memisahkan merah menyala dan bayangan biru-kehijauan (<em>cyan/teal</em>) ala film Hollywood klasik. Pas untuk neon kota &amp; papan retro.</td>
           </tr>
-          <tr>
+          <tr id="id-r10">
             <td><strong>CineStill 800T</strong><br><span class="mono">(Tungsten Night)</span></td>
             <td>Contrast: <span class="mono">+1</span> · Sharp: <span class="mono">0</span> · Color: <span class="mono">+1</span></td>
             <td>WB: <span class="mono">Incandescent</span> · ISO <span class="mono">800</span> · EV <span class="mono">-0.3</span></td>
             <td>Nuansa malam biru dingin khas film tungsten yang membuat lampu jalan hangat dan neon malam tampil sinematik.</td>
           </tr>
-          <tr>
+          <tr id="id-r11">
             <td><strong>Leica Monochrom / Tri-X</strong><br><span class="mono">(Gritty B&amp;W)</span></td>
             <td>Pakai profil <span class="mono">B&amp;W</span> (atau <span class="mono">HARD</span> lalu ubah B&amp;W)</td>
             <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">400–800</span> · EV <span class="mono">-0.3/-0.7</span></td>
             <td>EV negatif membuat hitam semakin pekat, sementara <strong>ISO 400–800</strong> pada sensor CCD memunculkan <em>grain</em> organik mirip Tri-X.</td>
           </tr>
-          <tr>
+          <tr id="id-r12">
             <td><strong>Ilford HP5 / Vintage Sepia</strong><br><span class="mono">(Tonal &amp; Classic)</span></td>
             <td>Pakai <span class="mono">B&amp;W</span> (EV <span class="mono">+0.3</span>) atau <span class="mono">SEPIA</span></td>
             <td>WB: <span class="mono">Auto</span> · ISO <span class="mono">400</span> · EV <span class="mono">+0.3</span></td>
@@ -1225,7 +1363,7 @@ svg {
   </section>
 
   <!-- ID: LIGHT GALLERY BAND -->
-  <section class="band">
+  <section class="band" id="id-map">
     <div class="split">
       <div class="split-l">
         <h2>Peta Lengkap Mode Dial, Fokus, Metering &amp; Flash</h2>
@@ -1270,7 +1408,7 @@ svg {
   </section>
 
   <!-- ID: KONTROL CEPAT, RAW & FITUR LANJUTAN -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="id-raw">
     <h2>Kontrol Cepat (ADJ., Fn, Step Zoom) &amp; Format File RAW (.DNG)</h2>
     <div class="cols-3">
       <div class="strip-item">
@@ -1338,7 +1476,7 @@ svg {
   </section>
 
   <!-- ID: PLAYBACK, SETUP, DAYA & AKSESORI -->
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="id-setup">
     <h2>Playback, Pengaturan SETUP, Daya &amp; Aksesori Sistem</h2>
     <div class="cols-2">
       <div class="strip-item">
@@ -1360,7 +1498,7 @@ svg {
     </div>
   </section>
 
-  <section class="span-12 sec">
+  <section class="span-12 sec" id="id-sources">
     <h2>Sumber &amp; Referensi</h2>
     <ol class="measure">
       <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Ricoh Co., Ltd. — Caplio GX100 Camera User Guide (Manual Resmi PDF, 212 Halaman)</a></li>

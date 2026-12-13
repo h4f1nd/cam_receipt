@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fujifilm X-M1 — Photography Basics, Settings &amp; 12 Film Recipes (ID/EN)</title>
+<meta name="description" content="Panduan lapangan Fujifilm X-M1: dasar fotografi, 12 resep simulasi film yang benar-benar bisa dimasukkan ke kamera, setingan genre, dan ringkasan manual resmi. Field guide to the X-M1: exposure basics, 12 verified film recipes, genre settings and a manual digest. ID / EN.">
+<link rel="canonical" href="https://h4f1nd.github.io/cam_receipt/fujifilm_xm1/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fujifilm X-M1 — Basics, Settings &amp; 12 Verified Film Recipes">
+<meta property="og:description" content="What the X-M1 can really do, and twelve film looks you can enter on a stock camera. Bilingual ID / EN.">
+<meta property="og:url" content="https://h4f1nd.github.io/cam_receipt/fujifilm_xm1/">
+<meta property="og:image" content="https://h4f1nd.github.io/cam_receipt/fujifilm_xm1/images/xm1-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* cam_receipt · Fujifilm X-M1 field guide
+   Darkroom magazine system (Instrument Serif / Plus Jakarta Sans / Google Sans Code)
+   Bilingual with zero JavaScript: every anchor is language-prefixed (id-* / en-*)
+   and :has() reveals the matching half. Default = Indonesian. */
+
+:root {
+  --paper: #0E1013;
+  --panel: #14181E;
+  --ink: #F4F5F7;
+  --ink2: #D4D8DF;
+  --mute: #A4ABB6;
+  --hair: #262B34;
+  --accent: #E24A33;
+  --accent-text: #FF8E7A;
+  --accent-2: #56A8D8;
+  --accent-2-text: #85C7ED;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16.5px;
+  line-height: 1.68;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { overflow-x: hidden; }
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(226, 74, 51, 0.42);
+}
+a:hover { color: #fff; border-bottom-color: #fff; }
+a:focus-visible { outline: 2px solid var(--accent-2-text); outline-offset: 3px; }
+
+strong { color: var(--ink); font-weight: 600; }
+em { font-style: italic; }
+
+code, .mono {
+  font-family: 'Google Sans Code', ui-monospace, Consolas, monospace;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+/* ---------- persistent site header ---------- */
+.lang-anchor { display: block; height: 0; overflow: hidden; }
+.site-head {
+  border-bottom: 1px solid var(--hair);
+  background: rgba(14, 16, 19, 0.96);
+}
+.site-head .inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 13px clamp(18px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  border: 0;
+  white-space: nowrap;
+}
+.brand:hover { color: var(--ink); }.brand .slash { color: var(--hair); padding: 0 6px; }
+.brand .here { color: var(--accent-text); }
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 7px 10px;
+  border: 1px solid var(--hair);
+  color: var(--ink2);
+}
+.site-nav a:hover { color: #fff; border-color: var(--mute); }
+.site-nav a[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #0E1013;
+}
+.site-nav .lang { display: flex; gap: 0; margin-left: 6px; }
+.site-nav .lang a { border-radius: 0; }
+.site-nav .lang a + a { border-left: 0; }
+body:has(:target[id^="en-"]) .lang .en,
+body:not(:has(:target[id^="en-"])) .lang .id {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---------- page grid & language switch ---------- */
+.page {
+  display: none;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 40px) 96px;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+}
+#id-page { display: grid; }
+body:has(:target[id^="en-"]) #en-page { display: grid; }
+body:has(:target[id^="en-"]) #id-page { display: none; }
+
+/* ---------- sticky table of contents ---------- */
+.toc {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 11px 0;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--hair);
+  background: var(--paper);
+  scrollbar-width: none;
+}
+.toc::-webkit-scrollbar { display: none; }
+.toc {
+  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
+}
+.toc a {
+  flex: 0 0 auto;
+  font-family: 'Google Sans Code', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border: 1px solid var(--hair);
+  padding: 5px 9px;
+}
+.toc a:hover { color: #fff; border-color: var(--mute); }
+
+/* ---------- hero ---------- */
+.hero { grid-column: 1 / -1; padding: 52px 0 0; }
+.eyebrow {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 18px;
+}
+h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(43px, 6.3vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+h1 em { font-style: italic; color: var(--accent-text); }
+.deck {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 66ch;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 52px;
+  padding: 24px 0;
+  margin: 30px 0 34px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.stat { flex: 1 1 150px; }
+.stat b {  display: block;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3.4vw, 50px);
+  line-height: 1;
+  color: var(--accent-text);
+  margin-bottom: 5px;
+}
+.stat span { font-size: 12.5px; color: var(--mute); line-height: 1.4; display: block; max-width: 20ch; }
+
+/* ---------- sections & typography ---------- */
+section { grid-column: 1 / -1; margin-top: 92px; padding-top: 34px; border-top: 1px solid var(--hair); scroll-margin-top: 58px; }
+article[id] { scroll-margin-top: 58px; }
+h2 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(33px, 3.7vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+h4 {
+  font-family: 'Google Sans Code', monospace;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 8px;
+}
+p { color: var(--ink2); margin-bottom: 16px; max-width: 72ch; }
+p.lead { font-size: 18px; color: var(--ink); }
+ul, ol { padding-left: 20px; color: var(--ink2); margin-bottom: 18px; max-width: 72ch; }
+li { margin-bottom: 8px; }
+li:last-child { margin-bottom: 0; }
+.measure { max-width: 72ch; }
+
+/* ---------- images ---------- */
+figure { grid-column: 1 / -1; margin: 30px 0 34px; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--hair); }
+figcaption { font-size: 13px; line-height: 1.5; color: var(--mute); margin-top: 10px; max-width: 82ch; }
+figcaption b { color: var(--ink2); font-weight: 600; }
+
+/* ---------- callouts ---------- */
+.callout {
+  border: 1px solid var(--hair);
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  padding: 20px 22px;
+  margin: 26px 0;
+  max-width: 86ch;
+}
+.callout h3 { margin-bottom: 10px; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout.cool { border-left-color: var(--accent-2); }
+.callout h3 .k { font-family: 'Google Sans Code', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--accent-text); display: block; margin-bottom: 4px; }
+.callout.cool h3 .k { color: var(--accent-2-text); }
+
+/* ---------- steps ---------- */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 24px 0 8px; }
+.step { border-top: 2px solid var(--accent); padding-top: 13px; }
+.step .n { font-family: 'Google Sans Code', monospace; font-size: 11.5px; letter-spacing: 0.1em; color: var(--accent-text); }
+.step h3 { font-size: 16.5px; margin: 5px 0 7px; }
+.step p { font-size: 14px; line-height: 1.55; margin: 0; color: var(--ink2); }
+
+/* ---------- DR ladder ---------- */
+.ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); margin: 22px 0 10px; }
+.ladder div { background: var(--paper); padding: 16px 16px 18px; }
+.ladder b { display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 6px; }
+.ladder span { font-size: 13px; color: var(--mute); display: block; }
+.ladder .hot b { color: var(--accent-text); }
+
+/* ---------- recipe cards ---------- */
+.recipe-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 22px 0 10px; }
+.recipe {
+  border: 1px solid var(--hair);
+  background: var(--panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.r-top { display: flex; align-items: baseline; gap: 10px; }
+.r-num { font-family: 'Google Sans Code', monospace; font-size: 12px; color: var(--accent-text); }
+.recipe h3 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.r-sub { font-size: 12.5px; color: var(--mute); margin: -6px 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border: 1px solid var(--hair);
+  color: var(--mute);
+  white-space: nowrap;
+}
+.tag.native { color: var(--accent-2-text); border-color: #2b4759; }
+.tag.look { color: var(--accent-text); border-color: #5c322b; }
+.tag.min { color: var(--ink); border-color: #3b4351; }
+.r-line { font-size: 13.5px; color: var(--ink2); border-top: 1px solid var(--hair); padding-top: 10px; }
+.r-line span { display: inline-block; margin-right: 12px; white-space: nowrap; }
+.r-line b { font-family: 'Google Sans Code', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); margin-right: 3px; }
+.vals { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); }
+.val { background: var(--paper); padding: 7px 4px 8px; text-align: center; }
+.val span { display: block; font-family: 'Google Sans Code', monospace; font-size: 9px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--mute); margin-bottom: 3px; }
+.val b { font-size: 15px; color: var(--ink); }
+.r-note { font-size: 13.5px; line-height: 1.55; color: var(--ink2); margin: 0; }
+.r-tip { font-size: 12.5px; line-height: 1.5; color: var(--mute); border-left: 2px solid var(--hair); padding-left: 9px; margin: 0; }
+
+/* ---------- chips / quick index ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 10px; }
+.chips a { font-family: 'Google Sans Code', monospace; font-size: 11.5px; padding: 5px 8px; border: 1px solid var(--hair); color: var(--ink2); }
+.chips a:hover { color: #fff; border-color: var(--mute); }
+
+/* ---------- genres ---------- */
+.genre-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 22px 0 8px; }
+.genre { border-top: 2px solid var(--hair); padding-top: 13px; }
+.genre h3 { font-family: 'Instrument Serif', Georgia, serif; font-size: 23px; font-weight: 400; margin-bottom: 8px; }
+.genre dl { font-size: 13.5px; line-height: 1.55; }
+.genre dt { font-family: 'Google Sans Code', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); margin-top: 8px; }
+.genre dd { color: var(--ink2); margin: 2px 0 0; }
+
+/* ---------- dial grid ---------- */
+.dial { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair); border: 1px solid var(--hair); margin: 20px 0 8px; }
+.dial div { background: var(--paper); padding: 13px 14px 15px; }
+.dial b { display: block; font-family: 'Google Sans Code', monospace; font-size: 13px; color: var(--accent-text); margin-bottom: 4px; }
+.dial span { font-size: 13px; color: var(--ink2); line-height: 1.5; display: block; }
+
+/* ---------- spec table ---------- */
+.table-wrap { width: 100%; overflow-x: auto; margin: 22px 0 10px; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px; line-height: 1.55; }
+th { font-family: 'Google Sans Code', monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); padding: 10px 16px 10px 0; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--ink2); }
+td:first-child { color: var(--ink); white-space: nowrap; }
+td .mono { white-space: nowrap; }
+
+/* ---------- light panel ---------- */
+.panel { background: #F1F3F6; color: #14171C; padding: clamp(22px, 3.4vw, 40px); margin: 28px 0; }
+.panel h2, .panel h3, .panel b, .panel strong { color: #14171C; }
+.panel p, .panel li, .panel dd { color: #2C313A; }
+.panel .mono, .panel code { color: #14171C; }
+.panel a { color: #8E2C19; border-bottom-color: rgba(142, 44, 25, 0.4); }
+.panel a:hover { color: #000; border-bottom-color: #000; }
+.panel .tag { border-color: #C9D0DA; color: #4A515C; }
+
+/* ---------- footer ---------- */
+.foot { grid-column: 1 / -1; margin-top: 88px; padding-top: 28px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; align-items: flex-start; }
+.foot p { font-size: 13px; color: var(--mute); max-width: 52ch; margin: 0; }
+.foot .links { display: flex; flex-wrap: wrap; gap: 8px; }
+.foot .links a { font-family: 'Google Sans Code', monospace; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--hair); padding: 6px 9px; color: var(--ink2); }
+
+/* ---------- svg ---------- */
+svg { display: block; width: 100%; height: auto; }
+.fig-scroll { overflow-x: auto; }
+.fig-scroll svg { min-width: 560px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .recipe-grid, .genre-grid, .steps { grid-template-columns: 1fr 1fr; }
+  .dial { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .recipe-grid, .genre-grid, .steps, .dial, .ladder { grid-template-columns: 1fr; }
+  .site-head .inner { padding-top: 10px; padding-bottom: 10px; }
+  .brand { font-size: 23px; }
+  .site-nav a { font-size: 10.5px; padding: 6px 8px; }
+  section { margin-top: 72px; }
+  .stats { gap: 20px 32px; }
+}
+</style>
+</head>
+<body>
+
+<span class="lang-anchor" id="en-top"></span><span class="lang-anchor" id="id-top"></span>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../">cam_receipt<span class="slash">/</span><span class="here">X-M1</span></a>
+    <nav class="site-nav" aria-label="Navigasi situs / Site navigation">
+      <a href="../">Katalog</a>
+      <a href="../ricoh_gx100/">Ricoh GX100</a>
+      <a href="./" aria-current="page">Fujifilm X-M1</a>
+      <span class="lang" aria-label="Bahasa / Language">
+        <a class="id" href="#id-top" hreflang="id" lang="id">ID</a>
+        <a class="en" href="#en-top" hreflang="en" lang="en">EN</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div id="en-page" class="page" lang="en">
+
+<nav class="toc" aria-label="On this page">
+  <a href="#en-start">Start here</a>
+  <a href="#en-basics">Basics</a>
+  <a href="#en-recipes">12 recipes</a>
+  <a href="#en-genres">Genres</a>
+  <a href="#en-controls">Controls</a>
+  <a href="#en-qmenu">Q menu &amp; RAW</a>
+  <a href="#en-setup">Setup &amp; Wi-Fi</a>
+  <a href="#en-specs">Specs</a>
+  <a href="#en-sources">Sources</a>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow">Fujifilm X-M1 · 2013 · X-Trans CMOS I</p>
+  <h1>Twelve film looks for a camera that only has <em>five</em>.</h1>
+  <p class="deck">A field guide checked line by line against the official FUJIFILM X-M1 Owner's Manual: what each dial really does, which settings the sensor actually has, and twelve recipes you can enter on a stock camera today — no firmware myths, no settings that do not exist.</p>
+
+  <div class="stats">
+    <div class="stat"><b>16.3 MP</b><span>APS-C X-Trans CMOS I, no anti-alias filter</span></div>
+    <div class="stat"><b>5</b><span>built-in film simulations</span></div>
+    <div class="stat"><b>12</b><span>verified recipes on this page</span></div>
+    <div class="stat"><b>ISO 200–6400</b><span>extended 100 / 12800 / 25600, JPEG only</span></div>
+  </div>
+</header>
+
+<figure>
+  <img src="images/xm1-hero.jpg" width="1200" height="675" alt="Studio illustration of a silver and black Fujifilm X-M1 style mirrorless camera with a tilting screen and two command dials.">
+  <figcaption><b>Illustration, not a camera sample.</b> The X-M1 has no viewfinder: the tilting 3-inch screen is the only way to frame. Every image on this page is an illustration of a look, not a straight-from-camera file.</figcaption>
+</figure>
+
+<section id="en-start">
+  <h2>Start here: four steps to your first recipe</h2>
+  <p class="lead">You do not need to read this whole page. Do these four things and you are already shooting a recipe.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span class="n">STEP 01</span>
+      <h3>Prep the card</h3>
+      <p>SET-UP → <span class="mono">FORMAT</span> a fresh card. Set image quality to <span class="mono">FINE</span> (or <span class="mono">FINE+RAW</span> if you want to re-develop later).</p>
+    </div>
+    <div class="step">
+      <span class="n">STEP 02</span>
+      <h3>Pick a real mode</h3>
+      <p>Use <span class="mono">P</span>, <span class="mono">A</span>, <span class="mono">S</span>, <span class="mono">M</span> or <span class="mono">C</span>. Scene modes (<span class="mono">SP</span>, <span class="mono">N</span>, <span class="mono">M</span>, <span class="mono">h</span>) and <span class="mono">AUTO</span> choose the film simulation themselves.</p>
+    </div>
+    <div class="step">
+      <span class="n">STEP 03</span>
+      <h3>Enter the values</h3>
+      <p>Press <span class="mono">Q</span>: set film simulation, dynamic range and WB. Then highlight tone, shadow tone, colour, sharpness and noise reduction.</p>
+    </div>
+    <div class="step">
+      <span class="n">STEP 04</span>
+      <h3>Mind the DR rule</h3>
+      <p><span class="mono">DR200%</span> needs ISO 400 or higher. <span class="mono">DR400%</span> needs ISO 800 or higher. Below that the camera stays at DR100% and the look shifts.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3><span class="k">BE HONEST ABOUT THE HARDWARE</span>What the X-M1 cannot do</h3>
+    <ul>
+      <li><strong>No Classic Chrome, Pro Neg, Acros, Eterna, Grain Effect or Clarity.</strong> Those are features of later sensors. The X-M1 has exactly five simulations: PROVIA/STANDARD, Velvia/VIVID, ASTIA/SOFT, MONOCHROME and SEPIA.</li>
+      <li><strong>No viewfinder and no eye sensor.</strong> The tilting LCD is the finder; in hard sun, hold <span class="mono">Q</span> for monitor sunlight mode.</li>
+      <li><strong>Extended ISO is JPEG-only.</strong> With RAW or FINE+RAW selected, L(100), H(12800) and H(25600) reset to ISO 200 / 6400.</li>
+      <li><strong>Recipes are starting points.</strong> Lens, light and taste still decide the final frame.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="en-basics">
+  <h2>The four controls that actually change the picture</h2>
+  <p>The X-M1 is a two-dial camera with a tilting screen. Learn these four and every recipe on the page becomes predictable.</p>
+
+  <h3>1. Aperture — depth, not brightness</h3>
+  <p>On XF lenses, turn the aperture ring. If the ring is set to <span class="mono">A</span>, the sub-command dial takes over. Wide apertures (<span class="mono">f/1.4–f/2.8</span>) separate a subject from the background; <span class="mono">f/8–f/11</span> keeps a landscape sharp edge to edge. Diffraction starts to soften detail beyond roughly f/11 on this sensor.</p>
+
+  <h3>2. Shutter speed — time, and the flash limit</h3>
+  <p>The mechanical shutter runs from <span class="mono">1/4000 s</span> to <span class="mono">30 s</span>, plus <span class="mono">BULB</span> up to 60 minutes with an optional RR-90 remote. Flash syncs at <span class="mono">1/180 s</span> or slower. For exposures of one second or longer, turn <span class="mono">LONG EXPOSURE NR</span> on and switch <span class="mono">IS MODE</span> off on a tripod.</p>
+
+  <h3>3. ISO and dynamic range — two settings, one rule</h3>
+  <p>Native sensitivity is <span class="mono">ISO 200–6400</span> in third-stop steps. Dynamic range decides how much highlight room the JPEG keeps. The camera will not let you cheat the pairing:</p>
+
+  <div class="ladder">
+    <div><b>DR100%</b><span>Standard contrast. Available from ISO 200.</span></div>
+    <div class="hot"><b>DR200%</b><span>One extra stop of highlights. Needs ISO 400 or higher.</span></div>
+    <div class="hot"><b>DR400%</b><span>Two extra stops. Needs ISO 800 or higher.</span></div>
+  </div>
+
+  <p>Auto ISO is the sane default for walking around: default sensitivity <span class="mono">200</span>, maximum <span class="mono">800</span>, minimum shutter <span class="mono">1/60 s</span>. Raise the max to 3200 for night streets, and keep the minimum shutter at <span class="mono">1/250 s</span> for people who move.</p>
+
+  <h3>4. Exposure compensation and white balance</h3>
+  <p>In <span class="mono">P</span>, <span class="mono">S</span> and <span class="mono">A</span>, the main command dial sets exposure compensation from <span class="mono">−2</span> to <span class="mono">+2 EV</span> in third stops. In <span class="mono">M</span> the same dial is your shutter speed, so expose with the indicator instead. Press <span class="mono">DISP/BACK</span> to cycle in the histogram and a framing grid.</p>
+  <p>White balance has eight presets: AUTO, custom, direct sunlight, shade, three fluorescent types and incandescent. Press right inside the WB dialog to open the red/blue shift grid. <strong>The shift is stored per preset</strong> — change from Daylight to Shade and your numbers restart at 0/0, so re-enter them.</p>
+
+  <figure>
+    <div class="fig-scroll"><svg viewBox="0 0 680 430" role="img" aria-label="Chart of the twelve recipes on the white-balance shift grid" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="430" fill="#0E1013"/>
+<line x1="130" y1="55" x2="130" y2="335" stroke="#1C2129" stroke-width="1"/>
+<line x1="230" y1="55" x2="230" y2="335" stroke="#1C2129" stroke-width="1"/>
+<line x1="430" y1="55" x2="430" y2="335" stroke="#1C2129" stroke-width="1"/>
+<line x1="530" y1="55" x2="530" y2="335" stroke="#1C2129" stroke-width="1"/>
+<line x1="80" y1="295" x2="580" y2="295" stroke="#1C2129" stroke-width="1"/>
+<line x1="80" y1="95" x2="580" y2="95" stroke="#1C2129" stroke-width="1"/>
+<line x1="60" y1="195" x2="600" y2="195" stroke="#5A6270" stroke-width="1.2"/>
+<line x1="330" y1="345" x2="330" y2="45" stroke="#5A6270" stroke-width="1.2"/>
+<text x="596" y="219" fill="#A4ABB6" font-family="monospace" font-size="11" text-anchor="end">B + (blue)</text>
+<text x="338" y="40" fill="#A4ABB6" font-family="monospace" font-size="11">R + (red)</text>
+<circle cx="130.0" cy="95.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="130.0" y="99.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+<circle cx="180.0" cy="95.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="180.0" y="99.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">2</text>
+<circle cx="80.0" cy="45.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="80.0" y="49.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">3</text>
+<circle cx="530.0" cy="295.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="530.0" y="299.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">4</text>
+<circle cx="280.0" cy="145.0" r="15" fill="#FF8E7A" stroke="#0E1013" stroke-width="2"/>
+<text x="280.0" y="149.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">5</text>
+<circle cx="439.0" cy="255.0" r="15" fill="#FF8E7A" stroke="#0E1013" stroke-width="2"/>
+<text x="439.0" y="259.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">6</text>
+<circle cx="340.0" cy="206.0" r="15" fill="#F4F5F7" stroke="#0E1013" stroke-width="2"/>
+<text x="340.0" y="210.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">7</text>
+<circle cx="320.0" cy="184.0" r="15" fill="#F4F5F7" stroke="#0E1013" stroke-width="2"/>
+<text x="320.0" y="188.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">8</text>
+<circle cx="430.0" cy="45.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="430.0" y="49.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">9</text>
+<circle cx="230.0" cy="145.0" r="15" fill="#FF8E7A" stroke="#0E1013" stroke-width="2"/>
+<text x="230.0" y="149.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">10</text>
+<circle cx="380.0" cy="195.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="380.0" y="199.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">11</text>
+<circle cx="421.0" cy="235.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="421.0" y="239.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">12</text>
+<circle cx="82" cy="396" r="7" fill="#85C7ED"/>
+<text x="96" y="400" fill="#A4ABB6" font-family="monospace" font-size="11">Native simulation</text>
+<circle cx="282" cy="396" r="7" fill="#FF8E7A"/>
+<text x="296" y="400" fill="#A4ABB6" font-family="monospace" font-size="11">Look-alike</text>
+<circle cx="482" cy="396" r="7" fill="#F4F5F7"/>
+<text x="496" y="400" fill="#A4ABB6" font-family="monospace" font-size="11">Black &amp; white</text>
+</svg></div>
+    <figcaption><b>Where the twelve recipes sit on the WB shift grid.</b> Horizontal axis: blue (B) shift. Vertical axis: red (R) shift. Numbers match the recipe cards below. Recipes 7 and 8 both sit at 0/0; 6 and 12 both sit at B+2 / R−1. Spacing is illustrative — the camera's own grid is wider than the values used here.</figcaption>
+  </figure>
+
+  <div class="callout cool">
+    <h3><span class="k">READ THIS BEFORE BLAMING THE RECIPE</span>Three settings that quietly cancel a look</h3>
+    <ul>
+      <li><strong>Scene modes override the film simulation.</strong> In SP, N, M, h and AUTO the camera picks the simulation for the scene. Recipes only work in P, A, S, M and C.</li>
+      <li><strong>DR below its ISO floor does nothing.</strong> A DR400% recipe shot at ISO 200 is really a DR100% recipe.</li>
+      <li><strong>RAW discards the extended ISO range.</strong> L(100) and the H values exist for JPEG only.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="en-recipes">
+  <h2>Twelve film looks built from five simulations</h2>
+  <p class="lead">Nine of these recipes use a simulation that is really in the camera. Three are look-alikes — clearly labelled — built from a native simulation plus a white-balance shift and a tone curve.</p>
+
+  <p>Every value below can be entered on a stock X-M1 with any firmware. Version 1.50 is simply the last update Fujifilm published (2017), and it only added support for the XF80mm macro and improved AF accuracy; it did not add film simulations. The tone, colour, sharpness and noise-reduction scales are the five-step on-screen scales (<span class="mono">−2 … +2</span>); the largest white-balance shift used here is <span class="mono">R+3 / B−5</span>, well inside the camera's grid.</p>
+
+  <div class="chips" aria-label="Recipe index">
+    <a href="#en-r01">01 Portra 400</a>
+    <a href="#en-r02">02 Kodachrome 64</a>
+    <a href="#en-r03">03 Gold 200</a>
+    <a href="#en-r04">04 CineStill 800T</a>
+    <a href="#en-r05">05 Leica M9</a>
+    <a href="#en-r06">06 Ricoh GR</a>
+    <a href="#en-r07">07 Tri-X</a>
+    <a href="#en-r08">08 Ilford HP5</a>
+    <a href="#en-r09">09 Technicolor</a>
+    <a href="#en-r10">10 Classic Chrome</a>
+    <a href="#en-r11">11 Velvia 50</a>
+    <a href="#en-r12">12 Pro 400H</a>
+  </div>
+
+  <figure>
+    <img src="images/xm1-scene-night.jpg" width="1200" height="675" loading="lazy" alt="Four colour grades of the same dusk diner scene: warm neutral, strongly red, amber, and cool blue.">
+    <figcaption><b>Group 1 · Dusk and neon.</b> Top-left Kodak Portra 400, top-right Kodachrome 64, bottom-left Gold 200, bottom-right CineStill 800T. An illustration of the direction each look takes, not a camera sample.</figcaption>
+  </figure>
+
+  <div class="recipe-grid">
+    <article class="recipe" id="en-r01">
+      <div class="r-top"><span class="r-num">01</span><h3>Kodak Portra 400</h3></div>
+      <p class="r-sub">Warm portrait</p>
+      <div class="tags"><span class="tag native">native · ASTIA</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R+2 B−4</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−1</b></div>
+        <div class="val"><span>Shadow</span><b>−1</b></div>
+        <div class="val"><span>Color</span><b>+1</b></div>
+        <div class="val"><span>Sharp</span><b>−1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Skin stays creamy, highlights roll off instead of clipping. Shoot at +1/3 to +2/3 EV in soft light.</p>
+      <p class="r-tip">Best for portraits, weddings, golden hour. If skin turns orange, pull the shift back to R+1 B−3.</p>
+    </article>
+
+    <article class="recipe" id="en-r02">
+      <div class="r-top"><span class="r-num">02</span><h3>Kodak Kodachrome 64</h3></div>
+      <p class="r-sub">Classic editorial</p>
+      <div class="tags"><span class="tag native">native · PROVIA</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>R+2 B−3</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+1</b></div>
+        <div class="val"><span>Color</span><b>0</b></div>
+        <div class="val"><span>Sharp</span><b>+1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Crisp detail, grounded reds, deeper midtones. The most “editorial” look in the set.</p>
+      <p class="r-tip">Best for travel documentary, Americana, street life. Keep ISO at 400 so DR200% actually engages.</p>
+    </article>
+
+    <article class="recipe" id="en-r03">
+      <div class="r-top"><span class="r-num">03</span><h3>Kodak Gold 200</h3></div>
+      <p class="r-sub">Sunny nostalgia</p>
+      <div class="tags"><span class="tag native">native · ASTIA</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>Shade</span><span><b>shift</b>R+3 B−5</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−1</b></div>
+        <div class="val"><span>Shadow</span><b>0</b></div>
+        <div class="val"><span>Color</span><b>+2</b></div>
+        <div class="val"><span>Sharp</span><b>−1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Amber-yellow summer colour with soft edges — the family-album look.</p>
+      <p class="r-tip">Best for beaches, holidays, snapshots. The shift is strong: in shade it can go muddy, so drop to R+2 B−3 when light is already warm.</p>
+    </article>
+
+    <article class="recipe" id="en-r04">
+      <div class="r-top"><span class="r-num">04</span><h3>CineStill 800T</h3></div>
+      <p class="r-sub">Tungsten night</p>
+      <div class="tags"><span class="tag native">native · PROVIA</span><span class="tag min">DR400 · ISO ≥800</span></div>
+      <div class="r-line"><span><b>wb</b>Incandescent</span><span><b>shift</b>R−2 B+4</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−1</b></div>
+        <div class="val"><span>Shadow</span><b>+1</b></div>
+        <div class="val"><span>Color</span><b>+1</b></div>
+        <div class="val"><span>Sharp</span><b>0</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Cool blue shadows against warm neon, exactly as tungsten-balanced film renders a city at night.</p>
+      <p class="r-tip">Best for night streets, rain, signage at ISO 800–3200. The red halation around lights is a film effect; add it in post — the camera cannot do it.</p>
+    </article>
+  </div>
+
+  <figure>
+    <img src="images/xm1-scene-street.jpg" width="1200" height="675" loading="lazy" alt="Four grades of the same sunlit brick alley: neutral colour, warmer saturated colour, soft black and white, and high-contrast black and white.">
+    <figcaption><b>Group 2 · Hard urban light.</b> Top-left Leica M9 look, top-right Ricoh GR Positive, bottom-left Ilford HP5-style (lifted shadows), bottom-right Tri-X-style (deep blacks). The two monochrome panels differ mainly in how far the shadows fall.</figcaption>
+  </figure>
+
+  <div class="recipe-grid">
+    <article class="recipe" id="en-r05">
+      <div class="r-top"><span class="r-num">05</span><h3>Leica M9 look</h3></div>
+      <p class="r-sub">CCD micro-contrast</p>
+      <div class="tags"><span class="tag look">look-alike</span><span class="tag min">DR100 · ISO ≥200</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R+1 B−1</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+1</b></div>
+        <div class="val"><span>Color</span><b>+1</b></div>
+        <div class="val"><span>Sharp</span><b>+2</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Punchy micro-contrast, rich blacks, restrained colour. Not a Leica profile — an approximation made from PROVIA.</p>
+      <p class="r-tip">Best for architecture and editorial street, with a sharp prime at −1/3 EV.</p>
+    </article>
+
+    <article class="recipe" id="en-r06">
+      <div class="r-top"><span class="r-num">06</span><h3>Ricoh GR Positive</h3></div>
+      <p class="r-sub">Punchy street</p>
+      <div class="tags"><span class="tag look">look-alike</span><span class="tag min">DR100 · ISO ≥200</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>R−1 B+2</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+2</b></div>
+        <div class="val"><span>Color</span><b>−1</b></div>
+        <div class="val"><span>Sharp</span><b>+2</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Deep shadows, punchy blues, slightly held-back greens. Built on Velvia, then colour pulled down so it does not look radioactive.</p>
+      <p class="r-tip">Best for gritty street and concrete. Zone-focus at 2–3 m and let the shadows go dark.</p>
+    </article>
+
+    <article class="recipe" id="en-r07">
+      <div class="r-top"><span class="r-num">07</span><h3>Tri-X 400 look</h3></div>
+      <p class="r-sub">Gritty black and white</p>
+      <div class="tags"><span class="tag native">native · MONOCHROME</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>0 / 0</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+2</b></div>
+        <div class="val"><span>Shadow</span><b>+2</b></div>
+        <div class="val"><span>Color</span><b>0</b></div>
+        <div class="val"><span>Sharp</span><b>+2</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Hard light, silhouettes, expressive faces. Deep blacks and bright highlights with almost no midtone cushion.</p>
+      <p class="r-tip">Shoot at ISO 1600–3200 and −1/3 EV for real sensor grain. The X-M1 has no Grain Effect — the texture you get is sensor noise, and NR −2 simply stops the camera from smearing it.</p>
+    </article>
+
+    <article class="recipe" id="en-r08">
+      <div class="r-top"><span class="r-num">08</span><h3>Ilford HP5 look</h3></div>
+      <p class="r-sub">Tonal documentary</p>
+      <div class="tags"><span class="tag native">native · MONOCHROME</span><span class="tag min">DR400 · ISO ≥800</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>0 / 0</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−1</b></div>
+        <div class="val"><span>Shadow</span><b>−1</b></div>
+        <div class="val"><span>Color</span><b>0</b></div>
+        <div class="val"><span>Sharp</span><b>0</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Open shadows, forgiving midtones, gentle highlight roll-off. The everyday black-and-white.</p>
+      <p class="r-tip">Best for overcast documentary and travel. DR400% is what lifts the shadows; for a punchier negative use DR100% with Shadow +1 instead.</p>
+    </article>
+  </div>
+
+  <figure>
+    <img src="images/xm1-scene-coast.jpg" width="1200" height="675" loading="lazy" alt="Four grades of the same Mediterranean promenade: vivid colour, muted hazy colour, highly saturated colour, and pale pastel colour.">
+    <figcaption><b>Group 3 · Sun and colour.</b> Top-left Technicolor, top-right Classic Chrome-style, bottom-left Velvia 50 Boosted, bottom-right Pro 400H. Again: an illustration of direction, not a camera sample.</figcaption>
+  </figure>
+
+  <div class="recipe-grid">
+    <article class="recipe" id="en-r09">
+      <div class="r-top"><span class="r-num">09</span><h3>Technicolor 3-strip</h3></div>
+      <p class="r-sub">Cinema bold</p>
+      <div class="tags"><span class="tag native">native · Velvia</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R+3 B+2</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+2</b></div>
+        <div class="val"><span>Color</span><b>+2</b></div>
+        <div class="val"><span>Sharp</span><b>+1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Crimson reds against teal-cyan shade — the look of a restored three-strip print.</p>
+      <p class="r-tip">Best for diners, red cars, coastal signage. Use Daylight as the base. The original version of this recipe used Fluorescent 1 for an extra green cast; only do that under real fluorescent light, or skin and white walls will look ill.</p>
+    </article>
+
+    <article class="recipe" id="en-r10">
+      <div class="r-top"><span class="r-num">10</span><h3>Classic Chrome-style</h3></div>
+      <p class="r-sub">Muted documentary</p>
+      <div class="tags"><span class="tag look">look-alike</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>R+1 B−2</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+2</b></div>
+        <div class="val"><span>Color</span><b>−2</b></div>
+        <div class="val"><span>Sharp</span><b>+1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Restrained colour, strong shadow contrast. <strong>Classic Chrome is not in this camera</strong>; this is an ASTIA-based approximation, not the real simulation.</p>
+      <p class="r-tip">Best for muted reportage, fog, concrete and overcast light. Do not expect the exact palette of an X-T2.</p>
+    </article>
+
+    <article class="recipe" id="en-r11">
+      <div class="r-top"><span class="r-num">11</span><h3>Velvia 50 Boosted</h3></div>
+      <p class="r-sub">Vivid landscape</p>
+      <div class="tags"><span class="tag native">native · Velvia</span><span class="tag min">DR100 · ISO ≥200</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R0 B+1</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+1</b></div>
+        <div class="val"><span>Color</span><b>+2</b></div>
+        <div class="val"><span>Sharp</span><b>+1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Jewel blues and greens, deep but clean shadows. The built-in Velvia, pushed a little further.</p>
+      <p class="r-tip">Best for waterfalls, forests and sunrise. Watch the red channel: shoot at −1/3 EV and check the histogram.</p>
+    </article>
+
+    <article class="recipe" id="en-r12">
+      <div class="r-top"><span class="r-num">12</span><h3>Fujifilm Pro 400H</h3></div>
+      <p class="r-sub">Airy pastel</p>
+      <div class="tags"><span class="tag native">native · ASTIA</span><span class="tag min">DR400 · ISO ≥800</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R−1 B+2</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−2</b></div>
+        <div class="val"><span>Shadow</span><b>−2</b></div>
+        <div class="val"><span>Color</span><b>−1</b></div>
+        <div class="val"><span>Sharp</span><b>−1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Low contrast, soft highlight roll-off, clean pastels. The gentlest look on the page.</p>
+      <p class="r-tip">Best for bright cafés, flowers, lifestyle. Shoot at +2/3 EV with ISO 800 so DR400% is available.</p>
+    </article>
+  </div>
+
+  <div class="callout">
+    <h3><span class="k">IF THE LOOK DOES NOT APPEAR</span>Five-minute troubleshooting</h3>
+    <ul>
+      <li><strong>Nothing changes when you switch simulations.</strong> You are in SP, N, M, h, Adv. or AUTO. Move the dial to P, A, S, M or C.</li>
+      <li><strong>DR stays at 100%.</strong> Raise ISO to 400 (DR200%) or 800 (DR400%), or set DR to AUTO and let the camera choose.</li>
+      <li><strong>The WB shift keeps resetting.</strong> Shift is stored per white-balance preset. Re-enter it after every WB change.</li>
+      <li><strong>The colours are too loud.</strong> Drop Colour by one step before you change anything else; Velvia and ASTIA already carry saturation.</li>
+      <li><strong>There is no grain.</strong> Correct — the X-M1 has no grain control. Add it in post, or shoot at ISO 1600+ with NR −2 for real noise.</li>
+    </ul>
+  </div>
+
+  <div class="callout cool">
+    <h3><span class="k">KEEP A LOOK PERMANENTLY</span>Save it to C mode</h3>
+    <p>Enter a recipe, then <span class="mono">SHOOTING MENU → CUSTOM SET</span> and save. Rotating the dial to <span class="mono">C</span> recalls the whole set: film simulation, DR, colour, tones, sharpness, NR, metering, flash mode and WB. The X-M1 has one custom slot, so save the look you use most and write the others down.</p>
+  </div>
+</section>
+
+<section id="en-genres">
+  <h2>Ready-to-shoot settings by genre</h2>
+  <p>Start from these, then apply one recipe from above. Exposure values assume the kit zoom; adapt for faster glass.</p>
+
+  <div class="genre-grid">
+    <div class="genre">
+      <h3>Landscape</h3>
+      <dl>
+        <dt>Exposure</dt><dd><span class="mono">A</span> · f/8–f/11 · ISO 200 · EV −0.3</dd>
+        <dt>Focus &amp; metering</dt><dd>AREA at the horizon · MULTI</dd>
+        <dt>Look &amp; field tip</dt><dd>Velvia 50 Boosted. Enable GRID 9 and keep the horizon on a third.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Portrait</h3>
+      <dl>
+        <dt>Exposure</dt><dd><span class="mono">A</span> · f/1.4–f/2.8 · ISO 200–400 · EV +0.3</dd>
+        <dt>Focus &amp; metering</dt><dd>AREA on the near eye · FACE DETECTION on · AVERAGE</dd>
+        <dt>Look &amp; field tip</dt><dd>Portra 400. For backlit twilight, use SLOW SYNCHRO with the pop-up flash.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Street</h3>
+      <dl>
+        <dt>Exposure</dt><dd><span class="mono">A</span> · f/5.6–f/8 · AUTO ISO max 1600, min 1/250 s</dd>
+        <dt>Focus &amp; metering</dt><dd>MANUAL zone focus at 2–3 m · INSTANT AF on Fn · MULTI</dd>
+        <dt>Look &amp; field tip</dt><dd>Ricoh GR Positive or Tri-X. Hold DISP/BACK for silent mode.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Macro &amp; food</h3>
+      <dl>
+        <dt>Exposure</dt><dd><span class="mono">A</span> · f/4–f/5.6 · ISO 200–400</dd>
+        <dt>Focus &amp; metering</dt><dd>Press left for macro · MF with FOCUS PEAK HIGHLIGHT · SPOT</dd>
+        <dt>Look &amp; field tip</dt><dd>Gold 200 or plain ASTIA. Tilt the screen up to shoot a table from above.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Night &amp; light trails</h3>
+      <dl>
+        <dt>Exposure</dt><dd><span class="mono">M</span> · f/8 · 4–30 s or BULB · ISO 200</dd>
+        <dt>Setup</dt><dd>MF · IS MODE off · 2 SEC self-timer · LONG EXPOSURE NR on</dd>
+        <dt>Look &amp; field tip</dt><dd>CineStill 800T. Handheld, open to f/2 and ISO 800–3200 instead.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Sport &amp; action</h3>
+      <dl>
+        <dt>Exposure</dt><dd><span class="mono">S</span> · 1/500–1/1000 s · AUTO ISO</dd>
+        <dt>Focus &amp; burst</dt><dd>CONTINUOUS or TRACKING · burst 5.6 fps</dd>
+        <dt>Look &amp; field tip</dt><dd>Kodachrome 64. Set IS MODE to CONTINUOUS + MOTION so the camera raises shutter speed for movement.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="en-controls">
+  <h2>Every dial, focus mode and flash setting</h2>
+
+  <h3>The mode dial has twelve positions</h3>
+  <div class="dial">
+    <div><b>SR AUTO</b><span>Advanced SR Auto: the camera reads the scene and picks one of 16 setups.</span></div>
+    <div><b>AUTO</b><span>Point-and-shoot. Quieter single AF, no scene detection.</span></div>
+    <div><b>P</b><span>Program AE. Sub-dial performs program shift.</span></div>
+    <div><b>S</b><span>Shutter-priority AE. Main dial sets the speed.</span></div>
+    <div><b>A</b><span>Aperture-priority AE. Aperture ring, or sub-dial if the ring is on A.</span></div>
+    <div><b>M</b><span>Manual exposure, including BULB.</span></div>
+    <div><b>C</b><span>Custom: recalls your saved CUSTOM SET.</span></div>
+    <div><b>SP</b><span>Scene position: ten more scenes, from Portrait Enhancer to Text.</span></div>
+    <div><b>Adv.</b><span>Advanced filters or multiple exposure.</span></div>
+    <div><b>Sport</b><span>Sport scene from the dial (running-figure icon).</span></div>
+    <div><b>Landscape</b><span>Landscape scene from the dial (mountain icon).</span></div>
+    <div><b>Portrait</b><span>Portrait scene from the dial (face icon).</span></div>
+  </div>
+  <p><strong>Beginners:</strong> stay in <span class="mono">P</span> or <span class="mono">A</span>. Use <span class="mono">SR AUTO</span> only when you truly do not want to think; it overrides the look.</p>
+
+  <h3>Five focus modes and focus peaking</h3>
+  <p><span class="mono">MANUAL</span>, <span class="mono">MULTI</span>, <span class="mono">AREA</span>, <span class="mono">CONTINUOUS</span> and <span class="mono">TRACKING</span>. In AREA, press up and rotate the sub-dial to resize the frame from 50% to 150%, then press the dial centre to reset. In manual focus, press the dial centre to magnify; press and hold it to choose <span class="mono">FOCUS PEAK HIGHLIGHT</span> (low or high). Manual lenses also need <span class="mono">SHOOT WITHOUT LENS</span> enabled.</p>
+
+  <h3>Three metering modes</h3>
+  <p><span class="mono">MULTI</span> reads the whole frame in 256 zones and is right most of the time. <span class="mono">SPOT</span> meters a 2% patch at the centre — the tool for backlight. <span class="mono">AVERAGE</span> keeps exposure consistent across a series. Spot and average only take effect with face detection off.</p>
+
+  <h3>The pop-up flash</h3>
+  <p>Guide number 7 m at ISO 200, sync up to 1/180 s. Modes: AUTO, FORCED, SLOW SYNCHRO, 2ND CURTAIN and COMMANDER, each also available with red-eye reduction. For twilight portraits, SLOW SYNCHRO keeps the background alive; for moving subjects at night, 2ND CURTAIN puts the trail behind them.</p>
+
+  <h3>Advanced filters</h3>
+  <p>Eight filters — Toy Camera, Miniature, Pop Color, High-Key, Low-Key, Dynamic Tone, Soft Focus and Partial Color — plus a Multiple Exposure mode that blends two frames. Partial Color comes in six hues (red, orange, yellow, green, blue, purple) and keeps only that colour.</p>
+</section>
+
+<section id="en-qmenu">
+  <h2>The Q menu, RAW conversion and burst shooting</h2>
+
+  <h3>Sixteen settings in one screen</h3>
+  <p>Press <span class="mono">Q</span> while shooting for shooting mode, focus mode, ISO, dynamic range, noise reduction, image size, image quality, film simulation, highlight tone, shadow tone, colour, sharpness, self-timer, IS mode, flash mode and LCD brightness. This is the fastest way to enter a recipe: everything except white balance is already here.</p>
+
+  <h3>Re-develop a RAW file in-camera</h3>
+  <p>Shoot <span class="mono">FINE+RAW</span>, then during playback press <span class="mono">MENU/OK → RAW CONVERSION</span>. Choose a <span class="mono">.RAF</span> file and produce a new JPEG with a different film simulation, dynamic range, WB shift, colour, tone curve, sharpness, noise reduction or push/pull from <span class="mono">−1</span> to <span class="mono">+3 EV</span>. It is the cheapest way to test all twelve recipes on one frame.</p>
+
+  <h3>Bracketing, burst and movies</h3>
+  <ul>
+    <li><strong>Bracketing:</strong> press down (burst) for AE, ISO, film simulation or dynamic-range bracketing. Film-simulation bracketing gives you three looks from one press.</li>
+    <li><strong>Burst:</strong> 5.6 fps for about 30 JPEG frames, or 3.0 fps for about 50. RAW bursts are shorter and take longer to clear — Fujifilm does not publish a figure, so test your own card.</li>
+    <li><strong>Movies:</strong> 1080/30p for up to 14 minutes, or 720/30p for up to 27 minutes, H.264 with stereo sound. Aperture can be set manually in A and M before recording starts.</li>
+  </ul>
+</section>
+
+<section id="en-setup">
+  <h2>Setup, Wi-Fi and what to buy next</h2>
+
+  <h3>Three shortcuts worth memorising</h3>
+  <ul>
+    <li>Hold <span class="mono">DISP/BACK</span> for about a second: silent mode (speaker, flash and AF illuminator off).</li>
+    <li>Hold <span class="mono">Q</span>: monitor sunlight mode.</li>
+    <li>Hold <span class="mono">MENU/OK</span>: control lock, so the selector and Q button cannot be knocked.</li>
+  </ul>
+  <p>In SET-UP, set <span class="mono">SENSOR CLEANING</span> to “when switched off”, choose <span class="mono">FRAME NO.</span> continuous, and format cards in-camera rather than on a computer.</p>
+
+  <h3>Wi-Fi is older than your phone</h3>
+  <p>During playback press the <span class="mono">Fn (Wi-Fi)</span> button, then choose wireless transfer. The X-M1 was built around the <strong>FUJIFILM Camera Application</strong>, which predates today's Camera Remote and is no longer maintained; if it will not install, use an SD-card reader or <span class="mono">PC AUTO SAVE</span>. Two limits are worth knowing before you rely on it: <strong>RAW files cannot be uploaded</strong>, and images are resized for the phone by default (turn <span class="mono">RESIZE IMAGE FOR SMARTPHONE</span> off if you need full size). Geotagging works the other way round — the camera downloads location data from the phone.</p>
+
+  <h3>Accessories that still make sense</h3>
+  <ul>
+    <li><strong>NP-W126 battery</strong> — the original capacity, about 350 shots CIPA. Buy two.</li>
+    <li><strong>RR-90 remote release</strong> — needed for exposures longer than 30 seconds in BULB.</li>
+    <li><strong>FUJIFILM M mount adapter</strong> — the X-M1 has no mirror to cause slap, and focus peaking works well; enable SHOOT WITHOUT LENS and set the adapter's focal length for distortion correction.</li>
+  </ul>
+</section>
+
+<section id="en-specs">
+  <h2>Verified specifications</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td>Sensor</td><td>23.6 × 15.6 mm X-Trans CMOS I, 16.3 MP effective, no optical low-pass filter</td></tr>
+        <tr><td>Mount</td><td>FUJIFILM X mount</td></tr>
+        <tr><td>Sensitivity</td><td>ISO 200–6400 in 1/3 EV; extended L(100), H(12800), H(25600), JPEG only</td></tr>
+        <tr><td>Shutter</td><td>1/4000–30 s; BULB to 60 min; flash sync 1/180 s</td></tr>
+        <tr><td>Exposure comp.</td><td>−2 to +2 EV in 1/3 EV</td></tr>
+        <tr><td>AF</td><td>Contrast-detect TTL, 49 areas (7 × 7), frame size 50–150%</td></tr>
+        <tr><td>Metering</td><td>256-zone TTL: MULTI, SPOT (2%), AVERAGE</td></tr>
+        <tr><td>Flash</td><td>Pop-up, GN 7 m at ISO 200; hot shoe with TTL contacts</td></tr>
+        <tr><td>Screen</td><td>3.0 in, 920k dots, tilting, approx. 100% coverage; no viewfinder</td></tr>
+        <tr><td>Movies</td><td>1080/30p up to 14 min; 720/30p up to 27 min; H.264, stereo</td></tr>
+        <tr><td>Storage</td><td>SD / SDHC / SDXC; JPEG, RAF RAW, RAW+JPEG</td></tr>
+        <tr><td>Battery</td><td>NP-W126, approx. 350 frames CIPA</td></tr>
+        <tr><td>Size &amp; weight</td><td>116.9 × 66.5 × 39.0 mm; 280 g body, 330 g with battery and card</td></tr>
+        <tr><td>Wireless</td><td>IEEE 802.11b/g/n; FUJIFILM Camera Application, PC AutoSave</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="en-sources">
+  <h2>Sources and how this page was checked</h2>
+  <ul>
+    <li><a href="https://dl.fujifilm-x.com/support/manual/x/fujifilm_xm1_manual_en.pdf" target="_blank" rel="noopener noreferrer">FUJIFILM X-M1 Owner's Manual</a> (PDF, BL03801-100) — film simulations p. 61, dynamic range p. 71, colour/sharpness/tones p. 71–72, WB p. 45, ISO p. 47, focus p. 49–51, metering p. 56, bracketing p. 60, flash p. 27–28, Q menu p. 32, RAW conversion p. 81, movie p. 30 and 124, specifications p. 123–125.</li>
+    <li><a href="https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-m1/" target="_blank" rel="noopener noreferrer">Fujifilm X-M1 firmware</a> — version 1.50 release notes; compatibility and AF accuracy only.</li>
+    <li><a href="https://fujixweekly.com/fujifilm-x-trans-i-recipes/" target="_blank" rel="noopener noreferrer">FUJI X WEEKLY — X-Trans I recipes</a> — community recipe reference for this sensor generation.</li>
+    <li><a href="https://www.fujifilm-x.com/global/products/cameras/x-m1/" target="_blank" rel="noopener noreferrer">Fujifilm X-M1 product page</a> — hardware overview.</li>
+  </ul>
+  <p>Every menu name, value range and page reference on this page was checked against the owner's manual on 13 December 2026. Where the manual does not state a range — the exact number of tone steps, or the absolute edge of the WB grid — this page says so instead of inventing a number.</p>
+</section>
+
+<footer class="foot">
+  <p>Independent notes, not affiliated with Fujifilm or Ricoh. Brand names and manual quotations belong to their owners. Recipes are starting points, not guarantees.</p>
+  <div class="links">
+    <a href="../">Catalogue</a>
+    <a href="../ricoh_gx100/">Ricoh GX100</a>
+    <a href="#en-top">Back to top</a>
+  </div>
+</footer>
+
+</div>
+
+<div id="id-page" class="page" lang="id">
+
+<nav class="toc" aria-label="Isi halaman">
+  <a href="#id-mulai">Mulai di sini</a>
+  <a href="#id-dasar">Dasar</a>
+  <a href="#id-resep">12 resep</a>
+  <a href="#id-genre">Genre</a>
+  <a href="#id-kontrol">Kontrol</a>
+  <a href="#id-qmenu">Q menu &amp; RAW</a>
+  <a href="#id-setup">Setup &amp; Wi-Fi</a>
+  <a href="#id-spek">Spesifikasi</a>
+  <a href="#id-sumber">Sumber</a>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow">Fujifilm X-M1 · 2013 · X-Trans CMOS I</p>
+  <h1>Dua belas karakter film untuk kamera yang hanya punya <em>lima</em>.</h1>
+  <p class="deck">Panduan lapangan yang dicek baris per baris terhadap FUJIFILM X-M1 Owner's Manual resmi: fungsi tiap dial, setingan yang benar-benar ada di sensor ini, dan dua belas resep yang bisa Anda masukkan ke kamera standar hari ini — tanpa mitos firmware, tanpa nilai yang tidak ada di menu.</p>
+
+  <div class="stats">
+    <div class="stat"><b>16,3 MP</b><span>APS-C X-Trans CMOS I, tanpa filter anti-alias</span></div>
+    <div class="stat"><b>5</b><span>simulasi film bawaan</span></div>
+    <div class="stat"><b>12</b><span>resep terverifikasi di halaman ini</span></div>
+    <div class="stat"><b>ISO 200–6400</b><span>ekstensi 100 / 12800 / 25600, hanya JPEG</span></div>
+  </div>
+</header>
+
+<figure>
+  <img src="images/xm1-hero.jpg" width="1200" height="675" alt="Ilustrasi studio kamera mirrorless bergaya Fujifilm X-M1 berwarna silver-hitam dengan layar lipat dan dua dial.">
+  <figcaption><b>Ilustrasi, bukan hasil kamera.</b> X-M1 tidak punya viewfinder: layar 3 inci yang bisa dilipat adalah satu-satunya cara membidik. Semua gambar di halaman ini adalah ilustrasi karakter warna, bukan file langsung dari kamera.</figcaption>
+</figure>
+
+<section id="id-mulai">
+  <h2>Mulai di sini: empat langkah ke resep pertama</h2>
+  <p class="lead">Anda tidak perlu membaca seluruh halaman. Lakukan empat hal ini dan Anda sudah memotret dengan sebuah resep.</p>
+
+  <div class="steps">
+    <div class="step">
+      <span class="n">LANGKAH 01</span>
+      <h3>Siapkan kartu</h3>
+      <p><span class="mono">SET-UP → FORMAT</span> kartu baru. Set kualitas gambar ke <span class="mono">FINE</span> (atau <span class="mono">FINE+RAW</span> kalau ingin mengolah ulang nanti).</p>
+    </div>
+    <div class="step">
+      <span class="n">LANGKAH 02</span>
+      <h3>Pilih mode yang benar</h3>
+      <p>Pakai <span class="mono">P</span>, <span class="mono">A</span>, <span class="mono">S</span>, <span class="mono">M</span>, atau <span class="mono">C</span>. Mode scene (<span class="mono">SP</span>, <span class="mono">N</span>, <span class="mono">M</span>, <span class="mono">h</span>) dan <span class="mono">AUTO</span> memilih simulasi film sendiri.</p>
+    </div>
+    <div class="step">
+      <span class="n">LANGKAH 03</span>
+      <h3>Masukkan nilainya</h3>
+      <p>Tekan <span class="mono">Q</span>: atur simulasi film, dynamic range, dan WB. Lalu highlight tone, shadow tone, color, sharpness, dan noise reduction.</p>
+    </div>
+    <div class="step">
+      <span class="n">LANGKAH 04</span>
+      <h3>Patuhi aturan DR</h3>
+      <p><span class="mono">DR200%</span> butuh ISO 400 ke atas. <span class="mono">DR400%</span> butuh ISO 800 ke atas. Di bawah itu kamera tetap di DR100% dan karakternya berubah.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3><span class="k">JUJUR SOAL HARDWARE</span>Yang tidak bisa dilakukan X-M1</h3>
+    <ul>
+      <li><strong>Tidak ada Classic Chrome, Pro Neg, Acros, Eterna, Grain Effect, atau Clarity.</strong> Itu fitur sensor generasi berikutnya. X-M1 hanya punya lima simulasi: PROVIA/STANDARD, Velvia/VIVID, ASTIA/SOFT, MONOCHROME, dan SEPIA.</li>
+      <li><strong>Tidak ada viewfinder dan eye sensor.</strong> Layar lipat adalah pembidiknya; saat matahari keras, tahan <span class="mono">Q</span> untuk monitor sunlight mode.</li>
+      <li><strong>ISO ekstensi hanya untuk JPEG.</strong> Kalau kualitas gambar RAW atau FINE+RAW, L(100), H(12800), dan H(25600) kembali ke ISO 200 / 6400.</li>
+      <li><strong>Resep adalah titik awal.</strong> Lensa, cahaya, dan selera tetap menentukan hasil akhir.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="id-dasar">
+  <h2>Empat kontrol yang benar-benar mengubah foto</h2>
+  <p>X-M1 adalah kamera dua dial dengan layar lipat. Kuasai empat hal ini dan semua resep di halaman ini jadi mudah ditebak hasilnya.</p>
+
+  <h3>1. Aperture — kedalaman, bukan kecerahan</h3>
+  <p>Di lensa XF, putar cincin aperture. Kalau cincin di posisi <span class="mono">A</span>, sub-command dial yang mengambil alih. Aperture lebar (<span class="mono">f/1.4–f/2.8</span>) memisahkan subjek dari latar; <span class="mono">f/8–f/11</span> menjaga lanskap tajam dari tepi ke tepi. Di sensor ini, difraksi mulai melembutkan detail di atas sekitar f/11.</p>
+
+  <h3>2. Shutter speed — waktu, dan batas flash</h3>
+  <p>Shutter mekanis berjalan dari <span class="mono">1/4000 s</span> sampai <span class="mono">30 s</span>, plus <span class="mono">BULB</span> hingga 60 menit dengan remote RR-90 opsional. Flash sinkron di <span class="mono">1/180 s</span> atau lebih lambat. Untuk eksposur satu detik ke atas, nyalakan <span class="mono">LONG EXPOSURE NR</span> dan matikan <span class="mono">IS MODE</span> saat memakai tripod.</p>
+
+  <h3>3. ISO dan dynamic range — dua setingan, satu aturan</h3>
+  <p>Sensitivitas native <span class="mono">ISO 200–6400</span> dalam langkah sepertiga stop. Dynamic range menentukan seberapa banyak ruang highlight yang disimpan JPEG. Kamera tidak mengizinkan Anda melanggar pasangannya:</p>
+
+  <div class="ladder">
+    <div><b>DR100%</b><span>Kontras standar. Tersedia mulai ISO 200.</span></div>
+    <div class="hot"><b>DR200%</b><span>Satu stop highlight tambahan. Butuh ISO 400 ke atas.</span></div>
+    <div class="hot"><b>DR400%</b><span>Dua stop tambahan. Butuh ISO 800 ke atas.</span></div>
+  </div>
+
+  <p>Auto ISO adalah default yang waras untuk jalan-jalan: sensitivitas default <span class="mono">200</span>, maksimum <span class="mono">800</span>, shutter minimum <span class="mono">1/60 s</span>. Naikkan maksimum ke 3200 untuk jalan malam, dan jaga shutter minimum di <span class="mono">1/250 s</span> untuk orang yang bergerak.</p>
+
+  <h3>4. Kompensasi eksposur dan white balance</h3>
+  <p>Di <span class="mono">P</span>, <span class="mono">S</span>, dan <span class="mono">A</span>, main command dial mengatur kompensasi eksposur dari <span class="mono">−2</span> sampai <span class="mono">+2 EV</span> dalam sepertiga stop. Di <span class="mono">M</span> dial yang sama menjadi shutter speed, jadi eksposlah lewat indikator. Tekan <span class="mono">DISP/BACK</span> untuk memunculkan histogram dan grid komposisi.</p>
+  <p>White balance punya delapan preset: AUTO, custom, direct sunlight, shade, tiga tipe fluorescent, dan incandescent. Tekan kanan di dialog WB untuk membuka grid shift merah/biru. <strong>Shift disimpan per preset</strong> — pindah dari Daylight ke Shade dan angka Anda kembali ke 0/0, jadi masukkan ulang.</p>
+
+  <figure>
+    <div class="fig-scroll"><svg viewBox="0 0 680 430" role="img" aria-label="Grafik dua belas resep pada grid WB shift" xmlns="http://www.w3.org/2000/svg">
+<rect width="680" height="430" fill="#0E1013"/>
+<line x1="130" y1="55" x2="130" y2="335" stroke="#1C2129" stroke-width="1"/>
+<line x1="230" y1="55" x2="230" y2="335" stroke="#1C2129" stroke-width="1"/>
+<line x1="430" y1="55" x2="430" y2="335" stroke="#1C2129" stroke-width="1"/>
+<line x1="530" y1="55" x2="530" y2="335" stroke="#1C2129" stroke-width="1"/>
+<line x1="80" y1="295" x2="580" y2="295" stroke="#1C2129" stroke-width="1"/>
+<line x1="80" y1="95" x2="580" y2="95" stroke="#1C2129" stroke-width="1"/>
+<line x1="60" y1="195" x2="600" y2="195" stroke="#5A6270" stroke-width="1.2"/>
+<line x1="330" y1="345" x2="330" y2="45" stroke="#5A6270" stroke-width="1.2"/>
+<text x="596" y="219" fill="#A4ABB6" font-family="monospace" font-size="11" text-anchor="end">B + (biru)</text>
+<text x="338" y="40" fill="#A4ABB6" font-family="monospace" font-size="11">R + (merah)</text>
+<circle cx="130.0" cy="95.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="130.0" y="99.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">1</text>
+<circle cx="180.0" cy="95.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="180.0" y="99.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">2</text>
+<circle cx="80.0" cy="45.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="80.0" y="49.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">3</text>
+<circle cx="530.0" cy="295.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="530.0" y="299.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">4</text>
+<circle cx="280.0" cy="145.0" r="15" fill="#FF8E7A" stroke="#0E1013" stroke-width="2"/>
+<text x="280.0" y="149.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">5</text>
+<circle cx="439.0" cy="255.0" r="15" fill="#FF8E7A" stroke="#0E1013" stroke-width="2"/>
+<text x="439.0" y="259.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">6</text>
+<circle cx="340.0" cy="206.0" r="15" fill="#F4F5F7" stroke="#0E1013" stroke-width="2"/>
+<text x="340.0" y="210.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">7</text>
+<circle cx="320.0" cy="184.0" r="15" fill="#F4F5F7" stroke="#0E1013" stroke-width="2"/>
+<text x="320.0" y="188.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">8</text>
+<circle cx="430.0" cy="45.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="430.0" y="49.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">9</text>
+<circle cx="230.0" cy="145.0" r="15" fill="#FF8E7A" stroke="#0E1013" stroke-width="2"/>
+<text x="230.0" y="149.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">10</text>
+<circle cx="380.0" cy="195.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="380.0" y="199.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">11</text>
+<circle cx="421.0" cy="235.0" r="15" fill="#85C7ED" stroke="#0E1013" stroke-width="2"/>
+<text x="421.0" y="239.0" fill="#0E1013" font-family="monospace" font-size="11" font-weight="600" text-anchor="middle">12</text>
+<circle cx="82" cy="396" r="7" fill="#85C7ED"/>
+<text x="96" y="400" fill="#A4ABB6" font-family="monospace" font-size="11">Simulasi native</text>
+<circle cx="282" cy="396" r="7" fill="#FF8E7A"/>
+<text x="296" y="400" fill="#A4ABB6" font-family="monospace" font-size="11">Tiruan</text>
+<circle cx="482" cy="396" r="7" fill="#F4F5F7"/>
+<text x="496" y="400" fill="#A4ABB6" font-family="monospace" font-size="11">Hitam-putih</text>
+</svg></div>
+    <figcaption><b>Posisi dua belas resep di grid WB shift.</b> Sumbu horizontal: shift biru (B). Sumbu vertikal: shift merah (R). Angka sesuai kartu resep di bawah. Resep 7 dan 8 sama-sama di 0/0; resep 6 dan 12 sama-sama di B+2 / R−1. Jaraknya ilustratif — grid kamera lebih lebar daripada nilai yang dipakai di sini.</figcaption>
+  </figure>
+
+  <div class="callout cool">
+    <h3><span class="k">BACA INI SEBELUM MENYALAHKAN RESEP</span>Tiga setingan yang diam-diam membatalkan karakter</h3>
+    <ul>
+      <li><strong>Mode scene menimpa simulasi film.</strong> Di SP, N, M, h, dan AUTO kamera yang memilih simulasi sesuai scene. Resep hanya bekerja di P, A, S, M, dan C.</li>
+      <li><strong>DR di bawah batas ISO-nya tidak berefek.</strong> Resep DR400% yang dipotret di ISO 200 sebenarnya menjadi resep DR100%.</li>
+      <li><strong>RAW membuang ISO ekstensi.</strong> L(100) dan nilai H hanya ada untuk JPEG.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="id-resep">
+  <h2>Dua belas karakter film dari lima simulasi</h2>
+  <p class="lead">Sembilan resep memakai simulasi yang benar-benar ada di kamera. Tiga adalah tiruan — diberi label jelas — yang dibangun dari simulasi native plus WB shift dan kurva tone.</p>
+
+  <p>Semua nilai di bawah bisa dimasukkan ke X-M1 standar dengan firmware apa pun. Versi 1.50 hanyalah update terakhir dari Fujifilm (2017), dan isinya hanya dukungan lensa XF80mm serta perbaikan akurasi AF; tidak ada simulasi film baru. Skala tone, color, sharpness, dan noise reduction adalah skala lima langkah di layar (<span class="mono">−2 … +2</span>); WB shift terbesar di sini adalah <span class="mono">R+3 / B−5</span>, jauh di dalam grid kamera.</p>
+
+  <div class="chips" aria-label="Indeks resep">
+    <a href="#id-r01">01 Portra 400</a>
+    <a href="#id-r02">02 Kodachrome 64</a>
+    <a href="#id-r03">03 Gold 200</a>
+    <a href="#id-r04">04 CineStill 800T</a>
+    <a href="#id-r05">05 Leica M9</a>
+    <a href="#id-r06">06 Ricoh GR</a>
+    <a href="#id-r07">07 Tri-X</a>
+    <a href="#id-r08">08 Ilford HP5</a>
+    <a href="#id-r09">09 Technicolor</a>
+    <a href="#id-r10">10 Classic Chrome</a>
+    <a href="#id-r11">11 Velvia 50</a>
+    <a href="#id-r12">12 Pro 400H</a>
+  </div>
+
+  <figure>
+    <img src="images/xm1-scene-night.jpg" width="1200" height="675" loading="lazy" alt="Empat gradasi warna dari scene restoran yang sama saat senja: netral hangat, merah kuat, kuning amber, dan biru dingin.">
+    <figcaption><b>Grup 1 · Senja dan neon.</b> Kiri atas Kodak Portra 400, kanan atas Kodachrome 64, kiri bawah Gold 200, kanan bawah CineStill 800T. Ilustrasi arah karakter tiap look, bukan contoh hasil kamera.</figcaption>
+  </figure>
+
+  <div class="recipe-grid">
+    <article class="recipe" id="id-r01">
+      <div class="r-top"><span class="r-num">01</span><h3>Kodak Portra 400</h3></div>
+      <p class="r-sub">Potret hangat</p>
+      <div class="tags"><span class="tag native">native · ASTIA</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R+2 B−4</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−1</b></div>
+        <div class="val"><span>Shadow</span><b>−1</b></div>
+        <div class="val"><span>Color</span><b>+1</b></div>
+        <div class="val"><span>Sharp</span><b>−1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Kulit tetap creamy, highlight melunak alih-alih pecah. Potret di +1/3 sampai +2/3 EV saat cahaya lembut.</p>
+      <p class="r-tip">Cocok untuk potret, pernikahan, golden hour. Kalau kulit jadi oranye, turunkan shift ke R+1 B−3.</p>
+    </article>
+
+    <article class="recipe" id="id-r02">
+      <div class="r-top"><span class="r-num">02</span><h3>Kodak Kodachrome 64</h3></div>
+      <p class="r-sub">Editorial klasik</p>
+      <div class="tags"><span class="tag native">native · PROVIA</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>R+2 B−3</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+1</b></div>
+        <div class="val"><span>Color</span><b>0</b></div>
+        <div class="val"><span>Sharp</span><b>+1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Detail tegas, merah yang membumi, midtone lebih dalam. Look paling “editorial” di halaman ini.</p>
+      <p class="r-tip">Cocok untuk travel dokumenter, Americana, kehidupan jalanan. Jaga ISO di 400 supaya DR200% benar-benar aktif.</p>
+    </article>
+
+    <article class="recipe" id="id-r03">
+      <div class="r-top"><span class="r-num">03</span><h3>Kodak Gold 200</h3></div>
+      <p class="r-sub">Nostalgia musim panas</p>
+      <div class="tags"><span class="tag native">native · ASTIA</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>Shade</span><span><b>shift</b>R+3 B−5</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−1</b></div>
+        <div class="val"><span>Shadow</span><b>0</b></div>
+        <div class="val"><span>Color</span><b>+2</b></div>
+        <div class="val"><span>Sharp</span><b>−1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Warna kuning-amber musim panas dengan tepi lembut — look album keluarga.</p>
+      <p class="r-tip">Cocok untuk pantai, liburan, foto sehari-hari. Shift-nya kuat: di tempat teduh bisa jadi keruh, turunkan ke R+2 B−3 kalau cahaya sudah hangat.</p>
+    </article>
+
+    <article class="recipe" id="id-r04">
+      <div class="r-top"><span class="r-num">04</span><h3>CineStill 800T</h3></div>
+      <p class="r-sub">Malam tungsten</p>
+      <div class="tags"><span class="tag native">native · PROVIA</span><span class="tag min">DR400 · ISO ≥800</span></div>
+      <div class="r-line"><span><b>wb</b>Incandescent</span><span><b>shift</b>R−2 B+4</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−1</b></div>
+        <div class="val"><span>Shadow</span><b>+1</b></div>
+        <div class="val"><span>Color</span><b>+1</b></div>
+        <div class="val"><span>Sharp</span><b>0</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Bayangan biru dingin berhadapan dengan neon hangat, persis seperti film tungsten memotret kota di malam hari.</p>
+      <p class="r-tip">Cocok untuk jalan malam, hujan, papan neon di ISO 800–3200. Halation merah di sekitar lampu adalah efek film; tambahkan di post — kamera tidak bisa melakukannya.</p>
+    </article>
+  </div>
+
+  <figure>
+    <img src="images/xm1-scene-street.jpg" width="1200" height="675" loading="lazy" alt="Empat gradasi dari gang bata yang sama di bawah matahari: warna netral, warna hangat pekat, hitam-putih lembut, dan hitam-putih kontras tinggi.">
+    <figcaption><b>Grup 2 · Cahaya kota yang keras.</b> Kiri atas look Leica M9, kanan atas Ricoh GR Positive, kiri bawah gaya Ilford HP5 (shadow terangkat), kanan bawah gaya Tri-X (hitam pekat). Dua panel monokrom itu beda terutama di seberapa dalam bayangannya.</figcaption>
+  </figure>
+
+  <div class="recipe-grid">
+    <article class="recipe" id="id-r05">
+      <div class="r-top"><span class="r-num">05</span><h3>Look Leica M9</h3></div>
+      <p class="r-sub">Micro-contrast CCD</p>
+      <div class="tags"><span class="tag look">tiruan</span><span class="tag min">DR100 · ISO ≥200</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R+1 B−1</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+1</b></div>
+        <div class="val"><span>Color</span><b>+1</b></div>
+        <div class="val"><span>Sharp</span><b>+2</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Micro-contrast kuat, hitam pekat, warna tertahan. Ini bukan profil Leica — hanya pendekatan yang dibuat dari PROVIA.</p>
+      <p class="r-tip">Cocok untuk arsitektur dan street editorial, dengan lensa prime tajam di −1/3 EV.</p>
+    </article>
+
+    <article class="recipe" id="id-r06">
+      <div class="r-top"><span class="r-num">06</span><h3>Ricoh GR Positive</h3></div>
+      <p class="r-sub">Street pekat</p>
+      <div class="tags"><span class="tag look">tiruan</span><span class="tag min">DR100 · ISO ≥200</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>R−1 B+2</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+2</b></div>
+        <div class="val"><span>Color</span><b>−1</b></div>
+        <div class="val"><span>Sharp</span><b>+2</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Bayangan dalam, biru pekat, hijau sedikit ditahan. Dibangun di atas Velvia, lalu color diturunkan supaya tidak menyala berlebihan.</p>
+      <p class="r-tip">Cocok untuk street dan beton. Zone focus di 2–3 m dan biarkan bayangan jadi gelap.</p>
+    </article>
+
+    <article class="recipe" id="id-r07">
+      <div class="r-top"><span class="r-num">07</span><h3>Look Tri-X 400</h3></div>
+      <p class="r-sub">Hitam-putih kasar</p>
+      <div class="tags"><span class="tag native">native · MONOCHROME</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>0 / 0</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+2</b></div>
+        <div class="val"><span>Shadow</span><b>+2</b></div>
+        <div class="val"><span>Color</span><b>0</b></div>
+        <div class="val"><span>Sharp</span><b>+2</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Cahaya keras, siluet, wajah ekspresif. Hitam dalam dan highlight terang dengan hampir tanpa bantalan midtone.</p>
+      <p class="r-tip">Potret di ISO 1600–3200 dan −1/3 EV untuk grain sensor asli. X-M1 tidak punya Grain Effect — tekstur yang muncul adalah noise sensor, dan NR −2 hanya mencegah kamera menghaluskannya.</p>
+    </article>
+
+    <article class="recipe" id="id-r08">
+      <div class="r-top"><span class="r-num">08</span><h3>Look Ilford HP5</h3></div>
+      <p class="r-sub">Dokumenter tonal</p>
+      <div class="tags"><span class="tag native">native · MONOCHROME</span><span class="tag min">DR400 · ISO ≥800</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>0 / 0</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−1</b></div>
+        <div class="val"><span>Shadow</span><b>−1</b></div>
+        <div class="val"><span>Color</span><b>0</b></div>
+        <div class="val"><span>Sharp</span><b>0</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Bayangan terbuka, midtone pemaaf, highlight melunak. Hitam-putih sehari-hari.</p>
+      <p class="r-tip">Cocok untuk dokumenter mendung dan travel. DR400% inilah yang mengangkat bayangan; kalau mau lebih tegas, pakai DR100% dengan Shadow +1.</p>
+    </article>
+  </div>
+
+  <figure>
+    <img src="images/xm1-scene-coast.jpg" width="1200" height="675" loading="lazy" alt="Empat gradasi dari promenade Mediterania yang sama: warna vivid, warna pudar berkabut, warna sangat pekat, dan warna pastel pucat.">
+    <figcaption><b>Grup 3 · Matahari dan warna.</b> Kiri atas Technicolor, kanan atas gaya Classic Chrome, kiri bawah Velvia 50 Boosted, kanan bawah Pro 400H. Sekali lagi: ilustrasi arah karakter, bukan contoh hasil kamera.</figcaption>
+  </figure>
+
+  <div class="recipe-grid">
+    <article class="recipe" id="id-r09">
+      <div class="r-top"><span class="r-num">09</span><h3>Technicolor 3-strip</h3></div>
+      <p class="r-sub">Sinema berani</p>
+      <div class="tags"><span class="tag native">native · Velvia</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R+3 B+2</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+2</b></div>
+        <div class="val"><span>Color</span><b>+2</b></div>
+        <div class="val"><span>Sharp</span><b>+1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Merah crimson berhadapan dengan bayangan teal-cyan — look cetakan three-strip yang direstorasi.</p>
+      <p class="r-tip">Cocok untuk restoran, mobil merah, papan nama pantai. Pakai Daylight sebagai basis. Versi asli resep ini memakai Fluorescent 1 untuk cast hijau tambahan; lakukan itu hanya di bawah lampu fluorescent sungguhan, kalau tidak kulit dan dinding putih akan terlihat pucat sakit.</p>
+    </article>
+
+    <article class="recipe" id="id-r10">
+      <div class="r-top"><span class="r-num">10</span><h3>Gaya Classic Chrome</h3></div>
+      <p class="r-sub">Dokumenter tertahan</p>
+      <div class="tags"><span class="tag look">tiruan</span><span class="tag min">DR200 · ISO ≥400</span></div>
+      <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>R+1 B−2</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+2</b></div>
+        <div class="val"><span>Color</span><b>−2</b></div>
+        <div class="val"><span>Sharp</span><b>+1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Warna tertahan, kontras bayangan kuat. <strong>Classic Chrome tidak ada di kamera ini</strong>; ini pendekatan berbasis ASTIA, bukan simulasi aslinya.</p>
+      <p class="r-tip">Cocok untuk reportase redup, kabut, beton, dan cahaya mendung. Jangan harap palet persis seperti X-T2.</p>
+    </article>
+
+    <article class="recipe" id="id-r11">
+      <div class="r-top"><span class="r-num">11</span><h3>Velvia 50 Boosted</h3></div>
+      <p class="r-sub">Lanskap vivid</p>
+      <div class="tags"><span class="tag native">native · Velvia</span><span class="tag min">DR100 · ISO ≥200</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R0 B+1</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>+1</b></div>
+        <div class="val"><span>Shadow</span><b>+1</b></div>
+        <div class="val"><span>Color</span><b>+2</b></div>
+        <div class="val"><span>Sharp</span><b>+1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Biru dan hijau seperti permata, bayangan dalam tapi bersih. Velvia bawaan, didorong sedikit lebih jauh.</p>
+      <p class="r-tip">Cocok untuk air terjun, hutan, dan matahari terbit. Awasi kanal merah: potret di −1/3 EV dan cek histogram.</p>
+    </article>
+
+    <article class="recipe" id="id-r12">
+      <div class="r-top"><span class="r-num">12</span><h3>Fujifilm Pro 400H</h3></div>
+      <p class="r-sub">Pastel ringan</p>
+      <div class="tags"><span class="tag native">native · ASTIA</span><span class="tag min">DR400 · ISO ≥800</span></div>
+      <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R−1 B+2</span></div>
+      <div class="vals">
+        <div class="val"><span>High</span><b>−2</b></div>
+        <div class="val"><span>Shadow</span><b>−2</b></div>
+        <div class="val"><span>Color</span><b>−1</b></div>
+        <div class="val"><span>Sharp</span><b>−1</b></div>
+        <div class="val"><span>NR</span><b>−2</b></div>
+      </div>
+      <p class="r-note">Kontras rendah, highlight melunak, pastel bersih. Look paling lembut di halaman ini.</p>
+      <p class="r-tip">Cocok untuk kafe terang, bunga, gaya hidup. Potret di +2/3 EV dengan ISO 800 supaya DR400% tersedia.</p>
+    </article>
+  </div>
+
+  <div class="callout">
+    <h3><span class="k">KALAU KARAKTERNYA TIDAK MUNCUL</span>Pemeriksaan lima menit</h3>
+    <ul>
+      <li><strong>Tidak ada perubahan saat mengganti simulasi.</strong> Anda sedang di SP, N, M, h, Adv., atau AUTO. Pindahkan dial ke P, A, S, M, atau C.</li>
+      <li><strong>DR tetap 100%.</strong> Naikkan ISO ke 400 (DR200%) atau 800 (DR400%), atau set DR ke AUTO dan biarkan kamera memilih.</li>
+      <li><strong>WB shift terus kembali.</strong> Shift disimpan per preset white balance. Masukkan ulang setiap kali ganti WB.</li>
+      <li><strong>Warna terlalu menyala.</strong> Turunkan Color satu langkah sebelum mengubah yang lain; Velvia dan ASTIA sudah membawa saturasi.</li>
+      <li><strong>Tidak ada grain.</strong> Benar — X-M1 tidak punya kontrol grain. Tambahkan di post, atau potret di ISO 1600+ dengan NR −2 untuk noise asli.</li>
+    </ul>
+  </div>
+
+  <div class="callout cool">
+    <h3><span class="k">SIMPAN SATU LOOK PERMANEN</span>Simpan ke mode C</h3>
+    <p>Masukkan sebuah resep, lalu <span class="mono">SHOOTING MENU → CUSTOM SET</span> dan simpan. Memutar dial ke <span class="mono">C</span> memanggil seluruh set: simulasi film, DR, color, tone, sharpness, NR, metering, flash mode, dan WB. X-M1 punya satu slot custom, jadi simpan look yang paling sering dipakai dan catat sisanya.</p>
+  </div>
+</section>
+
+<section id="id-genre">
+  <h2>Setingan siap pakai per genre</h2>
+  <p>Mulai dari sini, lalu terapkan satu resep di atas. Nilai eksposur mengasumsikan lensa kit; sesuaikan untuk lensa lebih terang.</p>
+
+  <div class="genre-grid">
+    <div class="genre">
+      <h3>Lanskap</h3>
+      <dl>
+        <dt>Eksposur</dt><dd><span class="mono">A</span> · f/8–f/11 · ISO 200 · EV −0,3</dd>
+        <dt>Fokus &amp; metering</dt><dd>AREA di garis horizon · MULTI</dd>
+        <dt>Look &amp; tips</dt><dd>Velvia 50 Boosted. Aktifkan GRID 9 dan taruh horizon di sepertiga.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Potret</h3>
+      <dl>
+        <dt>Eksposur</dt><dd><span class="mono">A</span> · f/1.4–f/2.8 · ISO 200–400 · EV +0,3</dd>
+        <dt>Fokus &amp; metering</dt><dd>AREA di mata terdekat · FACE DETECTION on · AVERAGE</dd>
+        <dt>Look &amp; tips</dt><dd>Portra 400. Untuk potret senja dengan cahaya dari belakang, pakai SLOW SYNCHRO dan flash pop-up.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Street</h3>
+      <dl>
+        <dt>Eksposur</dt><dd><span class="mono">A</span> · f/5.6–f/8 · AUTO ISO maks 1600, min 1/250 s</dd>
+        <dt>Fokus &amp; metering</dt><dd>MANUAL zone focus di 2–3 m · INSTANT AF di Fn · MULTI</dd>
+        <dt>Look &amp; tips</dt><dd>Ricoh GR Positive atau Tri-X. Tahan DISP/BACK untuk silent mode.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Makro &amp; makanan</h3>
+      <dl>
+        <dt>Eksposur</dt><dd><span class="mono">A</span> · f/4–f/5.6 · ISO 200–400</dd>
+        <dt>Fokus &amp; metering</dt><dd>Tekan kiri untuk makro · MF dengan FOCUS PEAK HIGHLIGHT · SPOT</dd>
+        <dt>Look &amp; tips</dt><dd>Gold 200 atau ASTIA polos. Lipat layar ke atas untuk memotret meja dari atas.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Malam &amp; jejak cahaya</h3>
+      <dl>
+        <dt>Eksposur</dt><dd><span class="mono">M</span> · f/8 · 4–30 s atau BULB · ISO 200</dd>
+        <dt>Persiapan</dt><dd>MF · IS MODE off · self-timer 2 SEC · LONG EXPOSURE NR on</dd>
+        <dt>Look &amp; tips</dt><dd>CineStill 800T. Kalau handheld, buka ke f/2 dan ISO 800–3200.</dd>
+      </dl>
+    </div>
+
+    <div class="genre">
+      <h3>Olahraga &amp; gerak</h3>
+      <dl>
+        <dt>Eksposur</dt><dd><span class="mono">S</span> · 1/500–1/1000 s · AUTO ISO</dd>
+        <dt>Fokus &amp; burst</dt><dd>CONTINUOUS atau TRACKING · burst 5,6 fps</dd>
+        <dt>Look &amp; tips</dt><dd>Kodachrome 64. Set IS MODE ke CONTINUOUS + MOTION supaya kamera menaikkan shutter speed saat ada gerakan.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="id-kontrol">
+  <h2>Semua dial, mode fokus, dan setingan flash</h2>
+
+  <h3>Dial mode punya dua belas posisi</h3>
+  <div class="dial">
+    <div><b>SR AUTO</b><span>Advanced SR Auto: kamera membaca scene dan memilih satu dari 16 setingan.</span></div>
+    <div><b>AUTO</b><span>Point-and-shoot. AF tunggal yang lebih senyap, tanpa deteksi scene.</span></div>
+    <div><b>P</b><span>Program AE. Sub-dial menjalankan program shift.</span></div>
+    <div><b>S</b><span>Shutter-priority AE. Main dial mengatur kecepatan.</span></div>
+    <div><b>A</b><span>Aperture-priority AE. Cincin aperture, atau sub-dial kalau cincin di A.</span></div>
+    <div><b>M</b><span>Eksposur manual, termasuk BULB.</span></div>
+    <div><b>C</b><span>Custom: memanggil CUSTOM SET yang Anda simpan.</span></div>
+    <div><b>SP</b><span>Scene position: sepuluh scene lain, dari Portrait Enhancer sampai Text.</span></div>
+    <div><b>Adv.</b><span>Filter advanced atau multiple exposure.</span></div>
+    <div><b>Sport</b><span>Scene olahraga langsung dari dial (ikon pelari).</span></div>
+    <div><b>Lanskap</b><span>Scene lanskap langsung dari dial (ikon gunung).</span></div>
+    <div><b>Potret</b><span>Scene potret langsung dari dial (ikon wajah).</span></div>
+  </div>
+  <p><strong>Untuk pemula:</strong> tetap di <span class="mono">P</span> atau <span class="mono">A</span>. Pakai <span class="mono">SR AUTO</span> hanya saat benar-benar tidak ingin berpikir; mode itu menimpa karakter resep.</p>
+
+  <h3>Lima mode fokus dan focus peaking</h3>
+  <p><span class="mono">MANUAL</span>, <span class="mono">MULTI</span>, <span class="mono">AREA</span>, <span class="mono">CONTINUOUS</span>, dan <span class="mono">TRACKING</span>. Di AREA, tekan atas dan putar sub-dial untuk mengubah ukuran kotak dari 50% ke 150%, lalu tekan tengah dial untuk mengembalikannya. Di manual focus, tekan tengah dial untuk memperbesar; tahan untuk memilih <span class="mono">FOCUS PEAK HIGHLIGHT</span> (low atau high). Lensa manual juga butuh <span class="mono">SHOOT WITHOUT LENS</span> diaktifkan.</p>
+
+  <h3>Tiga mode metering</h3>
+  <p><span class="mono">MULTI</span> membaca seluruh frame dalam 256 zona dan paling sering benar. <span class="mono">SPOT</span> mengukur area 2% di tengah — alat untuk cahaya dari belakang. <span class="mono">AVERAGE</span> menjaga eksposur konsisten di satu rangkaian. Spot dan average hanya aktif kalau face detection dimatikan.</p>
+
+  <h3>Flash pop-up</h3>
+  <p>Guide number 7 m di ISO 200, sinkron sampai 1/180 s. Mode: AUTO, FORCED, SLOW SYNCHRO, 2ND CURTAIN, dan COMMANDER, semuanya tersedia juga dengan red-eye reduction. Untuk potret senja, SLOW SYNCHRO menjaga latar tetap hidup; untuk subjek bergerak di malam hari, 2ND CURTAIN menaruh jejak di belakang subjek.</p>
+
+  <h3>Filter advanced</h3>
+  <p>Delapan filter — Toy Camera, Miniature, Pop Color, High-Key, Low-Key, Dynamic Tone, Soft Focus, dan Partial Color — plus Multiple Exposure yang menggabungkan dua frame. Partial Color punya enam warna (merah, oranye, kuning, hijau, biru, ungu) dan hanya menyisakan warna itu.</p>
+</section>
+
+<section id="id-qmenu">
+  <h2>Q menu, konversi RAW, dan burst</h2>
+
+  <h3>Enam belas setingan dalam satu layar</h3>
+  <p>Tekan <span class="mono">Q</span> saat memotret untuk shooting mode, focus mode, ISO, dynamic range, noise reduction, image size, image quality, film simulation, highlight tone, shadow tone, color, sharpness, self-timer, IS mode, flash mode, dan LCD brightness. Ini cara tercepat memasukkan resep: semua kecuali white balance sudah ada di sini.</p>
+
+  <h3>Olah ulang RAW di dalam kamera</h3>
+  <p>Potret <span class="mono">FINE+RAW</span>, lalu saat playback tekan <span class="mono">MENU/OK → RAW CONVERSION</span>. Pilih file <span class="mono">.RAF</span> dan hasilkan JPEG baru dengan simulasi film, dynamic range, WB shift, color, kurva tone, sharpness, noise reduction, atau push/pull dari <span class="mono">−1</span> sampai <span class="mono">+3 EV</span> yang berbeda. Ini cara termurah menguji dua belas resep pada satu frame.</p>
+
+  <h3>Bracketing, burst, dan video</h3>
+  <ul>
+    <li><strong>Bracketing:</strong> tekan bawah (burst) untuk bracketing AE, ISO, simulasi film, atau dynamic range. Bracketing simulasi film memberi tiga look dari satu tekanan.</li>
+    <li><strong>Burst:</strong> 5,6 fps sekitar 30 frame JPEG, atau 3,0 fps sekitar 50 frame. Burst RAW lebih pendek dan lebih lama membersihkan buffer — Fujifilm tidak menerbitkan angkanya, jadi uji kartu Anda sendiri.</li>
+    <li><strong>Video:</strong> 1080/30p sampai 14 menit, atau 720/30p sampai 27 menit, H.264 dengan suara stereo. Aperture bisa diatur manual di A dan M sebelum rekaman dimulai.</li>
+  </ul>
+</section>
+
+<section id="id-setup">
+  <h2>Setup, Wi-Fi, dan aksesori yang masih masuk akal</h2>
+
+  <h3>Tiga shortcut yang layak dihafal</h3>
+  <ul>
+    <li>Tahan <span class="mono">DISP/BACK</span> sekitar satu detik: silent mode (speaker, flash, dan AF illuminator mati).</li>
+    <li>Tahan <span class="mono">Q</span>: monitor sunlight mode.</li>
+    <li>Tahan <span class="mono">MENU/OK</span>: control lock, supaya selector dan tombol Q tidak tersenggol.</li>
+  </ul>
+  <p>Di SET-UP, set <span class="mono">SENSOR CLEANING</span> ke “when switched off”, pilih <span class="mono">FRAME NO.</span> continuous, dan format kartu di kamera, bukan di komputer.</p>
+
+  <h3>Wi-Fi-nya lebih tua dari ponsel Anda</h3>
+  <p>Saat playback, tekan tombol <span class="mono">Fn (Wi-Fi)</span>, lalu pilih wireless transfer. X-M1 dirancang untuk <strong>FUJIFILM Camera Application</strong>, yang mendahului Camera Remote sekarang dan tidak lagi dirawat; kalau tidak bisa dipasang, pakai card reader atau <span class="mono">PC AUTO SAVE</span>. Dua batas yang perlu diketahui sebelum mengandalkannya: <strong>file RAW tidak bisa diunggah</strong>, dan gambar dikecilkan untuk ponsel secara default (matikan <span class="mono">RESIZE IMAGE FOR SMARTPHONE</span> kalau butuh ukuran penuh). Geotagging bekerja sebaliknya — kamera mengunduh data lokasi dari ponsel.</p>
+
+  <h3>Aksesori yang masih berguna</h3>
+  <ul>
+    <li><strong>Baterai NP-W126</strong> — kapasitas asli, sekitar 350 foto CIPA. Beli dua.</li>
+    <li><strong>Remote release RR-90</strong> — dibutuhkan untuk eksposur lebih dari 30 detik di BULB.</li>
+    <li><strong>Adapter M mount FUJIFILM</strong> — X-M1 tidak punya mirror yang menimbulkan getaran, dan focus peaking-nya bekerja baik; aktifkan SHOOT WITHOUT LENS dan set focal length adapter untuk koreksi distorsi.</li>
+  </ul>
+</section>
+
+<section id="id-spek">
+  <h2>Spesifikasi terverifikasi</h2>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td>Sensor</td><td>23,6 × 15,6 mm X-Trans CMOS I, 16,3 MP efektif, tanpa filter optical low-pass</td></tr>
+        <tr><td>Mount</td><td>FUJIFILM X mount</td></tr>
+        <tr><td>Sensitivitas</td><td>ISO 200–6400 dalam 1/3 EV; ekstensi L(100), H(12800), H(25600), hanya JPEG</td></tr>
+        <tr><td>Shutter</td><td>1/4000–30 s; BULB sampai 60 menit; sinkron flash 1/180 s</td></tr>
+        <tr><td>Komp. eksposur</td><td>−2 sampai +2 EV dalam 1/3 EV</td></tr>
+        <tr><td>AF</td><td>Contrast-detect TTL, 49 area (7 × 7), ukuran kotak 50–150%</td></tr>
+        <tr><td>Metering</td><td>TTL 256 zona: MULTI, SPOT (2%), AVERAGE</td></tr>
+        <tr><td>Flash</td><td>Pop-up, GN 7 m di ISO 200; hot shoe dengan kontak TTL</td></tr>
+        <tr><td>Layar</td><td>3,0 inci, 920 ribu titik, bisa dilipat, cakupan sekitar 100%; tanpa viewfinder</td></tr>
+        <tr><td>Video</td><td>1080/30p sampai 14 menit; 720/30p sampai 27 menit; H.264, stereo</td></tr>
+        <tr><td>Penyimpanan</td><td>SD / SDHC / SDXC; JPEG, RAF RAW, RAW+JPEG</td></tr>
+        <tr><td>Baterai</td><td>NP-W126, sekitar 350 frame CIPA</td></tr>
+        <tr><td>Ukuran &amp; berat</td><td>116,9 × 66,5 × 39,0 mm; 280 g bodi, 330 g dengan baterai dan kartu</td></tr>
+        <tr><td>Wireless</td><td>IEEE 802.11b/g/n; FUJIFILM Camera Application, PC AutoSave</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="id-sumber">
+  <h2>Sumber dan cara halaman ini diperiksa</h2>
+  <ul>
+    <li><a href="https://dl.fujifilm-x.com/support/manual/x/fujifilm_xm1_manual_en.pdf" target="_blank" rel="noopener noreferrer">FUJIFILM X-M1 Owner's Manual</a> (PDF, BL03801-100) — simulasi film hlm. 61, dynamic range hlm. 71, color/sharpness/tone hlm. 71–72, WB hlm. 45, ISO hlm. 47, fokus hlm. 49–51, metering hlm. 56, bracketing hlm. 60, flash hlm. 27–28, Q menu hlm. 32, konversi RAW hlm. 81, video hlm. 30 dan 124, spesifikasi hlm. 123–125.</li>
+    <li><a href="https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-m1/" target="_blank" rel="noopener noreferrer">Firmware Fujifilm X-M1</a> — catatan rilis versi 1.50; hanya kompatibilitas dan akurasi AF.</li>
+    <li><a href="https://fujixweekly.com/fujifilm-x-trans-i-recipes/" target="_blank" rel="noopener noreferrer">FUJI X WEEKLY — resep X-Trans I</a> — referensi resep komunitas untuk generasi sensor ini.</li>
+    <li><a href="https://www.fujifilm-x.com/global/products/cameras/x-m1/" target="_blank" rel="noopener noreferrer">Halaman produk Fujifilm X-M1</a> — gambaran hardware.</li>
+  </ul>
+  <p>Setiap nama menu, rentang nilai, dan rujukan halaman di halaman ini dicek terhadap buku manual pada 13 Desember 2026. Kalau manual tidak menyebutkan rentangnya — jumlah langkah tone yang tepat, atau batas absolut grid WB — halaman ini mengatakannya, bukan mengarang angka.</p>
+</section>
+
+<footer class="foot">
+  <p>Catatan independen, tidak berafiliasi dengan Fujifilm atau Ricoh. Nama merek dan kutipan manual milik pemiliknya masing-masing. Resep adalah titik awal, bukan jaminan.</p>
+  <div class="links">
+    <a href="../">Katalog</a>
+    <a href="../ricoh_gx100/">Ricoh GX100</a>
+    <a href="#id-top">Ke atas</a>
+  </div>
+</footer>
+
+</div>
+
+
+</body>
+</html>

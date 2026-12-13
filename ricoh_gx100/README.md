@@ -199,8 +199,9 @@ The GX100 has no built-in named film presets. Film character is recreated throug
 **ID:**
 
 - Panduan utama adalah **satu file HTML mandiri** (`index.html`) dengan CSS dan SVG inline, **tanpa JavaScript**.
-- Pergantian bahasa memakai CSS `:target`: halaman default adalah Bahasa Indonesia; tautan `#lang-en` menampilkan versi English. Tidak ada cookie, tidak ada pelacakan.
-- Enam gambar base64 pada file asli telah **diekstrak menjadi tiga gambar unik** karena versi ID dan EN memakai gambar yang sama. Hasilnya: HTML turun dari **±6,97 MB menjadi ±87 KB**, gambar dimuat *lazy* (kecuali hero).
+- Pergantian bahasa memakai prefiks anchor: setiap ID bagian berawalan `id-` atau `en-`; halaman default Bahasa Indonesia, dan `body:has(:target[id^="en-"])` menampilkan versi English. Tautan seperti `…/#en-recipes` langsung membuka bagian yang benar dalam bahasa Inggris.
+- Ini membutuhkan CSS `:has()` (Firefox 121+, Chrome 105+, Safari 15.4+). Tanpa `:has()`, halaman tetap terbaca dalam Bahasa Indonesia.
+- Enam gambar base64 pada file asli telah **diekstrak menjadi tiga gambar unik** karena versi ID dan EN memakai gambar yang sama. Hasilnya: HTML turun dari **±6,97 MB menjadi ±90 KB**, gambar dimuat *lazy* (kecuali hero).
 - Nama file asli sebelum publikasi: `ricoh_caplio_gx100_panduan_fotografi_setingan_simulasi_film_id_en.html`. Versi publik tetap mempertahankan seluruh isi, hanya dipindahkan ke `index.html` dan gambarnya diekstrak.
 - Encoding file: **UTF-8 tanpa BOM**. Gunakan editor yang mempertahankan UTF-8 saat mengedit.
 - Tidak ada proses build. Cukup edit, simpan, dan push.
@@ -208,8 +209,9 @@ The GX100 has no built-in named film presets. Film character is recreated throug
 **EN:**
 
 - The main guide is a **single self-contained HTML file** (`index.html`) with inline CSS and SVG, **no JavaScript**.
-- Language switching uses CSS `:target`: the default page is Indonesian; `#lang-en` reveals the English version. No cookies, no tracking.
-- The original file's six base64 images were **extracted into three unique files** because the ID and EN versions shared the same artwork. Result: HTML dropped from **~6.97 MB to ~87 KB**, with images lazy-loaded (except the hero).
+- Language switching uses anchor prefixes: every section ID starts with `id-` or `en-`; Indonesian is the default, and `body:has(:target[id^="en-"])` reveals the English page. Links such as `…/#en-recipes` open the right section in English.
+- This needs CSS `:has()` (Firefox 121+, Chrome 105+, Safari 15.4+). Without `:has()`, the page still reads in Indonesian.
+- The original file's six base64 images were **extracted into three unique files** because the ID and EN versions shared the same artwork. Result: HTML dropped from **~6.97 MB to ~90 KB**, with images lazy-loaded (except the hero).
 - File encoding: **UTF-8 without BOM**. Use an editor that preserves UTF-8.
 - There is no build step. Edit, save, push.
 
