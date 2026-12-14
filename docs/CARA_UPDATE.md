@@ -211,6 +211,8 @@ Pastikan kartu kamera baru muncul, tautannya bekerja, dan panduan terbuka di des
 > **Kenapa bukan base64?** Base64 menambah ukuran HTML ±33% dan membuat seluruh halaman berat sebelum gambar pertama tampil. File gambar terpisah bisa di-cache browser, di-lazy-load, dan dipakai ulang oleh versi ID/EN.
 
 Font tidak perlu diubah saat mengganti gambar. Ketiga keluarga font disimpan di `fonts/` (woff2, SIL OFL) dan dirujuk setiap halaman lewat `@font-face` + `preload`; jangan mengganti tautannya kembali ke Google Fonts, karena font lokal membuat halaman tetap cepat, bebas permintaan pihak ketiga, dan tidak bergeser saat dimuat.
+
+> **Catatan teknis:** `Plus Jakarta Sans` memakai `font-display: optional` supaya tautan `#bagian` tidak bergeser di kunjungan pertama. `Instrument Serif` memakai `swap` (agar judul selalu tampil) dan pergeseran ±49 px-nya dikompensasi lewat `scroll-margin-top` pada setiap target anchor. Kalau ukuran atau jumlah teks di atas anchor berubah banyak, ukur ulang dan sesuaikan angka itu.
 > **Why not base64?** Base64 inflates HTML by ~33% and forces the whole page to download before the first image appears. Separate image files are browser-cacheable, lazy-loadable, and reusable across ID/EN versions.
 
 ---
@@ -397,5 +399,6 @@ git push origin main
 - **Cite the manual.** Add the page reference for every feature claim.
 - **Keep images outside HTML.** Use `images/...`, `loading="lazy"`, and `alt`; caption illustrations as illustrations.
 - **Keep fonts local.** Every page loads the three type families from `fonts/` (SIL OFL) with `@font-face` and `preload`; do not link to Google Fonts.
+- **Protect deep links.** The body font uses `font-display: optional` and the serif's swap is offset by `scroll-margin-top`, so `#section` links land below the sticky TOC on a first visit. Re-measure if the text above a target changes a lot.
 - **No build step, no JavaScript.** The site is plain static HTML with CSS and anchors.
 - **No personal data.** No local paths, tokens, or private information in files or git history.
