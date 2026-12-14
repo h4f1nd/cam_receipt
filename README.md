@@ -112,6 +112,7 @@ Panduan langkah demi langkah, checklist, dan cara rollback ada di **[docs/CARA_U
 |---|---|
 | [docs/CARA_UPDATE.md](docs/CARA_UPDATE.md) | Cara memperbarui resep, menambah kamera, menguji, publish, dan troubleshooting |
 | [docs/TEMPLATE_README_KAMERA.md](docs/TEMPLATE_README_KAMERA.md) | Template README siap salin untuk kamera baru |
+| [docs/PROJECT_CONTINUITY.md](docs/PROJECT_CONTINUITY.md) | Status project, keputusan yang harus dijaga, dan langkah berikutnya |
 | [ricoh_gx100/README.md](ricoh_gx100/README.md) | Dokumentasi lengkap resep & manual Ricoh Caplio GX100 |
 | [fujifilm_xm1/README.md](fujifilm_xm1/README.md) | Dokumentasi lengkap resep & manual Fujifilm X-M1 |
 
@@ -227,6 +228,7 @@ The full step-by-step guide, checklist, and rollback instructions live in **[doc
 |---|---|
 | [docs/CARA_UPDATE.md](docs/CARA_UPDATE.md) | How to update recipes, add a camera, test, publish, and troubleshoot |
 | [docs/TEMPLATE_README_KAMERA.md](docs/TEMPLATE_README_KAMERA.md) | Copy-ready README template for a new camera |
+| [docs/PROJECT_CONTINUITY.md](docs/PROJECT_CONTINUITY.md) | Project status, invariants, and next steps |
 | [ricoh_gx100/README.md](ricoh_gx100/README.md) | Full recipe & manual documentation for the Ricoh Caplio GX100 |
 | [fujifilm_xm1/README.md](fujifilm_xm1/README.md) | Full recipe & manual documentation for the Fujifilm X-M1 |
 
