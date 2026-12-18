@@ -23,6 +23,7 @@
 - [Batas hardware / Hardware limits](#batas-hardware--hardware-limits)
 - [Resep genre / Genre recipes](#resep-genre--genre-recipes)
 - [Resep warna & film / Colour & film recipes](#resep-warna--film-recipes)
+- [White balance & Kelvin](#white-balance--kelvin)
 - [Cara memakai / How to use](#cara-memakai--how-to-use)
 - [Peta kontrol / Control map](#peta-kontrol--control-map)
 - [Catatan teknis / Technical notes](#catatan-teknis--technical-notes)
@@ -54,9 +55,9 @@
 
 ## Batas hardware / Hardware limits
 
-**ID:** Daftar fitur yang **tidak** dimiliki kamera dan pengganti yang benar-benar ada di menunya. Ini mencegah resep mengandalkan setingan yang tidak mungkin.
+**ID:** Daftar fitur yang **tidak** dimiliki kamera dan pengganti yang benar-benar ada di menunya. Ini mencegah resep mengandalkan setingan yang tidak mungkin. Sertakan juga batas white balance: apakah kamera punya entri Kelvin, slider, atau grid shift R/B.
 
-**EN:** List the features the camera **does not** have and the real menu alternative. This stops recipes from relying on impossible settings.
+**EN:** List the features the camera **does not** have and the real menu alternative. This stops recipes from relying on impossible settings. Also state the white-balance limits: whether the camera has Kelvin entry, a slider, or an R/B shift grid.
 
 - ...
 - ...
@@ -89,6 +90,21 @@
 
 > **ID:** Tandai look yang meniru kamera/fitur lain sebagai **tiruan**, bukan profil bawaan.
 > **EN:** Mark looks that imitate another camera or feature as **look-alikes**, not built-in profiles.
+
+---
+
+## White balance & Kelvin
+
+**ID:** Tulis nama preset WB persis seperti di menu kamera (mis. AUTO, FINE, SHADE, INCANDESCENT) dan apakah kamera punya entri Kelvin atau tidak. Jika tidak, tambahkan tabel padanan Kelvin → preset sebagai **pendekatan**, dengan label jelas bahwa kamera tidak bisa mengetik angka Kelvin.
+
+**EN:** Write WB preset names exactly as they appear in the camera menu (e.g. AUTO, FINE, SHADE, INCANDESCENT) and state whether the camera has Kelvin entry. If it does not, add a Kelvin → preset lookup table as an **approximation**, clearly labelled as such.
+
+| Label Kelvin (pendekatan) / Kelvin label (approx.) | Preset WB kamera / Camera WB preset | Catatan / Note |
+|---|---|---|
+| ≤ 3300K | `...` | ... |
+| 3300–4600K | `...` | ... |
+| 4600–5800K | `...` | ... |
+| > 5800K | `...` | ... |
 
 ---
 
@@ -128,12 +144,13 @@
 
 ## Catatan teknis / Technical notes
 
-- Panduan utama: `index.html`, satu file, tanpa JavaScript. / Main guide: `index.html`, single file, no JavaScript.
-- Font disimpan lokal di `../fonts/` (woff2, SIL OFL) dan dimuat lewat `@font-face` + `preload`; tidak ada permintaan ke Google Fonts. / Fonts are stored locally in `../fonts/` (woff2, SIL OFL) and loaded with `@font-face` + `preload`; no Google Fonts requests.
+- Panduan utama: `index.html`, satu file, tanpa JavaScript; gaya dari `../styles.css` bersama. / Main guide: `index.html`, single file, no JavaScript; styling comes from the shared `../styles.css`.
+- Font disimpan lokal di `../fonts/` — **Fredoka** (display) dan **Nunito** (body), woff2 + SIL OFL — dan dimuat lewat `@font-face` di `styles.css` + `preload`; tidak ada permintaan ke Google Fonts. / Fonts are stored locally in `../fonts/` — **Fredoka** (display) and **Nunito** (body), woff2 + SIL OFL — and loaded via `@font-face` in `styles.css` + `preload`; no Google Fonts requests.
+- Widget tanpa JavaScript memakai radio/checkbox + `:has()` (checklist, lookup Kelvin/WB, filter, chooser, kuis), masing-masing punya salinan `id-` dan `en-`. / Zero-JS widgets use radio/checkbox inputs + `:has()` (checklist, Kelvin/WB lookup, filter, chooser, quiz), each with an `id-` and `en-` copy.
 - Gambar disimpan di `images/` dan dimuat relatif; ilustrasi diberi keterangan sebagai ilustrasi. / Images live in `images/` and use relative paths; illustrations are captioned as illustrations.
 - Encoding: UTF-8 tanpa BOM. / Encoding: UTF-8 without BOM.
 - Versi ID dan EN berada dalam satu dokumen. / ID and EN versions live in one document.
-- Bahasa memakai prefiks anchor `id-` / `en-` + `body:has(:target[id^="en-"])`, jadi deep link seperti `#en-recipes` tetap membuka bahasa yang benar. Butuh `:has()` (Chrome 105+, Firefox 121+, Safari 15.4+). / Language uses `id-` / `en-` anchor prefixes plus `body:has(:target[id^="en-"])`, so deep links such as `#en-recipes` keep the right language. Needs `:has()`.
+- Bahasa memakai prefiks anchor `id-` / `en-` + `body:has(:target[id^="en-"])`, jadi deep link seperti `#en-recipes` tetap membuka bahasa yang benar. Butuh `:has()` (Chrome 105+, Firefox 121+, Safari 15.4+). Anchor memakai `--anchor: 94px` (`scroll-margin-top`), tanpa smooth scroll global. / Language uses `id-` / `en-` anchor prefixes plus `body:has(:target[id^="en-"])`, so deep links such as `#en-recipes` keep the right language. Needs `:has()`. Anchors use `--anchor: 94px` (`scroll-margin-top`) with no global smooth scroll.
 - Header situs, breadcrumb, dan tautan kamera lain ada di bagian atas halaman. / The site header, breadcrumb, and camera links live at the top of the page.
 - Tidak ada proses build. / No build step.
 
@@ -142,10 +159,10 @@
 ## Cara update / How to update
 
 1. Edit `index.html` pada bagian versi ID **dan** EN.
-2. Cocokkan setiap nama menu, rentang nilai, dan batas ISO dengan manual/kamera. Jangan mengarang.
-3. Perbarui tabel di README ini, chip indeks, dan angka jumlah resep di hero/katalog.
+2. Cocokkan setiap nama menu, rentang nilai, batas ISO, dan fakta WB dengan manual/kamera. Jangan mengarang.
+3. Perbarui tabel di README ini, chip indeks, angka jumlah resep (termasuk total di katalog), dan bagian White balance & Kelvin bila ada.
 4. Tambahkan baris di **Riwayat versi / Version history**.
-5. Uji dengan `python -m http.server 8000` di desktop dan lebar ponsel.
+5. Uji dengan `python -m http.server 8000` di desktop dan lebar ponsel (390 px), termasuk checkbox, lookup, dan anchor `#en-…`.
 6. Periksa anchor `#id-…` / `#en-…`, tautan sumber, dan tidak ada path lokal/token.
 7. Commit dan push; GitHub Pages deploy otomatis.
 

@@ -4,145 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>cam_receipt — Resep setingan &amp; manual ringkas kamera (Ricoh GX100 · Fujifilm X-M1)</title>
-<meta name="description" content="Dua kamera, dua puluh empat resep setingan siap pakai, dan ringkasan manual resmi. Ricoh Caplio GX100 dan Fujifilm X-M1, dalam Bahasa Indonesia dan English. Camera setting recipes and distilled manuals, bilingual ID/EN.">
+<meta name="description" content="Dua kamera, dua puluh delapan resep setingan siap pakai, dan ringkasan manual resmi. Ricoh Caplio GX100 dan Fujifilm X-M1, dalam Bahasa Indonesia dan English. Camera setting recipes and distilled manuals, bilingual ID/EN.">
 <link rel="canonical" href="https://h4f1nd.github.io/cam_receipt/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="cam_receipt — Resep setingan &amp; manual ringkas kamera">
-<meta property="og:description" content="Ricoh GX100 dan Fujifilm X-M1: resep siap pakai, setingan genre, dan ringkasan manual. Two cameras, twenty-four recipes, ID / EN.">
+<meta property="og:description" content="Ricoh GX100 dan Fujifilm X-M1: resep siap pakai, setingan genre, dan ringkasan manual. Two cameras, twenty-eight recipes, ID / EN.">
 <meta property="og:url" content="https://h4f1nd.github.io/cam_receipt/">
 <meta property="og:image" content="https://h4f1nd.github.io/cam_receipt/fujifilm_xm1/images/xm1-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* Self-hosted webfonts (SIL Open Font License, see fonts/OFL-*.txt). Same files Google Fonts served. */
-@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/instrument-serif-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/instrument-serif-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:optional;src:url('fonts/plus-jakarta-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Google Sans Code';font-style:normal;font-weight:400 500;font-display:swap;src:url('fonts/google-sans-code-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-
-/* cam_receipt · catalogue · same darkroom system as the camera guides */
-:root {
-  --paper: #0E1013; --panel: #14181E; --ink: #F4F5F7; --ink2: #D4D8DF;
-  --mute: #A4ABB6; --hair: #262B34; --accent: #E24A33; --accent-text: #FF8E7A;
-  --accent-2: #56A8D8; --accent-2-text: #85C7ED;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html {
-  background: var(--paper); color: var(--ink);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 16.5px; line-height: 1.68; scroll-behavior: smooth; -webkit-font-smoothing: antialiased;
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { overflow-x: clip; }
-a { color: var(--accent-text); text-decoration: none; border-bottom: 1px solid rgba(226,74,51,.42); }
-a:hover { color: #fff; border-bottom-color: #fff; }
-a:focus-visible { outline: 2px solid var(--accent-2-text); outline-offset: 3px; }
-strong { color: var(--ink); font-weight: 600; }
-code, .mono { font-family: 'Google Sans Code', ui-monospace, Consolas, monospace; font-size: 13.5px; color: var(--ink); }
-
-.lang-anchor { display: block; height: 0; overflow: hidden; }
-.site-head { border-bottom: 1px solid var(--hair); background: rgba(14,16,19,.96); }
-.site-head .inner {
-  max-width: 1180px; margin: 0 auto; padding: 13px clamp(18px,4vw,40px);
-  display: flex; align-items: center; justify-content: space-between; gap: 14px 22px; flex-wrap: wrap;
-}
-.brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; line-height: 1; letter-spacing: -.02em; color: var(--ink); border: 0; }
-.brand:hover { color: var(--ink); }
-.brand .slash { color: var(--hair); padding: 0 6px; }
-.site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.site-nav a {
-  font-family: 'Google Sans Code', monospace; font-size: 11.5px; letter-spacing: .05em;
-  text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--hair); color: var(--ink2);
-}
-.site-nav a:hover { color: #fff; border-color: var(--mute); }
-.site-nav .lang { display: flex; gap: 0; margin-left: 6px; }
-.site-nav .lang a + a { border-left: 0; }
-body:has(:target[id^="en-"]) .lang .en,
-body:not(:has(:target[id^="en-"])) .lang .id { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-.page { display: none; max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px,4vw,40px) 96px; }
-#id-page { display: block; }
-body:has(:target[id^="en-"]) #en-page { display: block; }
-body:has(:target[id^="en-"]) #id-page { display: none; }
-
-.hero { padding: 58px 0 0; }
-.eyebrow { font-family: 'Google Sans Code', monospace; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 18px; }
-h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px,6.2vw,86px); line-height: .98; letter-spacing: -.03em; margin-bottom: 22px; text-wrap: balance; }
-h1 em { font-style: italic; color: var(--accent-text); }
-.deck { font-size: clamp(17px,1.5vw,20px); line-height: 1.55; color: var(--ink2); max-width: 62ch; }
-.stats { display: flex; flex-wrap: wrap; gap: 20px 44px; padding: 22px 0; margin: 28px 0 6px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
-.stat { flex: 1 1 140px; }
-.stat b { display: block; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(32px,3.4vw,48px); line-height: 1; color: var(--accent-text); margin-bottom: 5px; }
-.stat span { font-size: 12.5px; color: var(--mute); display: block; }
-
-section { margin-top: 76px; padding-top: 32px; border-top: 1px solid var(--hair); scroll-margin-top: 69px; }
-/* 69 = 20px clearance + 49px the display serif swaps in on a cold load. */
-h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(31px,3.6vw,46px); line-height: 1.08; letter-spacing: -.02em; margin-bottom: 16px; text-wrap: balance; }
-h3 { font-weight: 700; font-size: 18px; line-height: 1.35; margin-bottom: 8px; }
-p { color: var(--ink2); margin-bottom: 16px; max-width: 70ch; }
-.lead { font-size: 18px; color: var(--ink); }
-ul, ol { padding-left: 20px; color: var(--ink2); margin-bottom: 16px; max-width: 70ch; }
-li { margin-bottom: 8px; }
-
-.cam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 26px; }
-.cam { border: 1px solid var(--hair); background: var(--panel); display: flex; flex-direction: column; }
-.cam > img { width: 100%; height: 240px; object-fit: cover; border-bottom: 1px solid var(--hair); }
-.cam .body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.cam .year { font-family: 'Google Sans Code', monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
-.cam h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.02; letter-spacing: -.02em; margin: 0; }
-.cam p { font-size: 14.5px; line-height: 1.55; margin: 0; }
-.facts { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 4px; }
-.facts span { font-family: 'Google Sans Code', monospace; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--hair); color: var(--mute); padding: 3px 6px; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; margin-top: auto; }
-.btn { font-family: 'Google Sans Code', monospace; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; padding: 9px 12px; border: 1px solid var(--hair); color: var(--ink); }
-.btn:hover { border-color: var(--mute); color: #fff; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: #F05A43; border-color: #F05A43; }
-
-.table-wrap { width: 100%; overflow-x: auto; margin: 20px 0 8px; }
-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px; line-height: 1.5; }
-th { font-family: 'Google Sans Code', monospace; font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); padding: 10px 16px 10px 0; border-bottom: 2px solid var(--ink); white-space: nowrap; }
-td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--ink2); }
-td:first-child { color: var(--ink); }
-td a { white-space: nowrap; }
-
-.steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin: 22px 0 6px; }
-.step { border-top: 2px solid var(--accent); padding-top: 12px; }
-.step .n { font-family: 'Google Sans Code', monospace; font-size: 11px; letter-spacing: .1em; color: var(--accent-text); }
-.step h3 { font-size: 16px; margin: 5px 0 6px; }
-.step p { font-size: 13.5px; line-height: 1.5; margin: 0; }
-
-.idx { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 20px; }
-.idx h3 { font-family: 'Google Sans Code', monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 10px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips a { font-family: 'Google Sans Code', monospace; font-size: 11px; padding: 5px 7px; border: 1px solid var(--hair); color: var(--ink2); }
-.chips a:hover { color: #fff; border-color: var(--mute); }
-
-.note { border: 1px solid var(--hair); border-left: 3px solid var(--accent-2); background: var(--panel); padding: 18px 20px; margin: 24px 0; max-width: 84ch; }
-.note h3 { margin-bottom: 8px; }
-.note p:last-child, .note ul:last-child { margin-bottom: 0; }
-
-.foot { margin-top: 76px; padding-top: 26px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: 16px 36px; justify-content: space-between; align-items: flex-start; }
-.foot p { font-size: 13px; color: var(--mute); max-width: 54ch; margin: 0; }
-.foot .links { display: flex; flex-wrap: wrap; gap: 8px; }
-.foot .links a { font-family: 'Google Sans Code', monospace; font-size: 11.5px; text-transform: uppercase; border: 1px solid var(--hair); padding: 6px 9px; color: var(--ink2); }
-
-@media (max-width: 880px) {
-  .cam-grid, .idx { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 600px) {
-  html { font-size: 16px; }
-  .steps { grid-template-columns: 1fr; }
-  .brand { font-size: 23px; }
-  .site-nav a { font-size: 10.5px; padding: 6px 8px; }
-  .cam > img { height: 200px; }
-  .cam h3 { font-size: 29px; }
-}
-</style>
+<link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -167,11 +40,11 @@ td a { white-space: nowrap; }
 
 <header class="hero">
   <p class="eyebrow">Buku resep setingan kamera · edisi Desember 2026</p>
-  <h1>Dua kamera lama. <em>Dua puluh empat</em> resep yang benar-benar bisa dipakai.</h1>
-  <p class="deck">Setiap kamera punya satu panduan: dasar fotografi, setingan siap pakai per genre, dan dua belas resep film yang sudah dicek terhadap menu kamera aslinya. Pilih kamera, pilih cahaya, langsung memotret.</p>
+  <h1>Dua kamera lama. <em>Dua puluh delapan</em> resep yang benar-benar bisa dipakai.</h1>
+  <p class="deck">Setiap kamera punya satu panduan: dasar fotografi, setingan siap pakai per genre, dan resep film yang sudah dicek terhadap menu kamera aslinya — 12 untuk GX100, 16 untuk X-M1. Pilih kamera, pilih cahaya, langsung memotret.</p>
   <div class="stats">
     <div class="stat"><b>2</b><span>kamera, dua sensor yang sangat berbeda</span></div>
-    <div class="stat"><b>24</b><span>resep dengan nilai eksplisit</span></div>
+    <div class="stat"><b>28</b><span>resep dengan nilai eksplisit</span></div>
     <div class="stat"><b>2</b><span>bahasa, satu isi</span></div>
     <div class="stat"><b>0</b><span>JavaScript, bisa dibuka offline</span></div>
   </div>
@@ -202,10 +75,10 @@ td a { white-space: nowrap; }
         <span class="year">2013 · APS-C X-Trans I</span>
         <h3>Fujifilm X-M1</h3>
         <p>Sensor APS-C 16,3 MP dengan lima simulasi film bawaan, layar lipat, dan Wi-Fi. Untuk potret, lanskap, dan warna film yang diolah di kamera.</p>
-        <div class="facts"><span>16,3 MP</span><span>X-Trans I</span><span>5 simulasi</span><span>12 resep</span></div>
+        <div class="facts"><span>16,3 MP</span><span>X-Trans I</span><span>5 simulasi</span><span>16 resep</span></div>
         <div class="actions">
           <a class="btn primary" href="fujifilm_xm1/">Buka panduan</a>
-          <a class="btn" href="fujifilm_xm1/#id-resep">Lihat 12 resep</a>
+          <a class="btn" href="fujifilm_xm1/#id-resep">Lihat 16 resep</a>
         </div>
       </div>
     </article>
@@ -260,7 +133,7 @@ td a { white-space: nowrap; }
 </section>
 
 <section id="id-indeks">
-  <h2>Indeks dua puluh empat resep</h2>
+  <h2>Indeks dua puluh delapan resep</h2>
   <div class="idx">
     <div>
       <h3>Fujifilm X-M1</h3>
@@ -277,6 +150,10 @@ td a { white-space: nowrap; }
         <a href="fujifilm_xm1/#id-r10">10 Classic Chrome</a>
         <a href="fujifilm_xm1/#id-r11">11 Velvia 50</a>
         <a href="fujifilm_xm1/#id-r12">12 Pro 400H</a>
+        <a href="fujifilm_xm1/#id-r13">13 Astia Analog</a>
+        <a href="fujifilm_xm1/#id-r14">14 Monochrome Dramatic</a>
+        <a href="fujifilm_xm1/#id-r15">15 Provia Vintage</a>
+        <a href="fujifilm_xm1/#id-r16">16 Velvia Vivid Color</a>
       </div>
     </div>
     <div>
@@ -318,11 +195,11 @@ td a { white-space: nowrap; }
 
 <header class="hero">
   <p class="eyebrow">Camera recipe book · December 2026 edition</p>
-  <h1>Two old cameras. <em>Twenty-four</em> recipes that actually work.</h1>
-  <p class="deck">Each camera gets one guide: photography basics, ready-to-shoot genre settings, and twelve film recipes checked against the camera's real menus. Pick a camera, pick the light, go shoot.</p>
+  <h1>Two old cameras. <em>Twenty-eight</em> recipes that actually work.</h1>
+  <p class="deck">Each camera gets one guide: photography basics, ready-to-shoot genre settings, and film recipes checked against the camera's real menus — 12 for the GX100, 16 for the X-M1. Pick a camera, pick the light, go shoot.</p>
   <div class="stats">
     <div class="stat"><b>2</b><span>cameras, two very different sensors</span></div>
-    <div class="stat"><b>24</b><span>recipes with explicit values</span></div>
+    <div class="stat"><b>28</b><span>recipes with explicit values</span></div>
     <div class="stat"><b>2</b><span>languages, one body of content</span></div>
     <div class="stat"><b>0</b><span>JavaScript, works offline</span></div>
   </div>
@@ -353,10 +230,10 @@ td a { white-space: nowrap; }
         <span class="year">2013 · APS-C X-Trans I</span>
         <h3>Fujifilm X-M1</h3>
         <p>A 16.3 MP APS-C sensor with five built-in film simulations, a tilting screen and Wi-Fi. For portraits, landscapes and film colour developed inside the camera.</p>
-        <div class="facts"><span>16.3 MP</span><span>X-Trans I</span><span>5 simulations</span><span>12 recipes</span></div>
+        <div class="facts"><span>16.3 MP</span><span>X-Trans I</span><span>5 simulations</span><span>16 recipes</span></div>
         <div class="actions">
           <a class="btn primary" href="fujifilm_xm1/">Open guide</a>
-          <a class="btn" href="fujifilm_xm1/#en-recipes">See 12 recipes</a>
+          <a class="btn" href="fujifilm_xm1/#en-recipes">See 16 recipes</a>
         </div>
       </div>
     </article>
@@ -411,7 +288,7 @@ td a { white-space: nowrap; }
 </section>
 
 <section id="en-index">
-  <h2>Index of all twenty-four recipes</h2>
+  <h2>Index of all twenty-eight recipes</h2>
   <div class="idx">
     <div>
       <h3>Fujifilm X-M1</h3>
@@ -428,6 +305,10 @@ td a { white-space: nowrap; }
         <a href="fujifilm_xm1/#en-r10">10 Classic Chrome</a>
         <a href="fujifilm_xm1/#en-r11">11 Velvia 50</a>
         <a href="fujifilm_xm1/#en-r12">12 Pro 400H</a>
+        <a href="fujifilm_xm1/#en-r13">13 Astia Analog</a>
+        <a href="fujifilm_xm1/#en-r14">14 Monochrome Dramatic</a>
+        <a href="fujifilm_xm1/#en-r15">15 Provia Vintage</a>
+        <a href="fujifilm_xm1/#en-r16">16 Velvia Vivid Color</a>
       </div>
     </div>
     <div>

@@ -45,8 +45,8 @@ Prinsipnya: **satu perubahan, dua bahasa, dua tempat.** Setiap resep baru harus 
 
 The rule: **one change, two languages, two places.** Every new recipe must appear in the HTML guide (ID + EN) and in the camera README.
 
-> **Aturan baru / New rule:** jangan pernah mengarang nilai menu. Kalau sebuah setingan tidak bisa diverifikasi di manual atau di kamera, tulis sebagai estimasi atau jangan masukkan. Untuk X-M1, batas DR–ISO (DR200% ≥ ISO 400, DR400% ≥ ISO 800) wajib dicek di setiap resep.
-> Never invent menu values. If a setting cannot be verified in the manual or on the camera, label it as an estimate or leave it out. On the X-M1, the DR–ISO floor (DR200% ≥ ISO 400, DR400% ≥ ISO 800) must be checked for every recipe.
+> **Aturan baru / New rule:** jangan pernah mengarang nilai menu. Kalau sebuah setingan tidak bisa diverifikasi di manual atau di kamera, tulis sebagai estimasi atau jangan masukkan. Untuk X-M1, batas DR–ISO (DR200% ≥ ISO 400, DR400% ≥ ISO 800) wajib dicek di setiap resep. Untuk white balance, jangan menulis entri Kelvin atau grid shift pada kamera yang tidak punya (X-M1 dan GX100 hanya punya daftar preset); angka Kelvin hanya boleh muncul sebagai pendekatan yang diberi label.
+> Never invent menu values. If a setting cannot be verified in the manual or on the camera, label it as an estimate or leave it out. On the X-M1, the DR–ISO floor (DR200% ≥ ISO 400, DR400% ≥ ISO 800) must be checked for every recipe. For white balance, never claim Kelvin entry or a shift grid on cameras that lack it (the X-M1 and GX100 only have preset lists); Kelvin figures may appear only as labelled approximations.
 
 ---
 
@@ -93,15 +93,16 @@ Tambahkan baris `<tr>` dengan struktur yang sama di **kedua versi**. Contoh bari
 
 > Jangan menyalin baris dari versi EN ke ID tanpa menerjemahkan teksnya. Nilai teknis (`F2.5`, `ISO 400`) tetap sama; penjelasan harus mengikuti bahasa masing-masing.
 
-**Fujifilm X-M1** — buka [`fujifilm_xm1/index.html`](../fujifilm_xm1/index.html). Setiap bagian muncul dua kali: blok `id-page` (Indonesia) dan `en-page` (English). Resep berbentuk kartu, bukan baris tabel:
+**Fujifilm X-M1** — buka [`fujifilm_xm1/index.html`](../fujifilm_xm1/index.html). Setiap bagian muncul dua kali: blok `id-page` (Indonesia) dan `en-page` (English). Resep berbentuk kartu (`article.recipe`), masing-masing dengan checklist menu dan catatan:
 
 ```html
-<article class="recipe" id="id-r13">
-  <div class="r-top"><span class="r-num">13</span><h3>Nama Look</h3></div>
+<article class="recipe" id="id-r17">
+  <div class="r-top"><span class="r-num">17</span><h3>Nama Look</h3></div>
   <p class="r-sub">Karakter singkat</p>
   <div class="tags"><span class="tag native">native · ASTIA</span><span class="tag min">DR200 · ISO ≥400</span></div>
-  <div class="r-line"><span><b>wb</b>Daylight</span><span><b>shift</b>R+2 B−4</span></div>
-  <div class="vals">…lima nilai H/S/C/Sharp/NR…</div>
+  <div class="r-line"><span><b>wb</b>AUTO</span><span><b>shift</b>R+2 B−4</span></div>
+  <div class="vals">…lima nilai High/Shadow/Color/Sharp/NR…</div>
+  <div class="checklist">…baris <label class="chk"><input type="checkbox">…</label>…</div>
   <p class="r-note">Penjelasan singkat.</p>
   <p class="r-tip">Cocok untuk…</p>
 </article>
@@ -112,9 +113,10 @@ Aturan yang tidak boleh dilanggar:
 - Nilai tone, color, sharpness, dan NR harus di dalam `−2 … +2`.
 - `DR200%` wajib `ISO ≥ 400`; `DR400%` wajib `ISO ≥ 800`.
 - Hanya lima simulasi yang boleh dipakai sebagai label native: PROVIA, Velvia, ASTIA, MONOCHROME, SEPIA.
-- Look yang meniru fitur kamera lain (Classic Chrome, Leica, Ricoh) harus diberi tag `look-alike` / `tiruan`.
+- Look yang meniru fitur kamera lain (Classic Chrome, Leica, Ricoh) harus diberi label `look-alike` / `tiruan`.
 - Jangan menulis klaim grain bawaan: X-M1 tidak punya Grain Effect.
-- Tambahkan kartu yang sama di `en-r13` dengan teks Inggris, lalu perbarui chip indeks dan angka “12”.
+- White balance memakai nama preset asli (AUTO, FINE, SHADE, FL-1/2/3, INCANDESCENT, CUSTOM) + shift R/B; jangan menulis entri Kelvin.
+- Tambahkan kartu yang sama di `en-r17` dengan teks Inggris, lalu perbarui chip indeks katalog dan angka resep (X-M1 “16”, total katalog “28”).
 
 ### 2. Update README kamera
 
@@ -126,7 +128,7 @@ Buka README kamera terkait — [`ricoh_gx100/README.md`](../ricoh_gx100/README.m
 
 ### 3. Jika jumlah resep berubah
 
-Ubah angka “12” pada **kedua judul**, statistik hero, chip indeks, dan teks yang menyebut “12 simulasi film / 12 film recipes”. Untuk X-M1, angka “12” juga muncul di halaman katalog dan README root. Sesuaikan nama anchor di daftar isi README bila perlu.
+Ubah angka resep di **kedua bahasa**: judul bagian, statistik hero, chip indeks, dan teks yang menyebut “16 resep film” (X-M1) atau “12 resep” (GX100). Total di katalog (`index.html`) adalah jumlah keduanya (saat ini **28**), jadi perbarui juga judul/statistik/indeks katalog dan README root. Jika menambah bagian atau widget baru, tambahkan padanan `id-`/`en-` dan aturan CSS-nya di `styles.css`.
 
 ### 4. Uji dan publish
 
@@ -155,9 +157,9 @@ Letakkan panduan kamera di `canon_powershot_g7/index.html`. Jika Anda memakai fi
 3. Tambahkan `width`, `height`, `loading="lazy"`, dan `decoding="async"` pada setiap `<img>`.
 4. Pastikan tidak ada lagi `data:image` di HTML.
 
-Referensi hasil optimasi: panduan GX100 turun dari **±6,97 MB menjadi ±90 KB**, dan X-M1 dari **±9 MB menjadi ±96 KB**, setelah gambar dipisah, dikompresi, dan dideduplikasi.
+Referensi hasil optimasi: gambar base64 diekstrak ke `images/` dan dikompresi. HTML GX100 turun dari **±6,97 MB menjadi ±126 KB** dan X-M1 dari **±9 MB menjadi ±225 KB**, ditambah satu `styles.css` bersama (±52 KB) untuk seluruh situs.
 
-Gunakan X-M1 (`fujifilm_xm1/`) sebagai contoh kedua: panduannya memakai sistem desain yang sama, tetapi resepnya berupa kartu dan setiap ID berawalan `id-` / `en-`.
+Gunakan kedua kamera sebagai contoh: GX100 (`ricoh_gx100/`) memakai tabel untuk 12 resep film dan SVG skema, sedangkan X-M1 (`fujifilm_xm1/`) memakai kartu resep dengan checklist. Keduanya memuat `../styles.css` yang sama, ID berawalan `id-` / `en-`, dan widget CSS-only (checkbox/radio + `:has()`). Jika kamera baru tidak punya entri Kelvin atau shift WB, tulis apa adanya dan gunakan pola lookup seperti bagian WB kedua panduan.
 
 ### 3. Isi README kamera
 
@@ -178,9 +180,9 @@ Edit [`index.html`](../index.html) di root. Duplikasi satu blok `<article class=
 - judul dan deskripsi,
 - tautan `href="canon_powershot_g7/"`,
 - gambar sampul (`<img src="canon_powershot_g7/images/..."`),
-- label spesifikasi dan tautan “Lihat 12 resep”.
+- label spesifikasi dan tombol “Lihat resep” (perbarui jumlah & anchor sesuai panduan baru).
 
-Tambahkan juga baris kamera baru di tabel **Mulai dari cahaya** dan **Indeks resep** pada kedua bahasa.
+Tambahkan juga baris kamera baru di tabel **Mulai dari cahaya** dan **Indeks resep** pada kedua bahasa, lalu perbarui angka total resep di judul, statistik hero, dan meta description.
 
 ### 5. Update katalog & SEO
 
@@ -210,10 +212,12 @@ Pastikan kartu kamera baru muncul, tautannya bekerja, dan panduan terbuka di des
 
 > **Kenapa bukan base64?** Base64 menambah ukuran HTML ±33% dan membuat seluruh halaman berat sebelum gambar pertama tampil. File gambar terpisah bisa di-cache browser, di-lazy-load, dan dipakai ulang oleh versi ID/EN.
 
-Font tidak perlu diubah saat mengganti gambar. Ketiga keluarga font disimpan di `fonts/` (woff2, SIL OFL) dan dirujuk setiap halaman lewat `@font-face` + `preload`; jangan mengganti tautannya kembali ke Google Fonts, karena font lokal membuat halaman tetap cepat, bebas permintaan pihak ketiga, dan tidak bergeser saat dimuat.
+Font tidak perlu diubah saat mengganti gambar. Kedua keluarga font (Fredoka + Nunito) disimpan di `fonts/` (woff2, SIL OFL) dan dirujuk setiap halaman lewat `@font-face` + `preload` di `styles.css` / `<head>`; jangan mengganti tautannya kembali ke Google Fonts, karena font lokal membuat halaman tetap cepat, bebas permintaan pihak ketiga, dan tidak bergeser saat dimuat.
 
-> **Catatan teknis:** `Plus Jakarta Sans` memakai `font-display: optional` supaya tautan `#bagian` tidak bergeser di kunjungan pertama. `Instrument Serif` memakai `swap` (agar judul selalu tampil) dan pergeseran ±49 px-nya dikompensasi lewat `scroll-margin-top` pada setiap target anchor. Kalau ukuran atau jumlah teks di atas anchor berubah banyak, ukur ulang dan sesuaikan angka itu.
 > **Why not base64?** Base64 inflates HTML by ~33% and forces the whole page to download before the first image appears. Separate image files are browser-cacheable, lazy-loadable, and reusable across ID/EN versions.
+
+> **Catatan teknis:** `Nunito` (body) memakai `font-display: optional` supaya tautan `#bagian` tidak bergeser di kunjungan pertama; `Fredoka` (display) memakai `swap` agar judul selalu tampil, dan tingginya dikompensasi lewat `--anchor: 94px` (`scroll-margin-top` pada target). Tidak ada `scroll-behavior: smooth` global agar pendaratan anchor deterministik. Kalau ukuran header/TOC atau jumlah teks di atas anchor berubah banyak, ukur ulang dan sesuaikan `--anchor`.
+> **Technical note:** `Nunito` (body) uses `font-display: optional` so `#section` links do not shift on a first visit; `Fredoka` (display) uses `swap` so headings always show, and its height is compensated by `--anchor: 94px` (`scroll-margin-top` on targets). There is no global `scroll-behavior: smooth`, so anchor landings are deterministic. Re-measure `--anchor` if the header/TOC or the text above an anchor changes significantly.
 
 ---
 
@@ -237,15 +241,18 @@ Buka:
 Yang perlu dicek:
 
 - [ ] Versi ID dan EN tampil dan bisa saling beralih.
-- [ ] Deep link `#en-…` membuka bahasa Inggris dan `#id-…` membuka Bahasa Indonesia.
+- [ ] Deep link `#en-…` membuka bahasa Inggris dan `#id-…` membuka Bahasa Indonesia, dan bagian mendarat di bawah TOC lengket (`--anchor: 94px`).
 - [ ] Semua gambar muncul (tidak ada ikon rusak).
-- [ ] Tabel dan kartu resep tidak terpotong di layar ponsel.
+- [ ] Tabel dan kartu resep tidak terpotong di layar ponsel; tidak ada overflow horizontal halaman di 390 px (`scrollWidth === clientWidth`). Tabel lebar bergulir di dalam `.table-wrap`, SVG di dalam `.fig-scroll`.
+- [ ] Checklist resep bisa dicentang dan menampilkan stempel “✓ READY / ✓ SIAP”.
+- [ ] Chip lookup (Kelvin, `IMG SET`, filter simulasi) mengganti panel dengan benar; kuis hanya menampilkan skor setelah keempat soal dijawab.
 - [ ] Tautan internal dan tautan sumber bekerja.
 - [ ] Tidak ada teks `data:image` yang tersisa di HTML.
 - [ ] Font dimuat dari folder `fonts/` lokal (tidak ada tautan `fonts.googleapis.com`).
 - [ ] Tidak ada karakter aneh akibat salah encoding (misalnya tanda baca berubah menjadi simbol aneh).
 - [ ] Setiap resep X-M1 punya `DR` dan `ISO ≥` yang konsisten dengan aturan 200/400/800.
-- [ ] Tidak ada path lokal (`C:\Users\...`), token, atau data pribadi di file.
+- [ ] Tidak ada klaim entri Kelvin, slider Kelvin, atau shift grid pada kamera yang tidak memilikinya.
+- [ ] Tidak ada path lokal komputer (folder pengguna/drive), token, atau data pribadi di file.
 
 > Hentikan server dengan `Ctrl + C` di terminal.
 
@@ -398,7 +405,8 @@ git push origin main
 - **Label look-alikes.** If a look imitates another camera or a simulation the camera lacks, say so.
 - **Cite the manual.** Add the page reference for every feature claim.
 - **Keep images outside HTML.** Use `images/...`, `loading="lazy"`, and `alt`; caption illustrations as illustrations.
-- **Keep fonts local.** Every page loads the three type families from `fonts/` (SIL OFL) with `@font-face` and `preload`; do not link to Google Fonts.
-- **Protect deep links.** The body font uses `font-display: optional` and the serif's swap is offset by `scroll-margin-top`, so `#section` links land below the sticky TOC on a first visit. Re-measure if the text above a target changes a lot.
+- **Keep fonts local.** Every page loads Fredoka (display) and Nunito (body) from `fonts/` (SIL OFL) through `styles.css` with `@font-face` and `preload`; do not link to Google Fonts or reintroduce the old serif/sans/mono families.
+- **Protect deep links.** `Nunito` uses `font-display: optional`; `Fredoka`'s `swap` is compensated by `--anchor: 94px` (`scroll-margin-top`), with no global smooth scrolling, so `#section` links land below the sticky TOC on a first load. Re-measure if header/TOC or the text above a target changes a lot.
+- **Zero-JS widgets only.** Checklists, Kelvin/WB lookups, the simulation filter, the GX100 IMG SET chooser, and the quiz are radio/checkbox inputs styled with `:has()`; every widget needs an `id-` and `en-` copy with unique input names and IDs.
 - **No build step, no JavaScript.** The site is plain static HTML with CSS and anchors.
 - **No personal data.** No local paths, tokens, or private information in files or git history.

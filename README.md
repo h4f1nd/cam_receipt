@@ -31,12 +31,12 @@
 
 Root repository ini adalah **katalog dan panduan umum**, sedangkan subfolder seperti [`ricoh_gx100/`](ricoh_gx100/) dan [`fujifilm_xm1/`](fujifilm_xm1/) adalah **resep dan manual khusus untuk masing-masing kamera**.
 
-Saat ini ada dua kamera dan **24 resep** yang seluruhnya bisa dimasukkan ke kamera standar:
+Saat ini ada dua kamera dan **28 resep** yang seluruhnya bisa dimasukkan ke kamera standar:
 
 | Kamera | Sensor | Karakter warna | Resep |
 |---|---|---|---|
 | Ricoh Caplio GX100 (2007) | 10 MP CCD 1/1.75" | Profil `IMG SET`, 2 slot | 12 |
-| Fujifilm X-M1 (2013) | 16,3 MP APS-C X-Trans CMOS I | 5 simulasi film bawaan | 12 |
+| Fujifilm X-M1 (2013) | 16,3 MP APS-C X-Trans CMOS I | 5 simulasi film bawaan | 16 |
 
 ### Tujuan project
 
@@ -54,12 +54,14 @@ Saat ini ada dua kamera dan **24 resep** yang seluruhnya bisa dimasukkan ke kame
 cam_receipt/
 ├── index.html                     # Halaman depan: katalog dua kamera
 ├── 404.html                       # Halaman 404 kustom
+├── styles.css                     # Sistem desain stiker/scrapbook (semua halaman)
 ├── README.md                      # Dokumen ini (tujuan, struktur, alur)
 ├── LICENSE                        # Lisensi MIT
 ├── robots.txt / sitemap.xml       # SEO dasar untuk GitHub Pages
-├── fonts/                         # Font web lokal, SIL OFL (dipakai semua halaman)
+├── fonts/                         # Font lokal Fredoka + Nunito, SIL OFL (semua halaman)
 ├── docs/
 │   ├── CARA_UPDATE.md             # Alur update & publish (ID/EN)
+│   ├── PROJECT_CONTINUITY.md      # Status, invariant, fakta terverifikasi
 │   └── TEMPLATE_README_KAMERA.md  # Template untuk kamera baru
 ├── ricoh_gx100/
 │   ├── index.html                 # Panduan GX100 (ID/EN)
@@ -83,8 +85,10 @@ cam_receipt/
 1. Buka <https://h4f1nd.github.io/cam_receipt/>.
 2. Pilih kamera: **Ricoh GX100** atau **Fujifilm X-M1**.
 3. Di dalam panduan, gunakan tombol **ID / EN** di kanan atas. Pilihan bahasa juga tersimpan di URL (misalnya `…/fujifilm_xm1/#en-recipes`), jadi tautan bisa dibagikan langsung ke bagian tertentu.
-4. Mulai dari bagian **Mulai di sini** untuk empat langkah cepat, lalu buka **12 resep** untuk nilai lengkap tiap look.
+4. Mulai dari bagian **Mulai di sini** untuk empat langkah cepat, lalu buka daftar resep (**12 resep** di GX100, **16 resep** di X-M1) untuk nilai lengkap tiap look.
 5. Simpan look favorit ke mode **C** (X-M1, satu slot) atau **MY1 / MY2** (GX100, dua slot) agar bisa dipanggil instan.
+
+Tampilan memakai gaya stiker/scrapbook: kertas krem berbintik, kartu bergaris tebal dengan bayangan keras, font Fredoka + Nunito yang di-host sendiri, dan widget tanpa JavaScript (checklist resep, lookup Kelvin/WB, filter simulasi, kuis, chooser `IMG SET` GX100).
 
 ### Alur update (ringkas)
 
@@ -122,8 +126,9 @@ Panduan langkah demi langkah, checklist, dan cara rollback ada di **[docs/CARA_U
 - **Nilai eksplisit.** Tulis `F5.6`, `ISO 400`, `EV -0.3` — bukan "gunakan aperture sedang".
 - **Terverifikasi.** Sebelum sebuah resep dipublikasikan, setiap nama menu, rentang nilai, dan batas ISO dicocokkan dengan kamera/manualnya. Kalau tidak bisa diverifikasi, tulis sebagai estimasi.
 - **Jujur pada gambar.** Foto atau render yang merupakan ilustrasi diberi keterangan "ilustrasi", bukan diklaim sebagai hasil kamera.
+- **Jujur soal white balance.** Kamera yang tidak punya entri Kelvin atau grid shift ditulis apa adanya; angka Kelvin hanya tampil sebagai pendekatan berlabel. X-M1 hanya punya 5 simulasi film bawaan; GX100 hanya punya 6 opsi WB + sekali-tekan M.
 - **Dua bahasa, satu isi.** Perubahan di versi ID wajib diikuti versi EN, dan sebaliknya.
-- **Tanpa JavaScript.** Bahasa, navigasi, dan tautan bagian bekerja dengan CSS dan anchor biasa; panduan tetap ringan, aman, dan bisa dibuka offline.
+- **Tanpa JavaScript.** Bahasa, navigasi, checklist, lookup, kuis, dan tautan bagian bekerja dengan CSS dan anchor biasa; panduan tetap ringan, aman, dan bisa dibuka offline.
 - **Gambar relatif + lazy-load.** Hindari base64 di dalam HTML agar halaman cepat dibuka.
 - **Tanpa data pribadi.** Tidak ada path lokal, token, atau informasi pribadi di dalam repository maupun riwayat git.
 
@@ -147,12 +152,12 @@ Panduan langkah demi langkah, checklist, dan cara rollback ada di **[docs/CARA_U
 
 The repository root is the **catalogue and general guide**, while subfolders such as [`ricoh_gx100/`](ricoh_gx100/) and [`fujifilm_xm1/`](fujifilm_xm1/) hold the **recipes and manual notes for each specific camera**.
 
-There are currently two cameras and **24 recipes**, all enterable on a stock camera:
+There are currently two cameras and **28 recipes**, all enterable on a stock camera:
 
 | Camera | Sensor | Colour system | Recipes |
 |---|---|---|---|
 | Ricoh Caplio GX100 (2007) | 10 MP CCD, 1/1.75" | `IMG SET` profiles, 2 slots | 12 |
-| Fujifilm X-M1 (2013) | 16.3 MP APS-C X-Trans CMOS I | 5 built-in film simulations | 12 |
+| Fujifilm X-M1 (2013) | 16.3 MP APS-C X-Trans CMOS I | 5 built-in film simulations | 16 |
 
 ### Project goals
 
@@ -170,12 +175,14 @@ There are currently two cameras and **24 recipes**, all enterable on a stock cam
 cam_receipt/
 ├── index.html                     # Landing page: two-camera catalogue
 ├── 404.html                       # Custom 404 page
+├── styles.css                     # Sticker/scrapbook design system (all pages)
 ├── README.md                      # This document (purpose, structure, workflow)
 ├── LICENSE                        # MIT license
 ├── robots.txt / sitemap.xml       # Basic SEO for GitHub Pages
-├── fonts/                         # Self-hosted webfonts, SIL OFL (used by every page)
+├── fonts/                         # Self-hosted Fredoka + Nunito, SIL OFL (all pages)
 ├── docs/
 │   ├── CARA_UPDATE.md             # Update & publish workflow (ID/EN)
+│   ├── PROJECT_CONTINUITY.md      # Status, invariants, verified facts
 │   └── TEMPLATE_README_KAMERA.md  # Template for a new camera
 ├── ricoh_gx100/
 │   ├── index.html                 # GX100 guide (ID/EN)
@@ -199,8 +206,10 @@ cam_receipt/
 1. Open <https://h4f1nd.github.io/cam_receipt/>.
 2. Pick a camera: **Ricoh GX100** or **Fujifilm X-M1**.
 3. Inside the guide, use the **ID / EN** buttons at the top right. The language is stored in the URL (for example `…/fujifilm_xm1/#en-recipes`), so links can point straight at a section.
-4. Start with **Start here** for the four-step quick guide, then open **12 recipes** for the full values of every look.
+4. Start with **Start here** for the four-step quick guide, then open the recipe list (**12 recipes** on the GX100, **16 recipes** on the X-M1) for the full values of every look.
 5. Save a favourite look to **C** mode (X-M1, one slot) or **MY1 / MY2** (GX100, two slots) for instant recall.
+
+The visual style is sticker/scrapbook: dotted cream paper, thick-bordered cards with hard shadows, self-hosted Fredoka + Nunito type, and zero-JavaScript widgets (recipe checklists, Kelvin/WB lookups, simulation filter, quiz, GX100 `IMG SET` chooser).
 
 ### Update workflow (short version)
 
@@ -238,8 +247,9 @@ The full step-by-step guide, checklist, and rollback instructions live in **[doc
 - **Use explicit values.** Write `F5.6`, `ISO 400`, `EV -0.3` — not "use a medium aperture".
 - **Verify before publishing.** Every menu name, value range, and ISO limit is checked against the camera or its manual. If it cannot be verified, it is labelled as an estimate.
 - **Be honest about images.** Photos or renders that are illustrations are captioned as such, never presented as camera output.
+- **Be honest about white balance.** Cameras without Kelvin entry or a shift grid are described as they are; Kelvin figures appear only as labelled approximations. The X-M1 has only 5 built-in film simulations; the GX100 has only 6 WB options plus one-push M.
 - **Two languages, one content.** Every Indonesian change must be mirrored in English, and vice versa.
-- **No JavaScript.** Language switching, navigation, and section links work with plain CSS and anchors; the guides stay light, safe, and usable offline.
+- **No JavaScript.** Language switching, navigation, checklists, lookups, the quiz, and section links work with plain CSS and anchors; the guides stay light, safe, and usable offline.
 - **Relative, lazy-loaded images.** Avoid base64 inside HTML so pages load quickly.
 - **No personal data.** No local paths, tokens, or private information in the repository or its history.
 

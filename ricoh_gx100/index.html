@@ -4,502 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ricoh Caplio GX100 — Panduan Fotografi, Setingan &amp; Simulasi Film (ID / EN)</title>
-<link rel="preload" href="../fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-/* Self-hosted webfonts (SIL Open Font License, see fonts/OFL-*.txt). Same files Google Fonts served. */
-@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/instrument-serif-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/instrument-serif-italic-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:optional;src:url('../fonts/plus-jakarta-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Google Sans Code';font-style:normal;font-weight:400 500;font-display:swap;src:url('../fonts/google-sans-code-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-
-/* Expressive (Tier 1) · Darkroom Photography Magazine · Bilingual ID/EN switcher (zero JS, hash-prefix + :has) · Headline above full-width hero · Answer-first -> Exposure Basics -> IMG SET Filters -> Shooting Recipes -> 12 Famous Film Simulations -> Light Gallery Band (Mode Dial, Focus, Metering, Flash) -> Controls & RAW/Files -> Playback/Setup/Accessories -> Sources · Instrument Serif + Plus Jakarta Sans + Google Sans Code · Darkroom #0E1013 + Shutter Crimson #E24A33/#FF8E7A · 0px film-frame radius */
-
-:root {
-  --paper: #0E1013;
-  --ink: #F4F5F7;
-  --ink2: #D4D8DF;
-  --mute: #A4ABB6;
-  --hair: #262B34;
-  --accent: #E24A33;
-  --accent-text: #FF8E7A;
-  --accent-2: #56A8D8;
-  --accent-2-text: #85C7ED;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16.5px;
-  line-height: 1.68;
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-body {
-  padding: 0 clamp(24px, 10.4vw, 112px) 96px;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-/* Shared site chrome + anchor-safe bilingual switcher (zero JS).
-   Every anchor is prefixed id- / en-, so deep links keep the right language.
-   Default language is Indonesian; any en-* target reveals the English page. */
-.lang-anchor {
-  display: block;
-  height: 0;
-  overflow: hidden;
-}
-
-.site-head {
-  margin: 0 calc(clamp(24px, 10.4vw, 112px) * -1);
-  border-bottom: 1px solid var(--hair);
-  background: rgba(14, 16, 19, 0.96);
-}
-
-.site-head .inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 13px clamp(24px, 4vw, 40px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 22px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: 27px;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.brand:hover { color: var(--ink); }
-.brand .slash { color: var(--hair); padding: 0 6px; }
-.brand .here { color: var(--accent-text); }
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.site-nav a {
-  font-family: 'Google Sans Code', monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 7px 10px;
-  border: 1px solid var(--hair);
-  color: var(--ink2);
-  text-decoration: none;
-}
-
-.site-nav a:hover { color: #fff; border-color: var(--mute); }
-.site-nav a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #0E1013; }
-.site-nav .lang { display: flex; margin-left: 6px; }
-.site-nav .lang a + a { border-left: 0; }
-body:has(:target[id^="en-"]) .lang .en,
-body:not(:has(:target[id^="en-"])) .lang .id {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-#en-page { display: none; }
-body:has(:target[id^="en-"]) #en-page { display: grid; }
-body:has(:target[id^="en-"]) #id-page { display: none; }
-
-.crumbs {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 26px 0 0;
-  font-family: 'Google Sans Code', monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-
-.crumbs a {
-  color: var(--mute);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-
-.crumbs a:hover { color: #fff; border-bottom-color: var(--mute); }
-.crumbs .sep { color: var(--hair); }
-.crumbs .here { color: var(--ink2); }
-
-.toc {
-  grid-column: 1 / -1;
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  padding: 11px 0;
-  margin: 8px 0 0;
-  border-bottom: 1px solid var(--hair);
-  background: var(--paper);
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 92%, transparent 100%);
-}
-
-.toc::-webkit-scrollbar { display: none; }
-
-.toc a {
-  flex: 0 0 auto;
-  font-family: 'Google Sans Code', monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--mute);
-  border: 1px solid var(--hair);
-  padding: 5px 9px;
-  text-decoration: none;
-}
-
-.toc a:hover { color: #fff; border-color: var(--mute); }
-
-section[id], tr[id] { scroll-margin-top: 113px; }
-/* 113 = 64px sticky-TOC clearance + 49px the display serif swaps in on a cold load;
-   the body font is font-display:optional, so only the serif can still reflow. */
-
-#en-page > header:first-of-type,
-#id-page > header:first-of-type { padding-top: 26px; }
-
-.page {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: 24px;
-}
-
-.span-12 { grid-column: 1 / -1; }
-.span-10 { grid-column: 1 / span 10; }
-.span-8  { grid-column: 1 / span 8; }
-
-.measure {
-  max-width: 68ch;
-}
-
-/* Typography */
-h1 {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(54px, 7vw, 106px);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  text-wrap: balance;
-  margin-bottom: 22px;
-}
-
-.deck {
-  font-size: clamp(18px, 1.55vw, 22px);
-  line-height: 1.55;
-  color: var(--ink2);
-  max-width: 62ch;
-  margin-bottom: 44px;
-}
-
-h2 {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(36px, 3.8vw, 52px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: 20px;
-  text-wrap: balance;
-}
-
-h3 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 1.35;
-  color: var(--ink);
-  margin-bottom: 8px;
-}
-
-p {
-  margin-bottom: 16px;
-  color: var(--ink2);
-}
-
-p:last-child {
-  margin-bottom: 0;
-}
-
-a {
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-
-a:hover {
-  color: var(--ink);
-}
-
-strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-code, .mono {
-  font-family: 'Google Sans Code', ui-monospace, monospace;
-  font-size: 13.5px;
-  color: var(--ink);
-}
-
-/* Sections */
-.sec {
-  margin-top: 108px;
-  padding-top: 36px;
-  border-top: 1px solid var(--hair);
-}
-
-/* Hero & Images */
-.hero-wrap {
-  margin-bottom: 52px;
-}
-
-.img-wrap {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 0;
-}
-
-.img-wrap img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0;
-}
-
-figure {
-  margin: 36px 0 44px;
-}
-
-figure .fig-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 700;
-  font-size: 17px;
-  line-height: 1.4;
-  color: var(--ink);
-  margin-bottom: 12px;
-}
-
-figcaption {
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--mute);
-  margin-top: 12px;
-}
-
-/* Asymmetric Split */
-.split {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: 24px;
-  row-gap: 28px;
-}
-
-.split-l {
-  grid-column: 1 / span 4;
-}
-
-.split-r {
-  grid-column: 5 / -1;
-}
-
-@media (max-width: 860px) {
-  .split-l, .split-r, .span-10, .span-8 {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Emphasis Specs Strip */
-.stat-hero {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 36px 56px;
-  padding: 32px 0;
-  border-top: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
-  margin-bottom: 40px;
-}
-
-.stat-item {
-  min-width: 150px;
-}
-
-.stat-num {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-size: clamp(46px, 4.8vw, 68px);
-  line-height: 1;
-  color: var(--accent-text);
-  display: block;
-  margin-bottom: 8px;
-}
-
-.stat-label {
-  font-size: 14px;
-  color: var(--mute);
-  line-height: 1.45;
-}
-
-/* Open Multi-Column Strips */
-.cols-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 36px 28px;
-  margin-top: 28px;
-}
-
-.cols-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 36px 40px;
-  margin-top: 28px;
-}
-
-@media (max-width: 860px) {
-  .cols-3, .cols-2 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.strip-item {
-  padding-top: 18px;
-  border-top: 1px solid var(--hair);
-}
-
-/* Open Tables (no zebra stripes) */
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  margin: 28px 0 36px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 15px;
-  line-height: 1.58;
-}
-
-th {
-  font-family: 'Google Sans Code', monospace;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--mute);
-  padding: 12px 18px 12px 0;
-  border-bottom: 2px solid var(--ink);
-  white-space: nowrap;
-}
-
-td {
-  padding: 16px 18px 16px 0;
-  border-bottom: 1px solid var(--hair);
-  vertical-align: top;
-  color: var(--ink2);
-}
-
-td.num, td code, td .mono {
-  white-space: nowrap;
-}
-
-/* Lists */
-ul, ol {
-  padding-left: 20px;
-  margin-bottom: 20px;
-  color: var(--ink2);
-}
-
-li {
-  margin-bottom: 10px;
-}
-
-li:last-child {
-  margin-bottom: 0;
-}
-
-/* Full-Bleed Light Gallery Band */
-.band {
-  grid-column: 1 / -1;
-  margin: 104px calc(clamp(24px, 10.4vw, 112px) * -1) 0;
-  padding: 76px clamp(24px, 10.4vw, 112px);
-  background: #F4F5F7;
-  color: #111317;
-}
-
-.band h2, .band h3, .band strong, .band code, .band .mono {
-  color: #111317;
-}
-
-.band p, .band li, .band td {
-  color: #2A2E37;
-}
-
-.band th {
-  color: #474D57;
-  border-bottom-color: #111317;
-}
-
-.band td, .band .strip-item {
-  border-color: #D2D7DF;
-}
-
-.band a {
-  color: #8E2C19;
-}
-
-/* Pull Quote */
-.pull-quote {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(30px, 3.2vw, 44px);
-  line-height: 1.22;
-  color: var(--ink);
-  border-left: 3px solid var(--accent);
-  padding-left: 26px;
-  margin: 48px 0;
-  max-width: 34ch;
-}
-
-/* SVG */
-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-</style>
+<link rel="preload" href="../fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 
@@ -532,9 +39,12 @@ svg {
     <a href="#en-imgset">IMG SET</a>
     <a href="#en-genres">Genres</a>
     <a href="#en-recipes">12 recipes</a>
+    <a href="#en-wb">WB &amp; Kelvin</a>
     <a href="#en-map">Controls</a>
     <a href="#en-raw">RAW &amp; quick controls</a>
     <a href="#en-setup">Setup</a>
+    <a href="#en-refs">References</a>
+    <a href="#en-quiz">Quiz</a>
     <a href="#en-sources">Sources</a>
   </nav>
 
@@ -610,43 +120,44 @@ svg {
 
     <figure>
       <div class="fig-title">Maximum aperture narrows from F2.5 at 24 mm wide-angle to F4.4 at 72 mm telephoto</div>
-      <svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" aria-label="GX100 aperture range and step zoom focal lengths">
-        <line x1="150" y1="60" x2="620" y2="60" stroke="#262B34" stroke-width="1"/>
-        <line x1="150" y1="150" x2="620" y2="150" stroke="#262B34" stroke-width="1"/>
-        <line x1="150" y1="240" x2="620" y2="240" stroke="#262B34" stroke-width="1"/>
-        <line x1="150" y1="320" x2="620" y2="320" stroke="#A4ABB6" stroke-width="1.5"/>
+      <div class="fig-scroll"><svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GX100 aperture range and step zoom focal lengths">
+        <rect width="680" height="390" fill="#FBF6EF"/>
+        <line x1="150" y1="60" x2="620" y2="60" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="150" y1="150" x2="620" y2="150" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="150" y1="240" x2="620" y2="240" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="150" y1="320" x2="620" y2="320" stroke="#B89470" stroke-width="1.5"/>
 
-        <text x="150" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F2.0</text>
-        <text x="250" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F5.0</text>
-        <text x="383" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F9.0</text>
-        <text x="483" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F12.0</text>
-        <text x="616" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F16.0</text>
-        <text x="385" y="374" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6" text-anchor="middle">Aperture range (F-stop)</text>
+        <text x="150" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F2.0</text>
+        <text x="250" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F5.0</text>
+        <text x="383" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F9.0</text>
+        <text x="483" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F12.0</text>
+        <text x="616" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F16.0</text>
+        <text x="385" y="374" font-family="Nunito, sans-serif" font-size="13" font-weight="700" fill="#5B4F45" text-anchor="middle">Aperture range (F-stop)</text>
 
-        <text x="18" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Wide 24 mm</text>
-        <text x="18" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">1 cm Macro · 5 m Flash</text>
-        <rect x="167" y="84" width="219" height="28" fill="#E24A33"/>
-        <text x="398" y="103" font-family="Google Sans Code, monospace" font-size="14" font-weight="500" fill="#FF8E7A">F2.5 – F9.1</text>
+        <text x="18" y="98" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#1F1B18">Wide 24 mm</text>
+        <text x="18" y="118" font-family="Nunito, sans-serif" font-size="13" font-weight="600" fill="#5B4F45">1 cm Macro · 5 m Flash</text>
+        <rect x="167" y="84" width="219" height="28" rx="6" fill="#D13B32"/>
+        <text x="398" y="103" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#A82A23">F2.5 – F9.1</text>
 
-        <text x="18" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Tele 72 mm</text>
-        <text x="18" y="208" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">4 cm Macro · 3 m Flash</text>
-        <rect x="230" y="174" width="380" height="28" fill="#56A8D8"/>
-        <text x="230" y="164" font-family="Google Sans Code, monospace" font-size="14" font-weight="500" fill="#85C7ED">F4.4 – F15.8</text>
+        <text x="18" y="188" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#1F1B18">Tele 72 mm</text>
+        <text x="18" y="208" font-family="Nunito, sans-serif" font-size="13" font-weight="600" fill="#5B4F45">4 cm Macro · 3 m Flash</text>
+        <rect x="230" y="174" width="380" height="28" rx="6" fill="#5C8A6D"/>
+        <text x="230" y="164" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#1F1B18">F4.4 – F15.8</text>
 
-        <text x="18" y="276" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Step Zoom</text>
-        <text x="18" y="296" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">5 fixed focal stops</text>
-        <line x1="170" y1="280" x2="570" y2="280" stroke="#F4F5F7" stroke-width="2"/>
-        <circle cx="170" cy="280" r="6" fill="#E24A33"/>
-        <text x="170" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">24mm</text>
-        <circle cx="255" cy="280" r="6" fill="#F4F5F7"/>
-        <text x="255" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">28mm</text>
-        <circle cx="340" cy="280" r="6" fill="#F4F5F7"/>
-        <text x="340" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">35mm</text>
-        <circle cx="445" cy="280" r="6" fill="#F4F5F7"/>
-        <text x="445" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">50mm</text>
-        <circle cx="570" cy="280" r="6" fill="#56A8D8"/>
-        <text x="570" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">72mm</text>
-      </svg>
+        <text x="18" y="276" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#1F1B18">Step Zoom</text>
+        <text x="18" y="296" font-family="Nunito, sans-serif" font-size="13" font-weight="600" fill="#5B4F45">5 fixed focal stops</text>
+        <line x1="170" y1="280" x2="570" y2="280" stroke="#1F1B18" stroke-width="2.5"/>
+        <circle cx="170" cy="280" r="7" fill="#D13B32" stroke="#1F1B18" stroke-width="2"/>
+        <text x="170" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">24mm</text>
+        <circle cx="255" cy="280" r="7" fill="#E5B25D" stroke="#1F1B18" stroke-width="2"/>
+        <text x="255" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">28mm</text>
+        <circle cx="340" cy="280" r="7" fill="#E5B25D" stroke="#1F1B18" stroke-width="2"/>
+        <text x="340" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">35mm</text>
+        <circle cx="445" cy="280" r="7" fill="#E5B25D" stroke="#1F1B18" stroke-width="2"/>
+        <text x="445" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">50mm</text>
+        <circle cx="570" cy="280" r="7" fill="#5C8A6D" stroke="#1F1B18" stroke-width="2"/>
+        <text x="570" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">72mm</text>
+      </svg></div>
       <figcaption>Aperture span, closest macro focus, built-in flash reach, and Step Zoom stops (19, 22, 28, 40, 57 mm with the DW-6 wide conversion lens). Source: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">GX100 Manual pp. 43–44, 71, 142</a>.</figcaption>
     </figure>
   </section>
@@ -709,7 +220,43 @@ svg {
         </tbody>
       </table>
     </div>
-  </section>
+  
+
+    <h3>IMG SET chooser: from subject to profile</h3>
+  <div class="lookup">
+    <p class="lk-q">🎛️ Choose your subject — which IMG SET setting fits?</p>
+    <p class="lk-hint">Pick a shooting situation; the matching built-in profile or custom SETTING recipe appears below. The chips are a lookup, not a switch on the camera.</p>
+    <div class="lk-chips" role="group" aria-label="Shooting situation">
+      <label><input type="radio" name="en-imgset" id="en-is-land" checked><span>🏞️ Landscape</span></label>
+      <label><input type="radio" name="en-imgset" id="en-is-port"><span>👤 Portrait</span></label>
+      <label><input type="radio" name="en-imgset" id="en-is-street"><span>🏙️ Street &amp; B&amp;W</span></label>
+      <label><input type="radio" name="en-imgset" id="en-is-vintage"><span>📻 Vintage &amp; sepia</span></label>
+    </div>
+    <div class="lk-panels">
+      <div class="lk lk-land">
+        <div class="lk-name">HARD</div>
+        <span class="lk-approx">Landscape · architecture · vivid daylight</span>
+        <p><strong>MENU/OK → IMG SET → HARD → MENU/OK.</strong> The camera increases contrast, sharpness and colour depth together for a stronger, sharper image (Manual p. 91). Great for blue skies, sunlit streets and architecture.</p><p><strong>Custom alternative — SETTING1:</strong> Contrast +2 · Sharpness +1 · Color Depth +2 (the Fujifilm Velvia 50 recipe, <span class="mono">ISO 80–100</span>, EV −0.3, WB Outdoors).</p>
+      </div>
+      <div class="lk lk-port">
+        <div class="lk-name">SOFT</div>
+        <span class="lk-approx">Portrait · florals · gentle light</span>
+        <p><strong>MENU/OK → IMG SET → SOFT → MENU/OK.</strong> Contrast, sharpness and colour depth are all decreased for a softer image (Manual p. 91). Good for skin texture, pastel flowers and misty mornings.</p><p><strong>Custom alternative — SETTING1:</strong> Contrast −1 · Sharpness 0 · Color Depth −1 with WB <span class="mono">Cloudy</span> and EV +0.3 to +0.7 (the Kodak Portra 400 recipe).</p>
+      </div>
+      <div class="lk lk-street">
+        <div class="lk-name">B&amp;W</div>
+        <span class="lk-approx">Street · shadows · high-contrast monochrome</span>
+        <p><strong>MENU/OK → IMG SET → B&amp;W → MENU/OK.</strong> Records a black-and-white JPEG (Manual p. 91). Ideal for harsh shadows, silhouettes and textures — remember that <span class="mono">WB-BKT</span> can be set but does not operate in B&amp;W.</p><p><strong>Colour street alternative:</strong> use <strong>NORMAL</strong> for balanced everyday colour, or <strong>HARD</strong> for punchy murals and neon. For gritty monochrome pair B&amp;W with <span class="mono">ISO 400–800</span>.</p>
+      </div>
+      <div class="lk lk-vintage">
+        <div class="lk-name">SEPIA</div>
+        <span class="lk-approx">Vintage · historic buildings · timeless portraits</span>
+        <p><strong>MENU/OK → IMG SET → SEPIA → MENU/OK.</strong> Creates a picture with sepia tones (Manual p. 91) — warm nostalgic brown for antique shops, classic cafés and old streets.</p><p><strong>Also remember:</strong> in RAW mode <span class="mono">IMG SET</span> applies only to the JPEG recorded alongside the <span class="mono">.DNG</span>; the DNG keeps untouched sensor data (Manual p. 81).</p>
+      </div>
+    </div>
+  </div>
+  <div class="measure"><p><small>How to reach it: press <span class="mono">MENU/OK</span> to open the shooting setting menu, select <span class="mono">IMG SET</span>, pick the profile (or <span class="mono">SETTING1</span>/<span class="mono">SETTING2</span>), then press <span class="mono">MENU/OK</span>. For SETTING1/2 press <strong>►</strong> to open the CONTRAST / SHARPNESS / COLOR DEPTH sliders (Manual pp. 91–92).</small></p></div>
+</section>
 
   <!-- EN: GENRE RECIPES -->
   <section class="span-12 sec" id="en-genres">
@@ -873,6 +420,126 @@ svg {
     </div>
   </section>
 
+<section class="span-12 sec" id="en-wb">
+  <h2>White balance &amp; Kelvin: what the GX100 menu really has</h2>
+  <div class="measure">
+    <p class="lead">The GX100 has six white-balance options and no Kelvin number entry, no colour-temperature slider and no red/blue fine-tune grid. Instead it offers one-push manual measurement (M). Fewer options make the menu simpler — and make a clear translation of Kelvin recipes more useful, not less.</p>
+  </div>
+
+  <h3>The real procedure, step by step</h3>
+  <div class="steps">
+    <div class="step">
+      <span class="n">STEP 01</span>
+      <h3>Turn the mode dial</h3>
+      <p>Set the mode dial to <span class="mono">AUTO</span>, <span class="mono">P</span>, <span class="mono">A</span> or <span class="mono">SCENE</span> (Manual p. 101).</p>
+    </div>
+    <div class="step">
+      <span class="n">STEP 02</span>
+      <h3>Step to the white-balance menu</h3>
+      <p>Press the <span class="mono">ADJ.</span> lever, then press <strong>◄ ►</strong> until the white balance menu appears. You can also assign <span class="mono">WHT.BAL</span> to an ADJ. lever slot.</p>
+    </div>
+    <div class="step">
+      <span class="n">STEP 03</span>
+      <h3>Choose with ▲ ▼ and confirm</h3>
+      <p>Press <strong>▲ ▼</strong> to select a setting other than <span class="mono">M</span>, then press <span class="mono">MENU/OK</span> (the manual notes you can also simply press the shutter release button to shoot).</p>
+    </div>
+    <div class="step">
+      <span class="n">STEP 04</span>
+      <h3>M = one-push manual measurement</h3>
+      <p>Select <span class="mono">M</span>, point the camera at a piece of white paper under the lighting you will shoot in, then press <span class="mono">DISP.</span> — the white balance is set. Press <span class="mono">MENU/OK</span> to confirm. If the result is not as expected, repeat the last two steps; to cancel M, select any setting other than <span class="mono">M</span> (Manual p. 103).</p>
+    </div>
+  </div>
+
+  <div class="callout cool">
+    <h3><span class="k">TWO THINGS THE MANUAL WARNS ABOUT</span>Good to know before you shoot</h3>
+    <p>The GX100 may not adjust white balance correctly for a subject that is mostly dark — add something white to the frame. When shooting with the flash, white balance may not be correct unless <span class="mono">AUTO</span> is selected, so switch to AUTO for flash pictures. And because the GX100 has no R/B fine-tune box, the 12 recipes on this page only name a WB preset: there is no shift value to enter.</p>
+  </div>
+
+  <h3>Recipe says “WB: 6500K”? Translate it to a real GX100 setting</h3>
+  <div class="measure">
+    <p>Online recipes often name a colour temperature in Kelvin. The GX100 cannot type a number and has no shift grid, so pick the closest real option below; when the light is mixed, M measures it directly. The chips are a lookup, not a slider.</p>
+  </div>
+
+  <div class="lookup">
+    <p class="lk-q">🌡️ Target Kelvin in the recipe</p>
+    <p class="lk-hint">Pick the nearest band; the matching GX100 white-balance setting and what to do appear below.</p>
+    <div class="lk-chips" role="group" aria-label="Target Kelvin">
+      <label><input type="radio" name="en-wbkelvin" id="en-k3000"><span>3000K · tungsten lamp</span></label>
+      <label><input type="radio" name="en-wbkelvin" id="en-k4000"><span>4000K · fluorescent</span></label>
+      <label><input type="radio" name="en-wbkelvin" id="en-k5200" checked><span>5200K · sunny day</span></label>
+      <label><input type="radio" name="en-wbkelvin" id="en-k6500"><span>6500K+ · cloudy / shade</span></label>
+      <label><input type="radio" name="en-wbkelvin" id="en-kmix"><span>Mixed light · one-push</span></label>
+    </div>
+    <div class="lk-panels">
+      <div class="lk lk-k3000">
+        <div class="lk-name">💡 INCANDESCENT LAMP</div>
+        <span class="lk-approx">≤ 3300K · preset ≈ 2800–3200K</span>
+        <p>Tungsten bulbs and warm indoor lamps. A direct fit for recipes around 3000K. The manual recommends it when shooting under incandescent light and AUTO fails to adjust properly.</p>
+      </div>
+      <div class="lk lk-k4000">
+        <div class="lk-name">🏢 FLUORESCENT LAMP</div>
+        <span class="lk-approx">3300–4600K · preset ≈ 4000–4600K</span>
+        <p>The GX100 has only one fluorescent preset, so it is a compromise across tube types. For a target around 4000–4600K it is the closest match. If skin looks green or the tint feels off, try <strong>AUTO</strong> or measure the actual light with <strong>MANUAL SETTINGS (M)</strong>.</p>
+      </div>
+      <div class="lk lk-k5200">
+        <div class="lk-name">☀️ OUTDOORS</div>
+        <span class="lk-approx">4600–5800K · preset ≈ 5200–5500K</span>
+        <p>Sunny daylight. The manual says to choose it when shooting outdoors (sunny) and white balance fails to adjust properly — for example with a subject of a single colour.</p>
+      </div>
+      <div class="lk lk-k6500">
+        <div class="lk-name">☁️ CLOUDY</div>
+        <span class="lk-approx">&gt; 5800K · preset ≈ 6500–7500K</span>
+        <p>Cloudy weather and open shade. Choose it when white balance fails to adjust properly under clouds or in shade, so those scenes do not turn blue.</p>
+      </div>
+      <div class="lk lk-kmix">
+        <div class="lk-name">🎯 MANUAL SETTINGS (M)</div>
+        <span class="lk-approx">Mixed light · measured one-push</span>
+        <p>For mixed light sources, coloured lighting or anything the presets cannot handle: choose <strong>M</strong>, point at white paper under that light, press <span class="mono">DISP.</span> to set the balance, then <span class="mono">MENU/OK</span> to confirm. If the result is not right, measure again (Manual p. 103).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>The same lookup as a table</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Recipe says (Kelvin)</th><th>GX100 menu</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>≤ 3300K</td><td>INCANDESCENT LAMP</td><td>Direct fit for tungsten bulbs.</td></tr>
+        <tr><td>3300–4600K</td><td>FLUORESCENT LAMP</td><td>The only fluorescent preset — a compromise across tube types. If the tint looks wrong, try AUTO or measure with M.</td></tr>
+        <tr><td>4600–5800K</td><td>OUTDOORS</td><td>Sunny daylight.</td></tr>
+        <tr><td>&gt; 5800K</td><td>CLOUDY</td><td>Overcast weather and open shade.</td></tr>
+        <tr><td>Mixed / unusual light</td><td>MANUAL SETTINGS (M)</td><td>One-push measurement on white paper under the actual light.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The six real white-balance options in the GX100 menu</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>GX100 menu</th><th>Approx. Kelvin</th><th>When to use / notes</th></tr></thead>
+      <tbody>
+        <tr><td>🤖 AUTO</td><td>Automatic</td><td>Default. Also the setting to use with the flash: the manual warns that white balance may not be correct with flash unless AUTO is selected.</td></tr>
+        <tr><td>☀️ OUTDOORS</td><td>~5200–5500K</td><td>Sunny daylight when AUTO has trouble (for example a single-colour subject).</td></tr>
+        <tr><td>☁️ CLOUDY</td><td>~6500–7500K</td><td>Cloudy weather or open shade.</td></tr>
+        <tr><td>💡 INCANDESCENT LAMP</td><td>~2800–3200K</td><td>Indoor tungsten bulbs.</td></tr>
+        <tr><td>🏢 FLUORESCENT LAMP</td><td>~4000–4600K</td><td>General fluorescent lighting — one preset covering all tube types.</td></tr>
+        <tr><td>🎯 MANUAL SETTINGS (M)</td><td>Measure yourself</td><td>Point at white paper under the lighting, press DISP. to set, press MENU/OK to confirm.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="measure"><p><small>*Note: the Kelvin numbers above are standard photographic approximations to help match internet recipes to the real GX100 menu; the GX100 manual itself lists no Kelvin figures. There is no Kelvin entry and no fine-tune grid on this camera — when a recipe’s Kelvin band feels uncertain, MANUAL SETTINGS (M) is the most accurate answer the GX100 can give. Source: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">GX100 Manual pp. 101–103</a>.</small></p></div>
+    <div class="callout">
+      <h3><span class="k">WB-BKT &amp; RAW</span>White Balance Bracketing and the .DNG file</h3>
+      <p>Set <span class="mono">AUTO BRACKET</span> to <span class="mono">WB-BKT</span> in the shooting setting menu (mode dial on AUTO, P, A, M or SCENE). One press of the shutter release records three images: <strong>a reddish image, an image equal to the current white balance, and a bluish image</strong> — handy when you cannot decide which white balance fits (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual p. 94</a>).</p>
+      <ul>
+      <li>Not available when <span class="mono">PIC QUALITY/SIZE</span> is set to RAW mode.</li>
+      <li>Not available for Multi-shot or auto bracket shooting; the flash cannot be used.</li>
+      <li>If <span class="mono">IMG SET</span> is set to <span class="mono">B&amp;W</span>, WB-BKT can be set but does not operate.</li>
+      </ul>
+      <p><strong>RAW (.DNG):</strong> RAW mode saves a <span class="mono">.DNG</span> file and records a JPEG at the same time. <span class="mono">IMG SET</span> and <span class="mono">DATE IMPRINT</span> apply only to the JPEG, while the DNG keeps the untouched sensor data (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual p. 81</a>). In RAW mode CONT. MODE, AUTO BRACKET, DIGITAL ZOOM and IMAGE WITH SOUND cannot be used — so WB-BKT needs a JPEG quality setting and a non-B&amp;W IMG SET. Use <span class="mono">SETUP → RAW/JPEG SETTING</span> to choose the size and quality of the JPEG saved alongside the DNG.</p>
+    </div>
+</section>
+
   <!-- EN: LIGHT GALLERY BAND (MODES, FOCUS, METERING, FLASH) -->
   <section class="band" id="en-map">
     <div class="split">
@@ -938,48 +605,49 @@ svg {
 
     <figure>
       <div class="fig-title">RAW (.DNG) files take 14.4 MB per shot—nearly 4 times the size of 10 MP Fine JPEG</div>
-      <svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" aria-label="Average file size per shot across GX100 quality settings">
-        <line x1="170" y1="30" x2="170" y2="345" stroke="#A4ABB6" stroke-width="1.5"/>
-        <line x1="280" y1="30" x2="280" y2="345" stroke="#262B34" stroke-width="1"/>
-        <line x1="390" y1="30" x2="390" y2="345" stroke="#262B34" stroke-width="1"/>
-        <line x1="500" y1="30" x2="500" y2="345" stroke="#262B34" stroke-width="1"/>
-        <line x1="610" y1="30" x2="610" y2="345" stroke="#262B34" stroke-width="1"/>
+      <div class="fig-scroll"><svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Average file size per shot across GX100 quality settings">
+        <rect width="680" height="410" fill="#FBF6EF"/>
+        <line x1="170" y1="30" x2="170" y2="345" stroke="#5B4F45" stroke-width="2"/>
+        <line x1="280" y1="30" x2="280" y2="345" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="390" y1="30" x2="390" y2="345" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="500" y1="30" x2="500" y2="345" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="610" y1="30" x2="610" y2="345" stroke="#EAD7C0" stroke-width="1.5"/>
 
-        <text x="170" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">0 MB</text>
-        <text x="280" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">4 MB</text>
-        <text x="390" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">8 MB</text>
-        <text x="500" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">12 MB</text>
-        <text x="610" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">16 MB</text>
-        <text x="390" y="396" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6" text-anchor="middle">File size per shot (Megabytes)</text>
+        <text x="170" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">0 MB</text>
+        <text x="280" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">4 MB</text>
+        <text x="390" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">8 MB</text>
+        <text x="500" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">12 MB</text>
+        <text x="610" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">16 MB</text>
+        <text x="390" y="396" font-family="Nunito, sans-serif" font-size="13" font-weight="700" fill="#5B4F45" text-anchor="middle">File size per shot (Megabytes)</text>
 
-        <text x="160" y="58" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">RAW (10M)</text>
-        <rect x="170" y="40" width="396" height="24" fill="#E24A33"/>
-        <text x="576" y="57" font-family="Google Sans Code, monospace" font-size="13" fill="#FF8E7A">14.4 MB</text>
+        <text x="160" y="57" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">RAW (10M)</text>
+        <rect x="170" y="40" width="396" height="24" rx="5" fill="#D13B32"/>
+        <text x="576" y="57" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#A82A23">14.4 MB</text>
 
-        <text x="160" y="106" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">RAW 3:2 (9M)</text>
-        <rect x="170" y="88" width="352" height="24" fill="#E24A33"/>
-        <text x="532" y="105" font-family="Google Sans Code, monospace" font-size="13" fill="#FF8E7A">12.8 MB</text>
+        <text x="160" y="105" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">RAW 3:2 (9M)</text>
+        <rect x="170" y="88" width="352" height="24" rx="5" fill="#D13B32"/>
+        <text x="532" y="105" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#A82A23">12.8 MB</text>
 
-        <text x="160" y="154" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">F3648 (10M)</text>
-        <rect x="170" y="136" width="99" height="24" fill="#56A8D8"/>
-        <text x="279" y="153" font-family="Google Sans Code, monospace" font-size="13" fill="#85C7ED">3.61 MB</text>
+        <text x="160" y="153" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">F3648 (10M)</text>
+        <rect x="170" y="136" width="99" height="24" rx="5" fill="#5C8A6D"/>
+        <text x="279" y="153" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">3.61 MB</text>
 
-        <text x="160" y="202" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">F1:1 (7M)</text>
-        <rect x="170" y="184" width="75" height="24" fill="#56A8D8"/>
-        <text x="255" y="201" font-family="Google Sans Code, monospace" font-size="13" fill="#85C7ED">2.71 MB</text>
+        <text x="160" y="201" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">F1:1 (7M)</text>
+        <rect x="170" y="184" width="75" height="24" rx="5" fill="#5C8A6D"/>
+        <text x="255" y="201" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">2.71 MB</text>
 
-        <text x="160" y="250" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N3648 (10M)</text>
-        <rect x="170" y="232" width="57" height="24" fill="#A4ABB6"/>
-        <text x="237" y="249" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">2.07 MB</text>
+        <text x="160" y="249" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">N3648 (10M)</text>
+        <rect x="170" y="232" width="57" height="24" rx="5" fill="#E5B25D"/>
+        <text x="237" y="249" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">2.07 MB</text>
 
-        <text x="160" y="298" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N2048 (3M)</text>
-        <rect x="170" y="280" width="18" height="24" fill="#A4ABB6"/>
-        <text x="198" y="297" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">0.67 MB</text>
+        <text x="160" y="297" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">N2048 (3M)</text>
+        <rect x="170" y="280" width="18" height="24" rx="5" fill="#E5B25D"/>
+        <text x="198" y="297" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">0.67 MB</text>
 
-        <text x="160" y="340" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N640 (VGA)</text>
-        <rect x="170" y="322" width="4" height="24" fill="#A4ABB6"/>
-        <text x="184" y="339" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">0.08 MB</text>
-      </svg>
+        <text x="160" y="339" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">N640 (VGA)</text>
+        <rect x="170" y="322" width="4" height="24" rx="5" fill="#E5B25D"/>
+        <text x="184" y="339" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">0.08 MB</text>
+      </svg></div>
       <figcaption>File size per image. In RAW mode, Multi-shot, Auto Bracket, Digital Zoom, and Image with Sound are disabled. Source: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/specs.html" target="_blank" rel="noopener noreferrer">Ricoh GX100 Specifications</a> &amp; <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual pp. 80–81</a>.</figcaption>
     </figure>
   </section>
@@ -1007,6 +675,64 @@ svg {
     </div>
   </section>
 
+<section class="span-12 sec" id="en-refs">
+  <h2>More references and sample photos</h2>
+  <p class="lead">The official Ricoh documentation behind this guide, plus an independent 2007 review with test shots and real-world measurements.</p>
+  <div class="refs">
+    <a class="ref" href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer"><span class="re" aria-hidden="true">📘</span><span>Ricoh — Caplio GX100 Camera User Guide (PDF)</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/" target="_blank" rel="noopener noreferrer"><span class="re" aria-hidden="true">🏠</span><span>Ricoh — Caplio GX100 product page (overview, features, specs)</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/sampleimage.html" target="_blank" rel="noopener noreferrer"><span class="re" aria-hidden="true">🖼️</span><span>Ricoh — official Caplio GX100 sample images</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://www.dpreview.com/reviews/ricohgx100" target="_blank" rel="noopener noreferrer"><span class="re" aria-hidden="true">🔍</span><span>DPReview — Ricoh Caplio GX100 Review (Simon Joinson, 2007)</span><span class="go" aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="span-12 sec" id="en-quiz">
+  <h2>Mini quiz: GX100 basics check</h2>
+  <p class="lead">Four quick questions, with an explanation under every choice. The score sticker appears once all four are answered.</p>
+  <div class="quiz">
+    <div class="q">
+      <p class="qq"><span class="qn">1</span><span>How do you open the IMG SET picture-quality menu on the GX100?</span></p>
+      <div class="opts">
+        <label class="opt wrong"><input type="radio" name="en-xq1" id="en-xq1a"><span>Press the Fn button.</span><span class="fb">Not quite — the Fn button toggles AF/MF or AE LOCK by default. IMG SET lives in the shooting setting menu.</span></label>
+        <label class="opt right"><input type="radio" name="en-xq1" id="en-xq1b"><span>Press MENU/OK, select IMG SET, then pick HARD, NORMAL, SOFT, B&amp;W, SEPIA or SETTING1/2.</span><span class="fb">Correct! MENU/OK opens the shooting setting menu, and IMG SET is where the built-in profiles and your two custom SETTING1/2 recipes live (Manual pp. 91–92).</span></label>
+        <label class="opt wrong"><input type="radio" name="en-xq1" id="en-xq1c"><span>Turn the mode dial to SCENE.</span><span class="fb">No — SCENE holds the 8 scene modes, not IMG SET.</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <p class="qq"><span class="qn">2</span><span>What does WB-BKT record with one shutter press?</span></p>
+      <div class="opts">
+        <label class="opt wrong"><input type="radio" name="en-xq2" id="en-xq2a"><span>Three exposures at ±0.3 EV.</span><span class="fb">No — that is the exposure AUTO BRACKET (±0.3 / ±0.5 EV).</span></label>
+        <label class="opt right"><input type="radio" name="en-xq2" id="en-xq2b"><span>Three colour versions: reddish, the current white balance, and bluish.</span><span class="fb">Correct! WB-BKT records a reddish image, an image at the current white balance and a bluish image (Manual p. 94). It does not operate in B&amp;W IMG SET, with flash, or in RAW mode.</span></label>
+        <label class="opt wrong"><input type="radio" name="en-xq2" id="en-xq2c"><span>Three ISO settings in a row.</span><span class="fb">No — the GX100 does not bracket ISO; WB-BKT varies white balance only.</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <p class="qq"><span class="qn">3</span><span>How do you set white balance manually with MANUAL SETTINGS (M)?</span></p>
+      <div class="opts">
+        <label class="opt wrong"><input type="radio" name="en-xq3" id="en-xq3a"><span>Press the Fn button while pointing at the subject.</span><span class="fb">No — the Fn button does not measure white balance.</span></label>
+        <label class="opt wrong"><input type="radio" name="en-xq3" id="en-xq3b"><span>Hold the shutter release half-way down until the lamp blinks.</span><span class="fb">Not quite — that locks focus and exposure.</span></label>
+        <label class="opt right"><input type="radio" name="en-xq3" id="en-xq3c"><span>Point at white paper under the lighting, press DISP. to set the balance, then press MENU/OK.</span><span class="fb">Correct! That is the manual WB procedure on pp. 101–103: choose M, point at white paper, press DISP., then press MENU/OK.</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <p class="qq"><span class="qn">4</span><span>Which ISO setting gives the cleanest daylight files on the GX100?</span></p>
+      <div class="opts">
+        <label class="opt right"><input type="radio" name="en-xq4" id="en-xq4a"><span>ISO 80–100</span><span class="fb">Correct! ISO 80–100 gives the cleanest CCD files; ISO 400–800 adds classic grain for black-and-white or low-light work.</span></label>
+        <label class="opt wrong"><input type="radio" name="en-xq4" id="en-xq4b"><span>ISO 400–800</span><span class="fb">Not for clean daylight — that range is for CCD grain or low light.</span></label>
+        <label class="opt wrong"><input type="radio" name="en-xq4" id="en-xq4c"><span>ISO 1600 only</span><span class="fb">No — ISO 1600 is the grainiest setting, best avoided unless you shoot RAW for black-and-white.</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="score">
+    <p class="sc-init">⭐ Answer all four questions to see your score.</p>
+    <p class="sc sc4"><span class="sc-emoji" aria-hidden="true">🎉</span><span class="sc-title">Perfect — 4 / 4!</span><span class="sc-text">You know your way around the GX100. Pick a recipe and go shoot.</span></p>
+    <p class="sc sc3"><span class="sc-emoji" aria-hidden="true">🌟</span><span class="sc-title">Great — 3 / 4!</span><span class="sc-text">Check the one you missed, then set a SETTING1 recipe on the camera.</span></p>
+    <p class="sc sc2"><span class="sc-emoji" aria-hidden="true">👍</span><span class="sc-title">Not bad — 2 / 4!</span><span class="sc-text">Re-read the WB &amp; Kelvin section and the IMG SET table, then try again.</span></p>
+    <p class="sc sc1"><span class="sc-emoji" aria-hidden="true">🌱</span><span class="sc-title">1 / 4</span><span class="sc-text">No problem — start from “Photography Basics”, then come back.</span></p>
+    <p class="sc sc0"><span class="sc-emoji" aria-hidden="true">🎒</span><span class="sc-title">0 / 4</span><span class="sc-text">Look again at the basics and the IMG SET table; the quiz resets when the page is reloaded.</span></p>
+  </div>
+</section>
+
   <section class="span-12 sec" id="en-sources">
     <h2>Sources &amp; References</h2>
     <ol class="measure">
@@ -1014,7 +740,18 @@ svg {
       <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/specs.html" target="_blank" rel="noopener noreferrer">Ricoh Global — Caplio GX100 Major Specifications</a></li>
       <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/features2.html" target="_blank" rel="noopener noreferrer">Ricoh Global — Caplio GX100 Features Overview</a></li>
     </ol>
+    <p>Every menu name, value range and page reference on this page was checked against the GX100 manual on 17 December 2026. Where the manual does not state a range — such as the exact Kelvin value of a white-balance preset — this page marks the figure as approximate instead of inventing a number. The four independent references live under References above; the three official Ricoh documents here remain the primary sources.</p>
   </section>
+
+  <footer class="foot">
+    <p>Independent notes, not affiliated with Ricoh or Fujifilm. Brand names and manual quotations belong to their owners. Recipes are starting points, not guarantees.</p>
+    <p class="foot-note">Note: the sample pictures on this page are colour-character illustrations to make the comparison easy, not files straight from the camera; see the official Ricoh sample-image page and the review under References for real GX100 images.</p>
+    <div class="links">
+      <a href="../">Catalogue</a>
+      <a href="../fujifilm_xm1/">Fujifilm X-M1</a>
+      <a href="#en-top">Back to top</a>
+    </div>
+  </footer>
 </div>
 
 <!-- ==================== INDONESIAN VERSION ==================== -->
@@ -1029,9 +766,12 @@ svg {
     <a href="#id-imgset">IMG SET</a>
     <a href="#id-genres">Genre</a>
     <a href="#id-recipes">12 resep</a>
+    <a href="#id-wb">WB &amp; Kelvin</a>
     <a href="#id-map">Kontrol</a>
     <a href="#id-raw">RAW &amp; kontrol cepat</a>
     <a href="#id-setup">Setup</a>
+    <a href="#id-refs">Referensi</a>
+    <a href="#id-quiz">Kuis</a>
     <a href="#id-sources">Sumber</a>
   </nav>
 
@@ -1107,43 +847,44 @@ svg {
 
     <figure>
       <div class="fig-title">Bukaan maksimum GX100 melebar di F2.5 pada 24 mm dan menyempit ke F4.4 pada zoom 72 mm</div>
-      <svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" aria-label="Grafik rentang apertur dan jarak fokus GX100 pada posisi wide dan telephoto">
-        <line x1="150" y1="60" x2="620" y2="60" stroke="#262B34" stroke-width="1"/>
-        <line x1="150" y1="150" x2="620" y2="150" stroke="#262B34" stroke-width="1"/>
-        <line x1="150" y1="240" x2="620" y2="240" stroke="#262B34" stroke-width="1"/>
-        <line x1="150" y1="320" x2="620" y2="320" stroke="#A4ABB6" stroke-width="1.5"/>
+      <div class="fig-scroll"><svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik rentang apertur dan jarak fokus GX100 pada posisi wide dan telephoto">
+        <rect width="680" height="390" fill="#FBF6EF"/>
+        <line x1="150" y1="60" x2="620" y2="60" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="150" y1="150" x2="620" y2="150" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="150" y1="240" x2="620" y2="240" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="150" y1="320" x2="620" y2="320" stroke="#B89470" stroke-width="1.5"/>
 
-        <text x="150" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F2.0</text>
-        <text x="250" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F5.0</text>
-        <text x="383" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F9.0</text>
-        <text x="483" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F12.0</text>
-        <text x="616" y="344" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">F16.0</text>
-        <text x="385" y="374" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6" text-anchor="middle">Rentang bukaan lensa (F-stop)</text>
+        <text x="150" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F2.0</text>
+        <text x="250" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F5.0</text>
+        <text x="383" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F9.0</text>
+        <text x="483" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F12.0</text>
+        <text x="616" y="344" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">F16.0</text>
+        <text x="385" y="374" font-family="Nunito, sans-serif" font-size="13" font-weight="700" fill="#5B4F45" text-anchor="middle">Rentang bukaan lensa (F-stop)</text>
 
-        <text x="18" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Wide 24 mm</text>
-        <text x="18" y="118" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">Makro 1 cm · Flash 5 m</text>
-        <rect x="167" y="84" width="219" height="28" fill="#E24A33"/>
-        <text x="398" y="103" font-family="Google Sans Code, monospace" font-size="14" font-weight="500" fill="#FF8E7A">F2.5 – F9.1</text>
+        <text x="18" y="98" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#1F1B18">Wide 24 mm</text>
+        <text x="18" y="118" font-family="Nunito, sans-serif" font-size="13" font-weight="600" fill="#5B4F45">Makro 1 cm · Flash 5 m</text>
+        <rect x="167" y="84" width="219" height="28" rx="6" fill="#D13B32"/>
+        <text x="398" y="103" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#A82A23">F2.5 – F9.1</text>
 
-        <text x="18" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Tele 72 mm</text>
-        <text x="18" y="208" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">Makro 4 cm · Flash 3 m</text>
-        <rect x="230" y="174" width="380" height="28" fill="#56A8D8"/>
-        <text x="230" y="164" font-family="Google Sans Code, monospace" font-size="14" font-weight="500" fill="#85C7ED">F4.4 – F15.8</text>
+        <text x="18" y="188" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#1F1B18">Tele 72 mm</text>
+        <text x="18" y="208" font-family="Nunito, sans-serif" font-size="13" font-weight="600" fill="#5B4F45">Makro 4 cm · Flash 3 m</text>
+        <rect x="230" y="174" width="380" height="28" rx="6" fill="#5C8A6D"/>
+        <text x="230" y="164" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" fill="#1F1B18">F4.4 – F15.8</text>
 
-        <text x="18" y="276" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600" fill="#F4F5F7">Step Zoom</text>
-        <text x="18" y="296" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6">5 titik fokal tetap</text>
-        <line x1="170" y1="280" x2="570" y2="280" stroke="#F4F5F7" stroke-width="2"/>
-        <circle cx="170" cy="280" r="6" fill="#E24A33"/>
-        <text x="170" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">24mm</text>
-        <circle cx="255" cy="280" r="6" fill="#F4F5F7"/>
-        <text x="255" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">28mm</text>
-        <circle cx="340" cy="280" r="6" fill="#F4F5F7"/>
-        <text x="340" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">35mm</text>
-        <circle cx="445" cy="280" r="6" fill="#F4F5F7"/>
-        <text x="445" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">50mm</text>
-        <circle cx="570" cy="280" r="6" fill="#56A8D8"/>
-        <text x="570" y="262" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="middle">72mm</text>
-      </svg>
+        <text x="18" y="276" font-family="Fredoka, sans-serif" font-size="15" font-weight="700" fill="#1F1B18">Step Zoom</text>
+        <text x="18" y="296" font-family="Nunito, sans-serif" font-size="13" font-weight="600" fill="#5B4F45">5 titik fokal tetap</text>
+        <line x1="170" y1="280" x2="570" y2="280" stroke="#1F1B18" stroke-width="2.5"/>
+        <circle cx="170" cy="280" r="7" fill="#D13B32" stroke="#1F1B18" stroke-width="2"/>
+        <text x="170" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">24mm</text>
+        <circle cx="255" cy="280" r="7" fill="#E5B25D" stroke="#1F1B18" stroke-width="2"/>
+        <text x="255" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">28mm</text>
+        <circle cx="340" cy="280" r="7" fill="#E5B25D" stroke="#1F1B18" stroke-width="2"/>
+        <text x="340" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">35mm</text>
+        <circle cx="445" cy="280" r="7" fill="#E5B25D" stroke="#1F1B18" stroke-width="2"/>
+        <text x="445" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">50mm</text>
+        <circle cx="570" cy="280" r="7" fill="#5C8A6D" stroke="#1F1B18" stroke-width="2"/>
+        <text x="570" y="258" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="middle">72mm</text>
+      </svg></div>
       <figcaption>Rentang apertur, jarak makro, jangkauan flash bawaan, serta titik Step Zoom (menjadi 19, 22, 28, 40, 57 mm dengan lensa konversi DW-6). Sumber: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual GX100 hal. 43–44, 71, 142</a>.</figcaption>
     </figure>
   </section>
@@ -1206,7 +947,43 @@ svg {
         </tbody>
       </table>
     </div>
-  </section>
+  
+
+    <h3>Pemilih IMG SET: dari subjek ke profil</h3>
+  <div class="lookup">
+    <p class="lk-q">🎛️ Pilih subjek Anda — setelan IMG SET mana yang cocok?</p>
+    <p class="lk-hint">Pilih situasi memotret; profil bawaan atau resep SETTING kustom yang cocok muncul di bawah. Chip di bawah adalah alat bantu lihat, bukan sakelar di kamera.</p>
+    <div class="lk-chips" role="group" aria-label="Shooting situation">
+      <label><input type="radio" name="id-imgset" id="id-is-land" checked><span>🏞️ Lanskap</span></label>
+      <label><input type="radio" name="id-imgset" id="id-is-port"><span>👤 Potret</span></label>
+      <label><input type="radio" name="id-imgset" id="id-is-street"><span>🏙️ Jalanan &amp; B&amp;W</span></label>
+      <label><input type="radio" name="id-imgset" id="id-is-vintage"><span>📻 Vintage &amp; sepia</span></label>
+    </div>
+    <div class="lk-panels">
+      <div class="lk lk-land">
+        <div class="lk-name">HARD</div>
+        <span class="lk-approx">Lanskap · arsitektur · cahaya terik</span>
+        <p><strong>MENU/OK → IMG SET → HARD → MENU/OK.</strong> Kamera menaikkan kontras, ketajaman, dan kepekatan warna sekaligus untuk gambar yang lebih kuat dan tajam (Manual hal. 91). Cocok untuk langit biru, jalanan terik, dan arsitektur.</p><p><strong>Alternatif kustom — SETTING1:</strong> Contrast +2 · Sharpness +1 · Color Depth +2 (resep Fujifilm Velvia 50, <span class="mono">ISO 80–100</span>, EV −0.3, WB Outdoors).</p>
+      </div>
+      <div class="lk lk-port">
+        <div class="lk-name">SOFT</div>
+        <span class="lk-approx">Potret · bunga · cahaya lembut</span>
+        <p><strong>MENU/OK → IMG SET → SOFT → MENU/OK.</strong> Kontras, ketajaman, dan kepekatan warna diturunkan untuk gambar yang lebih lembut (Manual hal. 91). Bagus untuk tekstur kulit, bunga pastel, dan pagi berkabut.</p><p><strong>Alternatif kustom — SETTING1:</strong> Contrast −1 · Sharpness 0 · Color Depth −1 dengan WB <span class="mono">Cloudy</span> dan EV +0.3 s/d +0.7 (resep Kodak Portra 400).</p>
+      </div>
+      <div class="lk lk-street">
+        <div class="lk-name">B&amp;W</div>
+        <span class="lk-approx">Jalanan · bayangan · monokrom kontras tinggi</span>
+        <p><strong>MENU/OK → IMG SET → B&amp;W → MENU/OK.</strong> Merekam JPEG hitam-putih (Manual hal. 91). Ideal untuk bayangan keras, siluet, dan tekstur — ingat bahwa <span class="mono">WB-BKT</span> bisa diatur tetapi tidak bekerja pada B&amp;W.</p><p><strong>Alternatif street berwarna:</strong> pakai <strong>NORMAL</strong> untuk warna harian yang seimbang, atau <strong>HARD</strong> untuk mural dan neon yang mencolok. Untuk monokrom berduri, pasangkan B&amp;W dengan <span class="mono">ISO 400–800</span>.</p>
+      </div>
+      <div class="lk lk-vintage">
+        <div class="lk-name">SEPIA</div>
+        <span class="lk-approx">Vintage · bangunan tua · potret klasik</span>
+        <p><strong>MENU/OK → IMG SET → SEPIA → MENU/OK.</strong> Menghasilkan gambar bernada sepia (Manual hal. 91) — cokelat hangat nostalgia untuk toko antik, kafe klasik, dan jalanan lama.</p><p><strong>Juga ingat:</strong> pada mode RAW, <span class="mono">IMG SET</span> hanya berlaku untuk JPEG pendamping file <span class="mono">.DNG</span>; DNG menyimpan data sensor yang belum disentuh (Manual hal. 81).</p>
+      </div>
+    </div>
+  </div>
+  <div class="measure"><p><small>Cara mencapainya: tekan <span class="mono">MENU/OK</span> untuk membuka shooting setting menu, pilih <span class="mono">IMG SET</span>, pilih profilnya (atau <span class="mono">SETTING1</span>/<span class="mono">SETTING2</span>), lalu tekan <span class="mono">MENU/OK</span>. Untuk SETTING1/2 tekan <strong>►</strong> guna membuka slider CONTRAST / SHARPNESS / COLOR DEPTH (Manual hal. 91–92).</small></p></div>
+</section>
 
   <!-- ID: CONTOH SETINGAN PEMOTRETAN -->
   <section class="span-12 sec" id="id-genres">
@@ -1370,6 +1147,126 @@ svg {
     </div>
   </section>
 
+<section class="span-12 sec" id="id-wb">
+  <h2>White balance &amp; Kelvin: apa yang benar-benar ada di menu GX100</h2>
+  <div class="measure">
+    <p class="lead">GX100 punya enam pilihan white balance dan tidak punya isian angka Kelvin, tidak punya slider suhu warna, dan tidak punya grid fine-tune merah/biru. Sebagai gantinya ada pengukuran manual sekali-tekan (M). Pilihannya lebih sedikit, jadi menunya lebih sederhana — dan penerjemahan resep Kelvin justru makin berguna.</p>
+  </div>
+
+  <h3>Prosedur aslinya, langkah demi langkah</h3>
+  <div class="steps">
+    <div class="step">
+      <span class="n">LANGKAH 01</span>
+      <h3>Putar mode dial</h3>
+      <p>Arahkan mode dial ke <span class="mono">AUTO</span>, <span class="mono">P</span>, <span class="mono">A</span>, atau <span class="mono">SCENE</span> (Manual hal. 101).</p>
+    </div>
+    <div class="step">
+      <span class="n">LANGKAH 02</span>
+      <h3>Geser ke menu white balance</h3>
+      <p>Tekan tuas <span class="mono">ADJ.</span>, lalu tekan <strong>◄ ►</strong> sampai menu white balance muncul. Anda juga bisa menaruh <span class="mono">WHT.BAL</span> di salah satu slot tuas ADJ.</p>
+    </div>
+    <div class="step">
+      <span class="n">LANGKAH 03</span>
+      <h3>Pilih dengan ▲ ▼ lalu konfirmasi</h3>
+      <p>Tekan <strong>▲ ▼</strong> untuk memilih setelan selain <span class="mono">M</span>, lalu tekan <span class="mono">MENU/OK</span> (manual mencatat Anda juga bisa langsung menekan tombol rana untuk memotret).</p>
+    </div>
+    <div class="step">
+      <span class="n">LANGKAH 04</span>
+      <h3>M = pengukuran manual sekali-tekan</h3>
+      <p>Pilih <span class="mono">M</span>, arahkan kamera ke kertas putih di bawah cahaya tempat Anda akan memotret, lalu tekan <span class="mono">DISP.</span> — white balance langsung terpasang. Tekan <span class="mono">MENU/OK</span> untuk mengonfirmasi. Kalau hasilnya belum sesuai, ulangi dua langkah terakhir; untuk membatalkan M, pilih setelan lain selain <span class="mono">M</span> (Manual hal. 103).</p>
+    </div>
+  </div>
+
+  <div class="callout cool">
+    <h3><span class="k">DUA HAL YANG DIPERINGATKAN MANUAL</span>Baik diketahui sebelum memotret</h3>
+    <p>GX100 mungkin tidak mengatur white balance dengan benar untuk subjek yang sebagian besar gelap — tambahkan sesuatu yang putih di dalam bingkai. Saat memotret dengan flash, white balance bisa tidak tepat kalau <span class="mono">AUTO</span> tidak dipilih, jadi beralihlah ke AUTO untuk foto ber-flash. Dan karena GX100 tidak punya kotak fine-tune R/B, 12 resep di halaman ini hanya menyebut preset WB: tidak ada angka geseran yang perlu dimasukkan.</p>
+  </div>
+
+  <h3>Resep menulis “WB: 6500K”? Terjemahkan ke setelan GX100 yang nyata</h3>
+  <div class="measure">
+    <p>Resep di internet sering menyebut suhu warna dalam Kelvin. GX100 tidak bisa diketik angka dan tidak punya grid geseran, jadi pilih opsi asli terdekat di bawah; kalau cahayanya campur, M mengukurnya langsung. Chip di bawah adalah alat bantu lihat, bukan slider.</p>
+  </div>
+
+  <div class="lookup">
+    <p class="lk-q">🌡️ Target Kelvin di resep</p>
+    <p class="lk-hint">Pilih band terdekat; setelan white balance GX100 yang cocok dan langkahnya muncul di bawah.</p>
+    <div class="lk-chips" role="group" aria-label="Target Kelvin">
+      <label><input type="radio" name="id-wbkelvin" id="id-k3000"><span>3000K · lampu pijar</span></label>
+      <label><input type="radio" name="id-wbkelvin" id="id-k4000"><span>4000K · fluorescent</span></label>
+      <label><input type="radio" name="id-wbkelvin" id="id-k5200" checked><span>5200K · siang cerah</span></label>
+      <label><input type="radio" name="id-wbkelvin" id="id-k6500"><span>6500K+ · mendung / teduh</span></label>
+      <label><input type="radio" name="id-wbkelvin" id="id-kmix"><span>Cahaya campur · sekali-tekan</span></label>
+    </div>
+    <div class="lk-panels">
+      <div class="lk lk-k3000">
+        <div class="lk-name">💡 INCANDESCENT LAMP</div>
+        <span class="lk-approx">≤ 3300K · preset ≈ 2800–3200K</span>
+        <p>Lampu pijar dan lampu dalam ruangan yang hangat. Pas untuk resep sekitar 3000K. Manual menyarankan ini saat memotret di bawah cahaya lampu pijar dan AUTO gagal menyesuaikan dengan benar.</p>
+      </div>
+      <div class="lk lk-k4000">
+        <div class="lk-name">🏢 FLUORESCENT LAMP</div>
+        <span class="lk-approx">3300–4600K · preset ≈ 4000–4600K</span>
+        <p>GX100 hanya punya satu preset fluorescent, jadi ini kompromi untuk berbagai tipe lampu neon. Untuk target sekitar 4000–4600K ini yang paling dekat. Kalau kulit terlihat kehijauan atau rona warnanya aneh, coba <strong>AUTO</strong> atau ukur cahaya aslinya dengan <strong>MANUAL SETTINGS (M)</strong>.</p>
+      </div>
+      <div class="lk lk-k5200">
+        <div class="lk-name">☀️ OUTDOORS</div>
+        <span class="lk-approx">4600–5800K · preset ≈ 5200–5500K</span>
+        <p>Cahaya matahari cerah. Manual menyarankan ini saat memotret di luar ruangan (cerah) dan white balance gagal menyesuaikan dengan benar — misalnya pada subjek satu warna.</p>
+      </div>
+      <div class="lk lk-k6500">
+        <div class="lk-name">☁️ CLOUDY</div>
+        <span class="lk-approx">&gt; 5800K · preset ≈ 6500–7500K</span>
+        <p>Cuaca mendung dan area teduh. Pilih ini saat white balance gagal menyesuaikan di bawah awan atau bayangan, supaya pemandangan tidak membiru.</p>
+      </div>
+      <div class="lk lk-kmix">
+        <div class="lk-name">🎯 MANUAL SETTINGS (M)</div>
+        <span class="lk-approx">Cahaya campur · diukur sekali-tekan</span>
+        <p>Untuk sumber cahaya campuran, lampu berwarna, atau apa pun yang tidak bisa ditangani preset: pilih <strong>M</strong>, arahkan ke kertas putih di bawah cahaya itu, tekan <span class="mono">DISP.</span> untuk memasang, lalu <span class="mono">MENU/OK</span> untuk mengonfirmasi. Kalau belum pas, ukur ulang (Manual hal. 103).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Lookup yang sama dalam bentuk tabel</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Kata resep (Kelvin)</th><th>Menu GX100</th><th>Yang dilakukan</th></tr></thead>
+      <tbody>
+        <tr><td>≤ 3300K</td><td>INCANDESCENT LAMP</td><td>Langsung pas untuk lampu pijar.</td></tr>
+        <tr><td>3300–4600K</td><td>FLUORESCENT LAMP</td><td>Satu-satunya preset fluorescent — kompromi untuk berbagai tipe lampu. Kalau rona warnanya meleset, coba AUTO atau ukur dengan M.</td></tr>
+        <tr><td>4600–5800K</td><td>OUTDOORS</td><td>Cahaya matahari cerah.</td></tr>
+        <tr><td>&gt; 5800K</td><td>CLOUDY</td><td>Cuaca mendung dan area teduh.</td></tr>
+        <tr><td>Cahaya campur / tidak biasa</td><td>MANUAL SETTINGS (M)</td><td>Pengukuran sekali-tekan pada kertas putih di bawah cahaya aslinya.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Enam pilihan white balance asli di menu GX100</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Menu GX100</th><th>Perkiraan Kelvin</th><th>Kapan dipakai / catatan</th></tr></thead>
+      <tbody>
+        <tr><td>🤖 AUTO</td><td>Otomatis</td><td>Bawaan pabrik. Juga setelan untuk dipakai bersama flash: manual memperingatkan white balance bisa tidak tepat dengan flash kalau AUTO tidak dipilih.</td></tr>
+        <tr><td>☀️ OUTDOORS</td><td>~5200–5500K</td><td>Cahaya matahari cerah saat AUTO kesulitan (misalnya subjek satu warna).</td></tr>
+        <tr><td>☁️ CLOUDY</td><td>~6500–7500K</td><td>Cuaca mendung atau area teduh.</td></tr>
+        <tr><td>💡 INCANDESCENT LAMP</td><td>~2800–3200K</td><td>Lampu pijar dalam ruangan.</td></tr>
+        <tr><td>🏢 FLUORESCENT LAMP</td><td>~4000–4600K</td><td>Lampu neon secara umum — satu preset untuk semua tipe lampu.</td></tr>
+        <tr><td>🎯 MANUAL SETTINGS (M)</td><td>Ukur sendiri</td><td>Arahkan ke kertas putih di bawah cahaya, tekan DISP. untuk memasang, tekan MENU/OK untuk mengonfirmasi.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="measure"><p><small>*Catatan: angka Kelvin di atas adalah perkiraan standar fotografi untuk membantu mencocokkan resep internet ke menu asli GX100; manual GX100 sendiri tidak mencantumkan angka Kelvin. Tidak ada isian Kelvin maupun grid fine-tune di kamera ini — kalau band Kelvin sebuah resep terasa meragukan, MANUAL SETTINGS (M) adalah jawaban paling akurat yang bisa diberikan GX100. Sumber: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual GX100 hal. 101–103</a>.</small></p></div>
+    <div class="callout">
+      <h3><span class="k">WB-BKT &amp; RAW</span>White Balance Bracketing dan file .DNG</h3>
+      <p>Atur <span class="mono">AUTO BRACKET</span> ke <span class="mono">WB-BKT</span> di shooting setting menu (mode dial di AUTO, P, A, M, atau SCENE). Sekali tekan tombol rana, kamera merekam tiga gambar: <strong>gambar kemerahan, gambar dengan white balance saat ini, dan gambar kebiruan</strong> — berguna kalau Anda ragu white balance mana yang pas (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 94</a>).</p>
+      <ul>
+      <li>Tidak tersedia saat <span class="mono">PIC QUALITY/SIZE</span> diatur ke mode RAW.</li>
+      <li>Tidak tersedia untuk Multi-shot maupun auto bracket; flash tidak bisa dipakai.</li>
+      <li>Kalau <span class="mono">IMG SET</span> diatur ke <span class="mono">B&amp;W</span>, WB-BKT bisa diatur tetapi tidak bekerja.</li>
+      </ul>
+      <p><strong>RAW (.DNG):</strong> Mode RAW menyimpan file <span class="mono">.DNG</span> sekaligus merekam JPEG. <span class="mono">IMG SET</span> dan <span class="mono">DATE IMPRINT</span> hanya berlaku untuk JPEG, sedangkan DNG menyimpan data sensor yang belum disentuh (<a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 81</a>). Pada mode RAW, CONT. MODE, AUTO BRACKET, DIGITAL ZOOM, dan IMAGE WITH SOUND tidak bisa dipakai — jadi WB-BKT butuh kualitas JPEG dan IMG SET selain B&amp;W. Gunakan <span class="mono">SETUP → RAW/JPEG SETTING</span> untuk memilih ukuran dan kualitas JPEG pendamping DNG.</p>
+    </div>
+</section>
+
   <!-- ID: LIGHT GALLERY BAND -->
   <section class="band" id="id-map">
     <div class="split">
@@ -1435,48 +1332,49 @@ svg {
 
     <figure>
       <div class="fig-title">File RAW (.DNG) berukuran 14,4 MB per foto—hampir 4 kali lipat JPEG Fine 10 MP</div>
-      <svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" aria-label="Grafik ukuran file rata-rata per foto untuk setiap pilihan PIC QUALITY/SIZE pada GX100">
-        <line x1="170" y1="30" x2="170" y2="345" stroke="#A4ABB6" stroke-width="1.5"/>
-        <line x1="280" y1="30" x2="280" y2="345" stroke="#262B34" stroke-width="1"/>
-        <line x1="390" y1="30" x2="390" y2="345" stroke="#262B34" stroke-width="1"/>
-        <line x1="500" y1="30" x2="500" y2="345" stroke="#262B34" stroke-width="1"/>
-        <line x1="610" y1="30" x2="610" y2="345" stroke="#262B34" stroke-width="1"/>
+      <div class="fig-scroll"><svg viewBox="0 0 680 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik ukuran file rata-rata per foto untuk setiap pilihan PIC QUALITY/SIZE pada GX100">
+        <rect width="680" height="410" fill="#FBF6EF"/>
+        <line x1="170" y1="30" x2="170" y2="345" stroke="#5B4F45" stroke-width="2"/>
+        <line x1="280" y1="30" x2="280" y2="345" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="390" y1="30" x2="390" y2="345" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="500" y1="30" x2="500" y2="345" stroke="#EAD7C0" stroke-width="1.5"/>
+        <line x1="610" y1="30" x2="610" y2="345" stroke="#EAD7C0" stroke-width="1.5"/>
 
-        <text x="170" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">0 MB</text>
-        <text x="280" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">4 MB</text>
-        <text x="390" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">8 MB</text>
-        <text x="500" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">12 MB</text>
-        <text x="610" y="368" font-family="Google Sans Code, monospace" font-size="13" fill="#A4ABB6" text-anchor="middle">16 MB</text>
-        <text x="390" y="396" font-family="Plus Jakarta Sans, sans-serif" font-size="13" fill="#A4ABB6" text-anchor="middle">Ukuran file per foto (Megabyte)</text>
+        <text x="170" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">0 MB</text>
+        <text x="280" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">4 MB</text>
+        <text x="390" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">8 MB</text>
+        <text x="500" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">12 MB</text>
+        <text x="610" y="368" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#5B4F45" text-anchor="middle">16 MB</text>
+        <text x="390" y="396" font-family="Nunito, sans-serif" font-size="13" font-weight="700" fill="#5B4F45" text-anchor="middle">Ukuran file per foto (Megabyte)</text>
 
-        <text x="160" y="58" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">RAW (10M)</text>
-        <rect x="170" y="40" width="396" height="24" fill="#E24A33"/>
-        <text x="576" y="57" font-family="Google Sans Code, monospace" font-size="13" fill="#FF8E7A">14,4 MB</text>
+        <text x="160" y="57" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">RAW (10M)</text>
+        <rect x="170" y="40" width="396" height="24" rx="5" fill="#D13B32"/>
+        <text x="576" y="57" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#A82A23">14,4 MB</text>
 
-        <text x="160" y="106" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">RAW 3:2 (9M)</text>
-        <rect x="170" y="88" width="352" height="24" fill="#E24A33"/>
-        <text x="532" y="105" font-family="Google Sans Code, monospace" font-size="13" fill="#FF8E7A">12,8 MB</text>
+        <text x="160" y="105" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">RAW 3:2 (9M)</text>
+        <rect x="170" y="88" width="352" height="24" rx="5" fill="#D13B32"/>
+        <text x="532" y="105" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#A82A23">12,8 MB</text>
 
-        <text x="160" y="154" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">F3648 (10M)</text>
-        <rect x="170" y="136" width="99" height="24" fill="#56A8D8"/>
-        <text x="279" y="153" font-family="Google Sans Code, monospace" font-size="13" fill="#85C7ED">3,61 MB</text>
+        <text x="160" y="153" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">F3648 (10M)</text>
+        <rect x="170" y="136" width="99" height="24" rx="5" fill="#5C8A6D"/>
+        <text x="279" y="153" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">3,61 MB</text>
 
-        <text x="160" y="202" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">F1:1 (7M)</text>
-        <rect x="170" y="184" width="75" height="24" fill="#56A8D8"/>
-        <text x="255" y="201" font-family="Google Sans Code, monospace" font-size="13" fill="#85C7ED">2,71 MB</text>
+        <text x="160" y="201" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">F1:1 (7M)</text>
+        <rect x="170" y="184" width="75" height="24" rx="5" fill="#5C8A6D"/>
+        <text x="255" y="201" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">2,71 MB</text>
 
-        <text x="160" y="250" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N3648 (10M)</text>
-        <rect x="170" y="232" width="57" height="24" fill="#A4ABB6"/>
-        <text x="237" y="249" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">2,07 MB</text>
+        <text x="160" y="249" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">N3648 (10M)</text>
+        <rect x="170" y="232" width="57" height="24" rx="5" fill="#E5B25D"/>
+        <text x="237" y="249" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">2,07 MB</text>
 
-        <text x="160" y="298" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N2048 (3M)</text>
-        <rect x="170" y="280" width="18" height="24" fill="#A4ABB6"/>
-        <text x="198" y="297" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">0,67 MB</text>
+        <text x="160" y="297" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">N2048 (3M)</text>
+        <rect x="170" y="280" width="18" height="24" rx="5" fill="#E5B25D"/>
+        <text x="198" y="297" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">0,67 MB</text>
 
-        <text x="160" y="340" font-family="Google Sans Code, monospace" font-size="13" fill="#F4F5F7" text-anchor="end">N640 (VGA)</text>
-        <rect x="170" y="322" width="4" height="24" fill="#A4ABB6"/>
-        <text x="184" y="339" font-family="Google Sans Code, monospace" font-size="13" fill="#D4D8DF">0,08 MB</text>
-      </svg>
+        <text x="160" y="339" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18" text-anchor="end">N640 (VGA)</text>
+        <rect x="170" y="322" width="4" height="24" rx="5" fill="#E5B25D"/>
+        <text x="184" y="339" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#1F1B18">0,08 MB</text>
+      </svg></div>
       <figcaption>Perbandingan ukuran file per foto. Pada mode RAW, fitur Multi-shot, Auto Bracket, Digital Zoom, dan Image with Sound nonaktif otomatis. Sumber: <a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/specs.html" target="_blank" rel="noopener noreferrer">Spesifikasi Resmi Ricoh GX100</a> &amp; <a href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer">Manual hal. 80–81</a>.</figcaption>
     </figure>
 
@@ -1506,6 +1404,64 @@ svg {
     </div>
   </section>
 
+<section class="span-12 sec" id="id-refs">
+  <h2>Referensi tambahan &amp; contoh foto</h2>
+  <p class="lead">Dokumentasi resmi Ricoh yang menjadi dasar panduan ini, plus ulasan independen tahun 2007 dengan foto uji dan pengukuran dunia nyata.</p>
+  <div class="refs">
+    <a class="ref" href="https://www.ricoh-imaging.co.jp/english/r_dc/support/manual/pdf/gx100/CaplioGX100_E.pdf" target="_blank" rel="noopener noreferrer"><span class="re" aria-hidden="true">📘</span><span>Ricoh — Buku Manual Caplio GX100 (PDF)</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/" target="_blank" rel="noopener noreferrer"><span class="re" aria-hidden="true">🏠</span><span>Ricoh — Halaman produk Caplio GX100 (ikhtisar, fitur, spesifikasi)</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/sampleimage.html" target="_blank" rel="noopener noreferrer"><span class="re" aria-hidden="true">🖼️</span><span>Ricoh — contoh foto resmi Caplio GX100</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://www.dpreview.com/reviews/ricohgx100" target="_blank" rel="noopener noreferrer"><span class="re" aria-hidden="true">🔍</span><span>DPReview — Ulasan Ricoh Caplio GX100 (Simon Joinson, 2007)</span><span class="go" aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="span-12 sec" id="id-quiz">
+  <h2>Kuis mini: cek dasar GX100</h2>
+  <p class="lead">Empat pertanyaan singkat, dengan penjelasan di bawah tiap pilihan. Stiker skor muncul setelah keempatnya dijawab.</p>
+  <div class="quiz">
+    <div class="q">
+      <p class="qq"><span class="qn">1</span><span>Bagaimana cara membuka menu kualitas gambar IMG SET di GX100?</span></p>
+      <div class="opts">
+        <label class="opt wrong"><input type="radio" name="id-xq1" id="id-xq1a"><span>Tekan tombol Fn.</span><span class="fb">Kurang tepat — tombol Fn bawaannya mengganti AF/MF atau AE LOCK. IMG SET ada di shooting setting menu.</span></label>
+        <label class="opt right"><input type="radio" name="id-xq1" id="id-xq1b"><span>Tekan MENU/OK, pilih IMG SET, lalu pilih HARD, NORMAL, SOFT, B&amp;W, SEPIA, atau SETTING1/2.</span><span class="fb">Benar! MENU/OK membuka shooting setting menu, dan IMG SET berisi profil bawaan serta dua resep kustom SETTING1/2 (Manual hal. 91–92).</span></label>
+        <label class="opt wrong"><input type="radio" name="id-xq1" id="id-xq1c"><span>Putar mode dial ke SCENE.</span><span class="fb">Tidak — SCENE berisi 8 mode scene, bukan IMG SET.</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <p class="qq"><span class="qn">2</span><span>Apa yang direkam WB-BKT dalam sekali tekan rana?</span></p>
+      <div class="opts">
+        <label class="opt wrong"><input type="radio" name="id-xq2" id="id-xq2a"><span>Tiga eksposur pada ±0.3 EV.</span><span class="fb">Tidak — itu AUTO BRACKET eksposur (±0.3 / ±0.5 EV).</span></label>
+        <label class="opt right"><input type="radio" name="id-xq2" id="id-xq2b"><span>Tiga versi warna: kemerahan, white balance saat ini, dan kebiruan.</span><span class="fb">Tepat! WB-BKT merekam gambar kemerahan, gambar dengan white balance saat ini, dan gambar kebiruan (Manual hal. 94). Tidak bekerja pada IMG SET B&amp;W, dengan flash, atau di mode RAW.</span></label>
+        <label class="opt wrong"><input type="radio" name="id-xq2" id="id-xq2c"><span>Tiga setelan ISO berturut-turut.</span><span class="fb">Tidak — GX100 tidak melakukan bracket ISO; WB-BKT hanya memvariasikan white balance.</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <p class="qq"><span class="qn">3</span><span>Bagaimana cara mengatur white balance manual dengan MANUAL SETTINGS (M)?</span></p>
+      <div class="opts">
+        <label class="opt wrong"><input type="radio" name="id-xq3" id="id-xq3a"><span>Tekan tombol Fn sambil mengarah ke subjek.</span><span class="fb">Tidak — tombol Fn tidak mengukur white balance.</span></label>
+        <label class="opt wrong"><input type="radio" name="id-xq3" id="id-xq3b"><span>Tahan tombol rana setengah jalan sampai lampu berkedip.</span><span class="fb">Kurang tepat — itu mengunci fokus dan eksposur.</span></label>
+        <label class="opt right"><input type="radio" name="id-xq3" id="id-xq3c"><span>Arahkan ke kertas putih di bawah cahaya, tekan DISP. untuk memasang, lalu tekan MENU/OK.</span><span class="fb">Tepat! Itu prosedur WB manual di hal. 101–103: pilih M, arahkan ke kertas putih, tekan DISP., lalu tekan MENU/OK.</span></label>
+      </div>
+    </div>
+    <div class="q">
+      <p class="qq"><span class="qn">4</span><span>Setelan ISO mana yang menghasilkan file paling bersih di siang hari pada GX100?</span></p>
+      <div class="opts">
+        <label class="opt right"><input type="radio" name="id-xq4" id="id-xq4a"><span>ISO 80–100</span><span class="fb">Tepat! ISO 80–100 memberi file CCD paling bersih; ISO 400–800 menambah grain klasik untuk hitam-putih atau cahaya rendah.</span></label>
+        <label class="opt wrong"><input type="radio" name="id-xq4" id="id-xq4b"><span>ISO 400–800</span><span class="fb">Bukan untuk siang hari yang bersih — rentang itu untuk grain CCD atau cahaya rendah.</span></label>
+        <label class="opt wrong"><input type="radio" name="id-xq4" id="id-xq4c"><span>Hanya ISO 1600</span><span class="fb">Tidak — ISO 1600 paling bergrain, sebaiknya dihindari kecuali memotret RAW untuk hitam-putih.</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="score">
+    <p class="sc-init">⭐ Jawab keempat pertanyaan untuk melihat skor.</p>
+    <p class="sc sc4"><span class="sc-emoji" aria-hidden="true">🎉</span><span class="sc-title">Sempurna — 4 / 4!</span><span class="sc-text">Kamu paham seluk-beluk GX100. Pilih satu resep dan praktik.</span></p>
+    <p class="sc sc3"><span class="sc-emoji" aria-hidden="true">🌟</span><span class="sc-title">Hebat — 3 / 4!</span><span class="sc-text">Cek satu jawaban yang meleset, lalu masukkan resep SETTING1 ke kamera.</span></p>
+    <p class="sc sc2"><span class="sc-emoji" aria-hidden="true">👍</span><span class="sc-title">Lumayan — 2 / 4!</span><span class="sc-text">Baca ulang bagian WB &amp; Kelvin dan tabel IMG SET, lalu coba lagi.</span></p>
+    <p class="sc sc1"><span class="sc-emoji" aria-hidden="true">🌱</span><span class="sc-title">1 / 4</span><span class="sc-text">Tidak apa-apa — mulai dari “Dasar Fotografi”, lalu kembali lagi.</span></p>
+    <p class="sc sc0"><span class="sc-emoji" aria-hidden="true">🎒</span><span class="sc-title">0 / 4</span><span class="sc-text">Lihat lagi bagian dasar dan tabel IMG SET; kuis kembali kosong saat halaman dimuat ulang.</span></p>
+  </div>
+</section>
+
   <section class="span-12 sec" id="id-sources">
     <h2>Sumber &amp; Referensi</h2>
     <ol class="measure">
@@ -1513,7 +1469,18 @@ svg {
       <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/specs.html" target="_blank" rel="noopener noreferrer">Ricoh Global — Caplio GX100 Major Specifications</a></li>
       <li><a href="https://www.ricoh-imaging.co.jp/english/r_dc/caplio/gx100/features2.html" target="_blank" rel="noopener noreferrer">Ricoh Global — Caplio GX100 Features Overview</a></li>
     </ol>
+    <p>Setiap nama menu, rentang nilai, dan rujukan halaman di halaman ini dicek terhadap manual GX100 pada 17 Desember 2026. Bila manual tidak menyebut angkanya — misalnya nilai Kelvin persis sebuah preset white balance — halaman ini menandainya sebagai perkiraan alih-alih mengarang angka. Empat referensi independen ada di bagian Referensi di atas; tiga dokumen resmi Ricoh di sini tetap menjadi sumber utama.</p>
   </section>
+
+  <footer class="foot">
+    <p>Catatan independen, tidak berafiliasi dengan Ricoh maupun Fujifilm. Nama merek dan kutipan manual milik pemiliknya. Resep adalah titik awal, bukan jaminan hasil.</p>
+    <p class="foot-note">Catatan: gambar contoh di halaman ini adalah ilustrasi karakter warna agar perbandingan mudah dilihat, bukan file langsung dari kamera; lihat halaman contoh foto resmi Ricoh dan ulasan di bagian Referensi untuk foto asli GX100.</p>
+    <div class="links">
+      <a href="../">Katalog</a>
+      <a href="../fujifilm_xm1/">Fujifilm X-M1</a>
+      <a href="#id-top">Ke atas</a>
+    </div>
+  </footer>
 </div>
 
 </body>
