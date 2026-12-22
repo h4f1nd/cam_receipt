@@ -132,6 +132,7 @@ em { font-style: italic; }
   transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
 .site-nav a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); background: var(--white); }
+.site-nav a.exp { background: var(--red-soft); }
 .site-nav a:active { transform: translate(2px, 2px); box-shadow: none; }
 .site-nav a[aria-current="page"] { background: var(--ink); color: var(--card); }
 .site-nav .lang { display: flex; gap: 0; margin-left: 6px; }
@@ -978,8 +979,38 @@ figure > svg { display: block; width: 100%; height: auto; border: var(--bw-thin)
 #id-page .sim-filter:has(#id-sim-bw:checked) .sim-grid .sim:not([data-cat="bw"]) { display: none; }
 
 /* --- extra shared bits (reference links, pocket-book sub-head, missing-menu callout) --- */
+.callout, .note, #en-risk, #id-risiko { scroll-margin-top: var(--anchor); }
 .callout.miss { background: var(--red-soft); }
 .callout.miss .k { background: var(--ink); }
+
+/* command blocks for the experimental-firmware report */
+pre.cmd {
+  max-width: 100%;
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  background: #F3E5D2;
+  border: var(--bw-thin) solid var(--ink);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre;
+  tab-size: 2;
+}
+pre.cmd code {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  white-space: inherit;
+  overflow-wrap: normal;
+}
 .pocket-head {
   display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap;
   margin: 36px 0 6px; padding-top: 28px; border-top: var(--bw) dashed var(--deep);

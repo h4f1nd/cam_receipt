@@ -76,6 +76,7 @@ cam_receipt/
 | Halaman 404 | ✅ `body.err`, kartu stiker, tombol `.btn` / `.btn.primary` |
 | Dokumentasi | ✅ README root, README kedua kamera, CARA_UPDATE, template, laporan unlock, dokumen ini |
 | Laporan unlock X-M1 (ID/EN) | ✅ [`XM1_FILMSIM_UNLOCK.md`](XM1_FILMSIM_UNLOCK.md) — riset firmware eksperimental, build/install, hasil pemilik 19 Des 2026, risiko & pemulihan; bukan resep stok |
+| Halaman unlock di situs | ✅ `fujifilm_xm1/unlock/` — laporan dwibahasa lengkap, menu **Firmware eksperimen** (`.site-nav a.exp`) di semua halaman, callout peringatan + tautan di katalog dan panduan X-M1; bukan salah satu dari 28 resep |
 | Verifikasi | ✅ `validate_site.py`: 0 script, 0 data-URI, 0 path lokal, 0 ID ganda, 0 anchor rusak; widget diuji CDP (checklist, lookup, filter, kuis) di 1440 px dan 390 px |
 | Deep link | ✅ mendarat tepat di `--anchor: 94px` (muat dingin via HTTP), tanpa overflow horizontal di 390 px |
 
@@ -119,6 +120,7 @@ Buka:
 - `http://localhost:8000/ricoh_gx100/#en-wb` (lookup Kelvin + tabel)
 - `http://localhost:8000/fujifilm_xm1/#en-recipes`
 - `http://localhost:8000/fujifilm_xm1/#id-r16` (kartu **Velvia Vivid Color**)
+- `http://localhost:8000/fujifilm_xm1/unlock/#id-top` dan `#en-top` (laporan firmware eksperimen, menu **Firmware eksperimen**)
 - `http://localhost:8000/404.html` (atau sajikan dari folder induk agar `/cam_receipt/...` cocok)
 
 Checklist minimum: dua bahasa tampil, anchor pindah bahasa, gambar dan font lokal termuat, checklist bisa dicentang dan menampilkan stempel, chip lookup mengganti panel, kuis hanya menampilkan skor setelah 4 jawaban, tidak ada `data:image`, tidak ada path drive lokal atau folder pengguna, encoding UTF-8 tanpa BOM, dan `fonts.googleapis.com` tidak muncul.
@@ -156,5 +158,5 @@ Checklist minimum: dua bahasa tampil, anchor pindah bahasa, gambar dan font loka
 - Jangan mengubah arah desain: kertas krem `#F6ECE0`, kartu `#FBF6EF`, aksen merah `#D13B32` dan mustard `#E5B25D`, display **Fredoka**, body **Nunito**, border tebal + bayangan keras.
 - Jangan menambah dependensi, script, atau proses build. Widget baru harus CSS-only (radio/checkbox + `:has()`) dan punya padanan `id-`/`en-`.
 - Setiap perubahan konten wajib muncul di versi ID dan EN.
-- [`XM1_FILMSIM_UNLOCK.md`](XM1_FILMSIM_UNLOCK.md) adalah laporan firmware eksperimental, bukan resep stok. Jangan menambahkan file firmware, byte patch, alamat internal, data kalibrasi, atau log mentah ke repo; setiap hasil uji baru harus diberi tanggal dan label tingkat bukti yang jelas.
+- [`XM1_FILMSIM_UNLOCK.md`](XM1_FILMSIM_UNLOCK.md) adalah laporan firmware eksperimental, bukan resep stok. Jangan menambahkan file firmware, byte patch, alamat internal, data kalibrasi, atau log mentah ke repo; setiap hasil uji baru harus diberi tanggal dan label tingkat bukti yang jelas. Di situs, laporan yang sama tampil di `fujifilm_xm1/unlock/` dan ditautkan dari menu **Firmware eksperimen** di semua halaman; jaga agar isinya tetap sinkron dengan berkas `docs/`.
 - Setelah perubahan: uji lokal (termasuk 390 px dan anchor muat dingin), commit dengan pesan jelas, push `main`, lalu cek situs live dengan hard refresh.

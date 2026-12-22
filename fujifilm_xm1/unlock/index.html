@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fujifilm X-M1 — Experimental Firmware Unlock (PRO Neg. Std &amp; Hi) | cam_receipt</title>
+<meta name="description" content="Peringatan dan laporan firmware modifikasi eksperimental X-M1 1.50 RC0: build, pemasangan, hasil uji, risiko, rollback, dan pemulihan. Bukan resep kamera stok. Experimental modified-firmware report: build, install, test results, risks and recovery. Not a stock recipe. ID / EN.">
+<link rel="canonical" href="https://h4f1nd.github.io/cam_receipt/fujifilm_xm1/unlock/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fujifilm X-M1 — Experimental Firmware Unlock (PRO Neg. Std &amp; Hi)">
+<meta property="og:description" content="Experimental modified firmware for firmware 1.50: real brick risk, no guaranteed recovery. Build and install report, owner-reported test results, ID / EN.">
+<meta property="og:url" content="https://h4f1nd.github.io/cam_receipt/fujifilm_xm1/unlock/">
+<meta property="og:image" content="https://h4f1nd.github.io/cam_receipt/fujifilm_xm1/images/xm1-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+
+<span class="lang-anchor" id="en-top"></span><span class="lang-anchor" id="id-top"></span>
+
+<header class="site-head">
+  <div class="inner">
+    <a class="brand" href="../../">cam_receipt<span class="slash">/</span><span class="here">X-M1 unlock</span></a>
+    <nav class="site-nav" aria-label="Navigasi situs / Site navigation">
+      <a href="../../">Katalog</a>
+      <a href="../../ricoh_gx100/">Ricoh GX100</a>
+      <a href="../">Fujifilm X-M1</a>
+      <a class="exp" href="./" aria-current="page" title="Laporan firmware eksperimen / Experimental firmware report">Firmware eksperimen</a>
+      <span class="lang" aria-label="Bahasa / Language">
+        <a class="id" href="#id-top" hreflang="id" lang="id">ID</a>
+        <a class="en" href="#en-top" hreflang="en" lang="en">EN</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<div id="en-page" class="page" lang="en">
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Catalogue</a><span class="sep">/</span><a href="../">Fujifilm X-M1</a><span class="sep">/</span><span class="here">Experimental firmware</span>
+</nav>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#en-risk">Risk</a>
+  <a href="#en-summary">Summary</a>
+  <a href="#en-found">Found</a>
+  <a href="#en-changes">RC0 changes</a>
+  <a href="#en-needs">Requirements</a>
+  <a href="#en-build">1. Build</a>
+  <a href="#en-card">2. SD card</a>
+  <a href="#en-install">3. Install</a>
+  <a href="#en-check">4. Check</a>
+  <a href="#en-evidence">5. Observed</a>
+  <a href="#en-limits">Limits</a>
+  <a href="#en-recovery">Recovery</a>
+  <a href="#en-refs">References</a>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow">Experimental firmware · firmware 1.50 · RC0 only</p>
+  <h1>Two hidden film modes. <em>One risky experiment.</em></h1>
+  <p class="deck">Official X-M1 firmware 1.50 already contains PRO Neg. Std and PRO Neg. Hi; a data-only modified build called RC0 exposes them. The owner's 19 December 2026 functional check passed, but flashing can permanently brick the camera and recovery is not guaranteed. This is not one of the 16 stock X-M1 recipes.</p>
+  <div class="stats">
+    <div class="stat"><b>5 → 7</b><span>film simulations in the shooting menu</span></div>
+    <div class="stat"><b>1.50</b><span>reported firmware version before and after</span></div>
+    <div class="stat"><b>2</b><span>hidden modes unlocked: PRO Neg. Std and Hi</span></div>
+    <div class="stat"><b>0</b><span>guaranteed recovery if the flash fails</span></div>
+  </div>
+</header>
+
+<div class="callout miss" id="en-risk">
+  <h3><span class="k">WARNING · READ FIRST</span>Experimental modified firmware — not an official Fujifilm update</h3>
+  <p><strong>Installing modified firmware is risky.</strong> It can permanently stop the camera from working ("brick" it), should be treated as voiding the warranty, and has no guaranteed recovery. There is no risk-free way to install it.</p>
+  <ul>
+    <li><strong>Do not try it</strong> unless you understand and accept that you could lose the camera.</li>
+    <li><strong>If you only want settings for a normal X-M1,</strong> use the <a href="../">stock X-M1 guide</a> instead — all 16 recipes there are written for a stock camera with five built-in simulations.</li>
+    <li><strong>No firmware file is hosted here.</strong> Download the official firmware from Fujifilm and build the modified file yourself. Keep the result private.</li>
+  </ul>
+  <p><strong>Report date:</strong> 22 December 2026 · <strong>Camera test:</strong> 19 December 2026, on the site owner's Fujifilm X-M1 · <strong>Scope:</strong> RC0 only — expose PRO Neg. Std and PRO Neg. Hi in firmware 1.50.</p>
+</div>
+
+<section id="en-summary">
+  <h2>The short version</h2>
+  <ul>
+    <li>A stock X-M1 running official firmware 1.50 shows <strong>five</strong> film simulations: PROVIA, Velvia, ASTIA, MONOCHROME, and SEPIA.</li>
+    <li>The firmware already contains two more complete modes: <strong>PRO Neg. Std</strong> and <strong>PRO Neg. Hi</strong>. Their names, labels, colour data, and conversion tables are present, but the normal menu list does not expose them.</li>
+    <li>The published <strong>RC0</strong> extension from the independent Latent Image project is a data-only change that adds both modes to <code>SHOOTING MENU → FILM SIMULATION</code>. It does not add new image-processing code.</li>
+    <li>On <strong>19 December 2026</strong>, the site owner installed RC0 on a physical X-M1 running official 1.50 and reported a functional <strong>PASS</strong>. The upstream project had also reported a successful physical-camera install on 9 October 2026.</li>
+    <li>This is still an experiment. RC0 is the only published persistent extension used in this report, not a general guarantee that flashing is safe.</li>
+    <li>No firmware file is hosted here. You must download the official firmware from Fujifilm and build the modified file yourself. Keep the result private.</li>
+  </ul>
+</section>
+
+<section id="en-found">
+  <h2>What was found</h2>
+  <p>The X-M1 Owner's Manual (BL03801-100, p. 61) describes the five stock film simulations. Inspection of the official 1.50 firmware found that two further modes were already implemented:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Simulation</th><th>In official 1.50 firmware?</th><th>Visible on a stock X-M1?</th><th>What this report does</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PROVIA, Velvia, ASTIA, MONOCHROME, SEPIA</td><td>Yes</td><td>Yes</td><td>Nothing. They remain the five stock modes.</td></tr>
+        <tr><td><strong>PRO Neg. Std</strong></td><td><strong>Yes — complete mode data and processing path</strong></td><td><strong>No</strong></td><td>Exposed by RC0</td></tr>
+        <tr><td><strong>PRO Neg. Hi</strong></td><td><strong>Yes — complete mode data and processing path</strong></td><td><strong>No</strong></td><td>Exposed by RC0</td></tr>
+        <tr><td>Classic Chrome, Acros, Eterna, Classic Neg, Nostalgic Neg, Reala Ace, etc.</td><td>Not implemented in official X-M1 1.50</td><td>No</td><td>Out of scope. These are not an unlock.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In simple terms: the two PRO Neg. modes were already inside the camera's firmware, but the camera's visible menu list did not offer them. RC0 makes those existing entries selectable. It does not invent a new look or copy code from a newer camera.</p>
+  <p>Classic Chrome is not part of official X-M1 1.50. The Latent Image project has separate experimental Classic Chrome work, including a volatile RAM test and an unpublished flash candidate; none of that is RC0, and none of it is covered by these instructions.</p>
+</section>
+
+<section id="en-changes">
+  <h2>What RC0 changes — and what it does not</h2>
+  <div class="cols-2">
+    <div class="strip-item">
+      <h3>Changes</h3>
+      <ul>
+        <li>Adds <strong>PRO Neg. Std</strong> and <strong>PRO Neg. Hi</strong> to <code>SHOOTING MENU → FILM SIMULATION</code>.</li>
+        <li>Rebuilds the update file from the official X-M1 1.50 firmware, keeping the reported version at 1.50.</li>
+        <li>No image-processing routine is rewritten; the change is in menu and availability data.</li>
+      </ul>
+    </div>
+    <div class="strip-item">
+      <h3>Does not change</h3>
+      <ul>
+        <li>The <strong>Q menu</strong> film-simulation cell still offers only the stock five. This is expected, not a failed install.</li>
+        <li>The <strong>FILM 1–3</strong> custom-setting lists and the <strong>RAW CONVERSION</strong> film list do not show PRO Neg. This is also expected.</li>
+        <li>EXIF metadata handling is unchanged. Some viewers may therefore not label the two new modes correctly, or may show an older film-simulation name.</li>
+        <li>The stock image-processing code and the stock five modes are left in place.</li>
+        <li>It does not unlock newer simulations or other camera features.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <h3>Where the two modes appear on the camera</h3>
+    <p>Use a normal creative mode such as <code>P</code>, <code>A</code>, <code>S</code>, <code>M</code>, or <code>C</code>, then open <code>MENU/OK → SHOOTING MENU → FILM SIMULATION</code>. RC0 adds <strong>PRO Neg. Std</strong> and <strong>PRO Neg. Hi</strong> to that list. The Q menu cell and other film lists still show only the stock five.</p>
+  </div>
+</section>
+
+<section id="en-needs">
+  <h2>The tested route: what you need</h2>
+  <p>RC0 is the only published persistent extension from Latent Image that has been installed on a physical X-M1 at the time of writing. It is the route used for the test in this report. Treat it as the <strong>chosen experimental route</strong>, not as a risk-free procedure.</p>
+  <ul>
+    <li>An X-M1 already running official firmware <strong>1.50</strong>, and willingness to accept the risk of losing it.</li>
+    <li>A computer that can run the upstream Linux build tools. This run used <strong>WSL 2 with Ubuntu 24.04</strong>, Nix, and devenv on Windows. Allow several gigabytes of disk space; the first tool setup can take 15–45 minutes.</li>
+    <li>The official X-M1 1.50 firmware from <a href="https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-m1/" target="_blank" rel="noopener noreferrer">Fujifilm's download page</a>. Keep more than one private copy.</li>
+    <li>A genuine, fully charged battery, a stable surface, and an SD card that can be formatted in the camera.</li>
+    <li>An SD card reader. A Linux host with raw card access is needed only if you later decide to build a recovery card.</li>
+  </ul>
+  <p>No prebuilt modified firmware is published here. Build it yourself from the official firmware, and never upload the result or <code>private-data/</code>.</p>
+</section>
+
+<section id="en-build">
+  <h2>1. Build on the host — no camera connected</h2>
+  <p>Follow the upstream project's environment setup first so <code>git</code>, <code>devenv</code>, and <code>bazel</code> work. Build inside the Linux filesystem (for example, your WSL home folder), not on a mounted Windows drive.</p>
+  <pre class="cmd"><code>git clone https://github.com/skeet70/latent-image.git
+cd latent-image
+git checkout 3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100
+mkdir -p private-data
+# Put the official X-M1 1.50 download here as private-data/FWUP0002.DAT
+sha256sum private-data/FWUP0002.DAT</code></pre>
+  <p>The SHA-256 of the official firmware must be:</p>
+  <pre class="cmd"><code>43d67afa1a2bc9ae8481bc0acf02cb085ed0f515122dcbd26addcae102cd1490</code></pre>
+  <p>Then build RC0:</p>
+  <pre class="cmd"><code>devenv shell -- bazel run //extensions:build-extension -- \
+  extensions/rc0.json private-data/FWUP0002.DAT private-data/rc0-build
+sha256sum private-data/rc0-build/FWUP0002.DAT</code></pre>
+  <p>The build must print <code>PASS</code>, and the output SHA-256 must be:</p>
+  <pre class="cmd"><code>acb0fbbb9507421f48a6254920cafb5ce20e1fd6bf821bc80c912c1f99c29ca8</code></pre>
+  <h3>Build stop rules</h3>
+  <ul>
+    <li>The output directory <code>private-data/rc0-build</code> must not already exist. If a build fails, use a fresh directory name when trying again.</li>
+    <li>The build tool checks the base firmware, patch data, and result against pinned hashes. If any check fails or either hash differs, <strong>stop</strong>. Do not edit hashes, version numbers, or filenames to force acceptance.</li>
+    <li><code>private-data/</code> is ignored by git. It contains Fujifilm's proprietary firmware and must stay private.</li>
+  </ul>
+</section>
+
+<section id="en-card">
+  <h2>2. Prepare the SD card</h2>
+  <ol>
+    <li>Back up everything on the SD card. Format it in the camera (<code>SET-UP → FORMAT</code>) so it is in a known state.</li>
+    <li>Switch the camera off, remove the card, and use the computer's card reader.</li>
+    <li>Copy <strong>only</strong> the built <code>FWUP0002.DAT</code> to the card's root folder. Keep the exact filename. Remove any other files you added. An empty camera-created folder such as <code>DCIM</code> is normal.</li>
+    <li>Verify the file on the card before putting it back. On Linux:
+      <pre class="cmd"><code>sha256sum /path/to/card/FWUP0002.DAT</code></pre>
+      On Windows PowerShell (replace <code>E:</code> with the card's drive letter):
+      <pre class="cmd"><code>Get-FileHash E:\FWUP0002.DAT -Algorithm SHA256</code></pre>
+      The result must equal the RC0 hash above. If it does not, do not insert the card into the camera.
+    </li>
+    <li>Safely eject the card. Keep the verified official 1.50 file separately as a rollback copy.</li>
+  </ol>
+</section>
+
+<section id="en-install">
+  <h2>3. Install — and respect the stop points</h2>
+  <p>Before starting, confirm the camera is currently on official <strong>1.50</strong> by powering it on while holding <code>DISP/BACK</code> and reading the version screen. If it does not show 1.50, stop. Use a genuine fully charged battery, close the card and battery doors, disconnect USB and HDMI cables, and use a stable surface.</p>
+  <ol>
+    <li>With the camera off, insert the prepared card and close the card door.</li>
+    <li>Hold <code>DISP/BACK</code> and switch the camera on, keeping the button held until the firmware/version screen appears.</li>
+    <li>Check the screen. It should offer an update from <strong>1.50 to 1.50</strong> and name <strong>BODY</strong>. If it shows something else, reports an error, or refuses the update, <strong>switch off now</strong>. Nothing has been written at this point.</li>
+    <li>Select <strong>BODY</strong> and read and confirm each screen as directed.</li>
+    <li>The <strong>final confirmation that starts the write is the point of no return.</strong> Confirm it only if you accept the risk. From that moment, do not touch any button, open either door, remove the card or battery, or disconnect or switch off power. Even if the progress screen looks frozen or goes dark, wait for the camera's explicit completion message and instruction to switch off.</li>
+    <li>When the camera reports completion and asks you to switch off, switch it <strong>off</strong>.</li>
+    <li>Remove the SD card only while the camera is off. Start the camera normally, without holding any buttons.</li>
+  </ol>
+  <div class="callout miss">
+    <h3><span class="k">STOP RULES</span>Before and after the write starts</h3>
+    <ul>
+      <li>If anything looks wrong <strong>before</strong> the final confirmation, switch off and stop; the camera has not been written to.</li>
+      <li>The final confirmation is the point of no return. After it, do not touch buttons, open doors, remove the card or battery, or interrupt power for any reason.</li>
+      <li>If power is interrupted or an error appears <strong>after</strong> the write has started, do not improvise or retry repeatedly. Read <a href="#en-recovery">Risks, rollback, and recovery</a> first.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="en-check">
+  <h2>4. Check the result</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Check</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>Version screen (<code>DISP/BACK</code> at power-on)</td><td>Body firmware still reads 1.50</td></tr>
+        <tr><td><code>SHOOTING MENU → FILM SIMULATION</code></td><td>Seven entries: PROVIA, Velvia, ASTIA, B&amp;W, SEPIA, PRO Neg. Std, PRO Neg. Hi</td></tr>
+        <tr><td>Select each PRO Neg. mode</td><td>Each can be selected and used for a test shot</td></tr>
+        <tr><td>Power cycle</td><td>Switch off, wait a few seconds, switch on; both modes are still offered</td></tr>
+        <tr><td>Battery pull</td><td>Switch off, remove the battery for at least 30 seconds, reinsert, start; both modes are still offered</td></tr>
+        <tr><td>Stock modes</td><td>The original five remain selectable and take pictures</td></tr>
+        <tr><td>Normal operation</td><td>Menus, recording to the card, playback, and saving work as before</td></tr>
+        <tr><td>Q menu and other film lists</td><td>Still show the stock five only — expected, not a defect</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Use normal creative modes such as P, A, S, or M when checking. Some special modes, such as AUTO/SR AUTO, SP, or ADV, may grey out the film-simulation choice or limit settings such as ISO; that is camera-mode behaviour, not proof that the install failed.</p>
+</section>
+
+<section id="en-evidence">
+  <h2>5. What was actually observed</h2>
+  <p>On <strong>19 December 2026</strong>, the site owner installed the RC0 file on a physical X-M1 and reported the results below. The upstream project had also reported a successful physical-camera install on 9 October 2026; the test evidence on this page is the owner's report.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Test</th><th>Owner-reported result</th></tr></thead>
+      <tbody>
+        <tr><td>Body firmware version</td><td>1.50</td></tr>
+        <tr><td>Seven film modes in the shooting menu</td><td>Pass</td></tr>
+        <tr><td>Test shots with PRO Neg. Std and PRO Neg. Hi</td><td>Pass</td></tr>
+        <tr><td>Both new modes after a normal power cycle</td><td>Pass</td></tr>
+        <tr><td>Both new modes after removing the battery for 30 seconds</td><td>Pass</td></tr>
+        <tr><td>Original five modes still work</td><td>Pass</td></tr>
+        <tr><td>Playback, saving, and normal camera operation</td><td>Pass</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout cool">
+    <h3><span class="k">EVIDENCE · OWNER-REPORTED FUNCTIONAL CHECK</span>What this test does not show</h3>
+    <p>No photographs or screenshots are included on this page. No instrumented colour measurement, hardware memory readback, rollback attempt, or brick-recovery test was performed in this run. The upstream project has separate technical reports and earlier hardware observations; links are below.</p>
+  </div>
+</section>
+
+<section id="en-limits">
+  <h2>Limits and known surprises</h2>
+  <ul>
+    <li><strong>Q menu and other lists:</strong> only <code>SHOOTING MENU → FILM SIMULATION</code> is expanded. The Q menu cell, <code>FILM 1–3</code>, and RAW conversion still show the stock five.</li>
+    <li><strong>Special modes:</strong> scene and special modes may override or hide film simulations. Recipes and this unlock are normally tested in P, A, S, M, or C.</li>
+    <li><strong>EXIF and RAW software:</strong> the EXIF writer is unchanged, so computer software may not recognise the two new mode names.</li>
+    <li><strong>Persistence has a small theoretical caveat:</strong> the modes survived power cycles and battery removal in testing. Upstream analysis notes that no readback can prove every future firmware path will never overwrite the changed menu data. No such loss has been observed.</li>
+    <li><strong>No newer simulations:</strong> Classic Chrome, Acros, Eterna, Classic Neg, Nostalgic Neg, Reala Ace, and similar modes are not present in official 1.50 and are not unlocked here.</li>
+    <li><strong>No universal undo:</strong> installing modified firmware carries the same kind of flash-write risk as any unofficial firmware change. A full battery reduces one avoidable hazard; it does not make the operation safe.</li>
+  </ul>
+</section>
+
+<section id="en-recovery">
+  <h2>Risks, rollback, and recovery</h2>
+  <p>Understanding these situations before flashing is more important than trying to fix them afterward.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Situation</th><th>What it means</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>You stop before the final confirmation</td><td>The camera has only read the card; internal firmware has not been written</td><td>Switch off, remove the card, and stop. The stock camera should still start normally.</td></tr>
+        <tr><td>The write completes, the camera works, and you want stock firmware back</td><td>Recommended rollback is to reinstall the official 1.50 file through the same update screen</td><td>Verify the official file, prepare the card, hold <code>DISP/BACK</code>, check for 1.50 → 1.50 and BODY, and follow the same stop rules. <strong>This return-to-stock direction has not yet been tried on hardware by the project.</strong> It also carries flash risk.</td></tr>
+        <tr><td>The camera does not start after the update</td><td>The normal updater cannot run if the camera cannot boot. This is the serious brick case.</td><td>Stop retrying blindly. The upstream project has experimental recovery notes based on SD BOOT. Success is not guaranteed; see below.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>What you should know about recovery</h3>
+  <ul>
+    <li>An earlier narrow SD BOOT repair recovered one physically bricked X-M1, but the general restore-card route has only been tested in the project's host model and <strong>not demonstrated on a physical camera</strong>.</li>
+    <li>The SD BOOT button sequence is not a universal X-M1 recovery key. If the camera does not enter it, there is no known software fallback.</li>
+    <li>Recovery may not restore camera-specific calibration or settings, and it cannot repair hardware or damaged boot areas in every case. Fujifilm service may be required.</li>
+    <li>Never write raw firmware or extracted files directly to internal storage or to a card as a "recovery image". Follow the upstream recovery instructions exactly, or do not attempt recovery.</li>
+  </ul>
+  <div class="callout miss">
+    <h3><span class="k">NO GUARANTEED RECOVERY</span>Successful install ≠ safe procedure</h3>
+    <p>RC0 installs successfully on the tested camera, but <strong>no one can promise that every future attempt, every camera, or every interruption will be recoverable</strong>. If the camera is essential and cannot be replaced, do not flash it.</p>
+  </div>
+</section>
+
+<section id="en-refs">
+  <h2>References and credit</h2>
+  <h3>Official Fujifilm pages</h3>
+  <ul>
+    <li><a href="https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-m1/" target="_blank" rel="noopener noreferrer">Fujifilm X-M1 firmware download</a></li>
+    <li><a href="https://dl.fujifilm-x.com/support/manual/x/fujifilm_xm1_manual_en.pdf" target="_blank" rel="noopener noreferrer">FUJIFILM X-M1 Owner's Manual, BL03801-100</a></li>
+  </ul>
+  <h3>Latent Image — pinned commit</h3>
+  <p><code>3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100</code></p>
+  <div class="refs">
+    <a class="ref" href="https://github.com/skeet70/latent-image" target="_blank" rel="noopener noreferrer"><span>Repository</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/LICENSE" target="_blank" rel="noopener noreferrer"><span>License: AGPL-3.0-only</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/extensions/rc0.json" target="_blank" rel="noopener noreferrer"><span>RC0 extension manifest</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/reports/filmsim-patch-01.md" target="_blank" rel="noopener noreferrer"><span>RC0 technical report</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/reports/film-simulation.md" target="_blank" rel="noopener noreferrer"><span>Film-simulation and rendering report</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/extensions/README.md" target="_blank" rel="noopener noreferrer"><span>Extension format and build notes</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/reports/install-procedure.md" target="_blank" rel="noopener noreferrer"><span>Install procedure and interruption analysis</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/recovery/README.md" target="_blank" rel="noopener noreferrer"><span>Recovery kit notes</span><span class="go" aria-hidden="true">↗</span></a>
+  </div>
+  <div class="note">
+    <h3>Credit and licence</h3>
+    <p>This report is an independent summary written for <code>cam_receipt</code>. Latent Image is a separate project under AGPL-3.0-only; its code and documentation are linked, not copied here. Fujifilm and X-M1 are trademarks of their respective owners. This project is not affiliated with or endorsed by Fujifilm. No firmware binary, extracted firmware code, or patch bytes are hosted in this repository.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Independent project, not affiliated with or endorsed by Fujifilm. Fujifilm and X-M1 are trademarks of their respective owners. Site code is MIT licensed; Latent Image is AGPL-3.0-only and linked, not copied. Recipes are starting points, not guarantees.</p>
+  <div class="links">
+    <a href="../">Stock X-M1 guide</a>
+    <a href="../../">Catalogue</a>
+    <a href="../../ricoh_gx100/">Ricoh GX100</a>
+    <a href="#en-top">Back to top</a>
+  </div>
+</footer>
+
+</div>
+
+<div id="id-page" class="page" lang="id">
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../../">Katalog</a><span class="sep">/</span><a href="../">Fujifilm X-M1</a><span class="sep">/</span><span class="here">Firmware eksperimen</span>
+</nav>
+
+<nav class="toc" aria-label="Di halaman ini">
+  <a href="#id-risiko">Risiko</a>
+  <a href="#id-ringkasan">Ringkasan</a>
+  <a href="#id-temuan">Temuan</a>
+  <a href="#id-perubahan">Perubahan</a>
+  <a href="#id-kebutuhan">Perlu</a>
+  <a href="#id-build">1. Build</a>
+  <a href="#id-kartu">2. Kartu SD</a>
+  <a href="#id-pasang">3. Pasang</a>
+  <a href="#id-hasil">4. Periksa</a>
+  <a href="#id-bukti">5. Pengamatan</a>
+  <a href="#id-batas">Batas</a>
+  <a href="#id-pemulihan">Pemulihan</a>
+  <a href="#id-referensi">Referensi</a>
+</nav>
+
+<header class="hero">
+  <p class="eyebrow">Firmware eksperimen · firmware 1.50 · khusus RC0</p>
+  <h1>Dua mode film tersembunyi. <em>Satu eksperimen berisiko.</em></h1>
+  <p class="deck">Firmware resmi X-M1 1.50 sudah berisi PRO Neg. Std dan PRO Neg. Hi; build modifikasi berbasis data bernama RC0 menampilkannya. Pemeriksaan fungsional pemilik pada 19 Desember 2026 lulus, tetapi flashing bisa membuat kamera brick permanen dan pemulihan tidak dijamin. Ini bukan salah satu dari 16 resep stok X-M1.</p>
+  <div class="stats">
+    <div class="stat"><b>5 → 7</b><span>simulasi film di shooting menu</span></div>
+    <div class="stat"><b>1.50</b><span>versi firmware yang dilaporkan sebelum dan sesudah</span></div>
+    <div class="stat"><b>2</b><span>mode tersembunyi yang dibuka: PRO Neg. Std dan Hi</span></div>
+    <div class="stat"><b>0</b><span>jaminan pemulihan kalau flash gagal</span></div>
+  </div>
+</header>
+
+<div class="callout miss" id="id-risiko">
+  <h3><span class="k">PERINGATAN · BACA DULU</span>Firmware modifikasi eksperimental — bukan update resmi Fujifilm</h3>
+  <p><strong>Memasang firmware modifikasi sangat berisiko.</strong> Kamera bisa berhenti bekerja secara permanen ("brick"), garansi sebaiknya dianggap hangus, dan tidak ada pemulihan yang terjamin. Tidak ada cara memasangnya tanpa risiko.</p>
+  <ul>
+    <li><strong>Jangan coba</strong> kecuali Anda paham dan menerima bahwa kamera bisa hilang.</li>
+    <li><strong>Kalau hanya ingin setingan untuk X-M1 normal,</strong> gunakan <a href="../">panduan X-M1 stok</a> — semua 16 resep di sana ditulis untuk kamera stok dengan lima simulasi film bawaan.</li>
+    <li><strong>Tidak ada file firmware yang di-host di sini.</strong> Unduh firmware resmi dari Fujifilm dan bangun file modifikasinya sendiri. Simpan hasilnya secara privat.</li>
+  </ul>
+  <p><strong>Tanggal laporan:</strong> 22 Desember 2026 · <strong>Uji kamera:</strong> 19 Desember 2026, di Fujifilm X-M1 milik pemilik situs · <strong>Lingkup:</strong> khusus RC0 — menampilkan PRO Neg. Std dan PRO Neg. Hi di firmware 1.50.</p>
+</div>
+
+<section id="id-ringkasan">
+  <h2>Ringkasan singkat</h2>
+  <ul>
+    <li>X-M1 stok dengan firmware resmi 1.50 menampilkan <strong>lima</strong> simulasi film: PROVIA, Velvia, ASTIA, MONOCHROME, dan SEPIA.</li>
+    <li>Firmware sebenarnya sudah berisi dua mode lengkap lagi: <strong>PRO Neg. Std</strong> dan <strong>PRO Neg. Hi</strong>. Nama, label, data warna, dan tabel konversinya ada, tetapi daftar menu biasa tidak menampilkannya.</li>
+    <li>Ekstensi <strong>RC0</strong> yang dipublikasikan proyek independen Latent Image adalah perubahan data saja untuk menambahkan kedua mode itu ke <code>SHOOTING MENU → FILM SIMULATION</code>. Tidak ada kode pengolahan gambar baru.</li>
+    <li>Pada <strong>19 Desember 2026</strong>, pemilik situs memasang RC0 di X-M1 fisik dengan firmware resmi 1.50 dan melaporkan <strong>PASS</strong> secara fungsional. Proyek Latent Image juga sudah melaporkan pemasangan berhasil di kamera fisik pada 9 Oktober 2026.</li>
+    <li>Ini tetap eksperimen. RC0 adalah satu-satunya ekstensi permanen terbitan proyek itu yang dipakai dalam laporan ini, bukan jaminan umum bahwa flashing aman.</li>
+    <li>Tidak ada file firmware yang di-host di sini. Unduh firmware resmi dari Fujifilm dan bangun file modifikasinya sendiri. Simpan hasilnya secara privat.</li>
+  </ul>
+</section>
+
+<section id="id-temuan">
+  <h2>Apa yang ditemukan</h2>
+  <p>Manual Pemilik X-M1 (BL03801-100, hlm. 61) menjelaskan lima simulasi film stok. Pemeriksaan firmware resmi 1.50 menemukan dua mode tambahan yang sudah diimplementasikan:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Simulasi</th><th>Ada di firmware resmi 1.50?</th><th>Terlihat di X-M1 stok?</th><th>Yang dilakukan laporan ini</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PROVIA, Velvia, ASTIA, MONOCHROME, SEPIA</td><td>Ada</td><td>Ada</td><td>Tidak ada. Tetap menjadi lima mode stok.</td></tr>
+        <tr><td><strong>PRO Neg. Std</strong></td><td><strong>Ada — data mode dan jalur pengolahan lengkap</strong></td><td><strong>Tidak</strong></td><td>Ditampilkan oleh RC0</td></tr>
+        <tr><td><strong>PRO Neg. Hi</strong></td><td><strong>Ada — data mode dan jalur pengolahan lengkap</strong></td><td><strong>Tidak</strong></td><td>Ditampilkan oleh RC0</td></tr>
+        <tr><td>Classic Chrome, Acros, Eterna, Classic Neg, Nostalgic Neg, Reala Ace, dll.</td><td>Tidak diimplementasikan di firmware resmi X-M1 1.50</td><td>Tidak</td><td>Di luar lingkup. Bukan sesuatu yang bisa di-unlock.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Sederhananya: kedua mode PRO Neg. sudah ada di dalam firmware kamera, tetapi daftar menu yang terlihat tidak menawarkannya. RC0 membuat entri yang sudah ada itu bisa dipilih. RC0 tidak menciptakan tampilan baru dan tidak menyalin kode dari kamera yang lebih baru.</p>
+  <p>Classic Chrome bukan bagian dari firmware resmi X-M1 1.50. Proyek Latent Image punya riset Classic Chrome eksperimental terpisah, termasuk uji RAM yang hilang saat daya mati dan kandidat flash yang belum diterbitkan. Itu semua bukan RC0 dan tidak dibahas dalam petunjuk ini.</p>
+</section>
+
+<section id="id-perubahan">
+  <h2>Apa yang diubah RC0 — dan apa yang tidak</h2>
+  <div class="cols-2">
+    <div class="strip-item">
+      <h3>Yang diubah</h3>
+      <ul>
+        <li>Menambahkan <strong>PRO Neg. Std</strong> dan <strong>PRO Neg. Hi</strong> ke <code>SHOOTING MENU → FILM SIMULATION</code>.</li>
+        <li>Membangun ulang file update dari firmware resmi X-M1 1.50, dengan versi yang dilaporkan tetap 1.50.</li>
+        <li>Tidak ada rutin pengolahan gambar yang ditulis ulang; perubahannya ada pada data menu dan ketersediaan mode.</li>
+      </ul>
+    </div>
+    <div class="strip-item">
+      <h3>Yang tidak diubah</h3>
+      <ul>
+        <li>Sel film simulasi di <strong>Q menu</strong> tetap hanya menawarkan lima mode stok. Ini normal, bukan tanda pemasangan gagal.</li>
+        <li>Daftar mode di <strong>FILM 1–3</strong> dan <strong>RAW CONVERSION</strong> tidak menampilkan PRO Neg. Ini juga normal.</li>
+        <li>Penanganan metadata EXIF tidak berubah. Sebagian penampil foto mungkin tidak memberi nama yang benar untuk kedua mode baru, atau menampilkan nama simulasi film lama.</li>
+        <li>Kode pengolahan gambar stok dan lima mode stok tidak dimatikan.</li>
+        <li>Tidak membuka simulasi yang lebih baru atau fitur kamera lain.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <h3>Di mana kedua mode muncul di kamera</h3>
+    <p>Gunakan mode kreatif biasa seperti <code>P</code>, <code>A</code>, <code>S</code>, <code>M</code>, atau <code>C</code>, lalu buka <code>MENU/OK → SHOOTING MENU → FILM SIMULATION</code>. RC0 menambahkan <strong>PRO Neg. Std</strong> dan <strong>PRO Neg. Hi</strong> ke daftar itu. Sel Q menu dan daftar film lain tetap hanya menampilkan lima mode stok.</p>
+  </div>
+</section>
+
+<section id="id-kebutuhan">
+  <h2>Jalur yang diuji: yang dibutuhkan</h2>
+  <p>Pada saat laporan ini ditulis, RC0 adalah satu-satunya ekstensi permanen terbitan Latent Image yang sudah dipasang di X-M1 fisik. Jalur inilah yang dipakai untuk pengujian. Anggap ini sebagai <strong>jalur eksperimen yang dipilih</strong>, bukan prosedur tanpa risiko.</p>
+  <ul>
+    <li>X-M1 yang sudah memakai firmware resmi <strong>1.50</strong>, dan kesediaan menerima risiko kamera rusak.</li>
+    <li>Komputer yang bisa menjalankan alat build Linux dari proyek upstream. Proses ini memakai <strong>WSL 2 dengan Ubuntu 24.04</strong>, Nix, dan devenv di Windows. Sediakan ruang disk beberapa gigabyte; persiapan alat pertama kali bisa memakan 15–45 menit.</li>
+    <li>Firmware resmi X-M1 1.50 dari <a href="https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-m1/" target="_blank" rel="noopener noreferrer">halaman unduhan Fujifilm</a>. Simpan lebih dari satu salinan privat.</li>
+    <li>Baterai asli yang terisi penuh, permukaan stabil, dan kartu SD yang bisa diformat di kamera.</li>
+    <li>Pembaca kartu SD. Host Linux dengan akses kartu mentah hanya diperlukan kalau nanti Anda memutuskan membuat kartu pemulihan.</li>
+  </ul>
+  <p>Tidak ada firmware modifikasi siap pakai yang diterbitkan di sini. Bangun sendiri dari firmware resmi, dan jangan pernah mengunggah hasilnya atau folder <code>private-data/</code>.</p>
+</section>
+
+<section id="id-build">
+  <h2>1. Build di host — kamera tidak terhubung</h2>
+  <p>Ikuti persiapan lingkungan proyek upstream lebih dulu agar <code>git</code>, <code>devenv</code>, dan <code>bazel</code> berfungsi. Build di dalam filesystem Linux (misalnya folder home WSL), bukan di drive Windows yang di-mount.</p>
+  <pre class="cmd"><code>git clone https://github.com/skeet70/latent-image.git
+cd latent-image
+git checkout 3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100
+mkdir -p private-data
+# Letakkan unduhan resmi X-M1 1.50 di sini sebagai private-data/FWUP0002.DAT
+sha256sum private-data/FWUP0002.DAT</code></pre>
+  <p>SHA-256 firmware resmi harus sama dengan:</p>
+  <pre class="cmd"><code>43d67afa1a2bc9ae8481bc0acf02cb085ed0f515122dcbd26addcae102cd1490</code></pre>
+  <p>Lalu build RC0:</p>
+  <pre class="cmd"><code>devenv shell -- bazel run //extensions:build-extension -- \
+  extensions/rc0.json private-data/FWUP0002.DAT private-data/rc0-build
+sha256sum private-data/rc0-build/FWUP0002.DAT</code></pre>
+  <p>Build harus mencetak <code>PASS</code>, dan SHA-256 hasilnya harus sama dengan:</p>
+  <pre class="cmd"><code>acb0fbbb9507421f48a6254920cafb5ce20e1fd6bf821bc80c912c1f99c29ca8</code></pre>
+  <h3>Aturan berhenti saat build</h3>
+  <ul>
+    <li>Direktori hasil <code>private-data/rc0-build</code> tidak boleh sudah ada. Kalau build gagal, pakai nama direktori baru saat mencoba lagi.</li>
+    <li>Alat build memeriksa firmware dasar, data patch, dan hasil terhadap hash yang dipatok. Kalau ada pemeriksaan yang gagal atau hash berbeda, <strong>berhenti</strong>. Jangan mengubah hash, nomor versi, atau nama file untuk memaksa penerimaan.</li>
+    <li><code>private-data/</code> diabaikan oleh git. Isinya firmware berhak cipta Fujifilm dan harus tetap privat.</li>
+  </ul>
+</section>
+
+<section id="id-kartu">
+  <h2>2. Siapkan kartu SD</h2>
+  <ol>
+    <li>Cadangkan semua isi kartu SD. Format kartu di kamera (<code>SET-UP → FORMAT</code>) agar keadaannya jelas.</li>
+    <li>Matikan kamera, keluarkan kartu, lalu pasang kartu ke pembaca di komputer.</li>
+    <li>Salin <strong>hanya</strong> <code>FWUP0002.DAT</code> hasil build ke folder akar kartu. Jangan ubah nama file. Hapus file lain yang Anda tambahkan. Folder kosong buatan kamera seperti <code>DCIM</code> itu normal.</li>
+    <li>Periksa hash file di kartu sebelum kartu dikembalikan ke kamera. Di Linux:
+      <pre class="cmd"><code>sha256sum /path/to/card/FWUP0002.DAT</code></pre>
+      Di Windows PowerShell (ganti <code>E:</code> dengan huruf drive kartu):
+      <pre class="cmd"><code>Get-FileHash E:\FWUP0002.DAT -Algorithm SHA256</code></pre>
+      Hasilnya harus sama dengan hash RC0 di atas. Kalau berbeda, jangan masukkan kartu ke kamera.
+    </li>
+    <li>Keluarkan kartu dengan aman. Simpan file resmi 1.50 yang sudah diverifikasi secara terpisah sebagai salinan rollback.</li>
+  </ol>
+</section>
+
+<section id="id-pasang">
+  <h2>3. Pemasangan — dan patuhi titik berhenti</h2>
+  <p>Sebelum mulai, pastikan kamera memang memakai firmware resmi <strong>1.50</strong>: nyalakan sambil menahan <code>DISP/BACK</code>, lalu baca layar versi. Kalau bukan 1.50, berhenti. Gunakan baterai asli yang terisi penuh, tutup pintu kartu dan baterai, lepaskan kabel USB dan HDMI, dan letakkan kamera di permukaan stabil.</p>
+  <ol>
+    <li>Saat kamera mati, masukkan kartu yang sudah disiapkan dan tutup pintu kartu.</li>
+    <li>Tahan <code>DISP/BACK</code> dan nyalakan kamera; terus tahan tombol itu sampai layar firmware/versi muncul.</li>
+    <li>Periksa layar. Layar harus menawarkan update dari <strong>1.50 ke 1.50</strong> dan menyebut <strong>BODY</strong>. Kalau isinya berbeda, muncul pesan galat, atau update ditolak, <strong>matikan sekarang</strong>. Belum ada yang ditulis ke kamera pada tahap ini.</li>
+    <li>Pilih <strong>BODY</strong>, baca, lalu konfirmasi setiap layar sesuai petunjuk.</li>
+    <li><strong>Konfirmasi akhir yang memulai penulisan adalah titik tanpa jalan kembali.</strong> Konfirmasi hanya kalau Anda menerima risikonya. Mulai saat itu, jangan menyentuh tombol apa pun, membuka pintu kartu atau baterai, mencabut kartu atau baterai, atau melepas/mematikan daya. Walau layar progres terlihat diam atau gelap, tunggu pesan selesai yang jelas dan instruksi untuk mematikan kamera.</li>
+    <li>Saat kamera melaporkan selesai dan meminta Anda mematikannya, matikan kamera.</li>
+    <li>Keluarkan kartu SD hanya saat kamera mati. Nyalakan kamera seperti biasa tanpa menekan tombol apa pun.</li>
+  </ol>
+  <div class="callout miss">
+    <h3><span class="k">ATURAN BERHENTI</span>Sebelum dan sesudah penulisan dimulai</h3>
+    <ul>
+      <li>Kalau ada yang terlihat salah <strong>sebelum</strong> konfirmasi akhir, matikan kamera dan berhenti; kamera belum ditulis.</li>
+      <li>Konfirmasi akhir adalah titik tanpa jalan kembali. Setelah itu, jangan menyentuh tombol, membuka pintu, mencabut kartu atau baterai, atau memutus daya karena alasan apa pun.</li>
+      <li>Kalau daya terputus atau muncul galat <strong>setelah</strong> penulisan dimulai, jangan berimprovisasi atau mencoba ulang berulang kali. Baca <a href="#id-pemulihan">Risiko, rollback, dan pemulihan</a> lebih dulu.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="id-hasil">
+  <h2>4. Periksa hasil</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Pemeriksaan</th><th>Hasil yang diharapkan</th></tr></thead>
+      <tbody>
+        <tr><td>Layar versi (<code>DISP/BACK</code> saat menyala)</td><td>Firmware bodi tetap 1.50</td></tr>
+        <tr><td><code>SHOOTING MENU → FILM SIMULATION</code></td><td>Tujuh entri: PROVIA, Velvia, ASTIA, B&amp;W, SEPIA, PRO Neg. Std, PRO Neg. Hi</td></tr>
+        <tr><td>Pilih masing-masing mode PRO Neg.</td><td>Keduanya bisa dipilih dan dipakai untuk foto uji</td></tr>
+        <tr><td>Matikan lalu nyalakan</td><td>Matikan, tunggu beberapa detik, nyalakan; kedua mode masih tersedia</td></tr>
+        <tr><td>Lepas baterai</td><td>Matikan, lepas baterai minimal 30 detik, pasang lagi, nyalakan; kedua mode masih tersedia</td></tr>
+        <tr><td>Mode stok</td><td>Lima mode lama masih bisa dipilih dan memotret</td></tr>
+        <tr><td>Operasi normal</td><td>Menu, perekaman ke kartu, playback, dan penyimpanan bekerja seperti sebelumnya</td></tr>
+        <tr><td>Q menu dan daftar film lain</td><td>Tetap hanya menampilkan lima mode stok — normal, bukan cacat</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Gunakan mode kreatif biasa seperti P, A, S, atau M saat memeriksa. Sebagian mode khusus, misalnya AUTO/SR AUTO, SP, atau ADV, bisa mengabu-abukan pilihan simulasi film atau membatasi setelan seperti ISO; itu perilaku mode kamera, bukan bukti pemasangan gagal.</p>
+</section>
+
+<section id="id-bukti">
+  <h2>5. Yang benar-benar diamati</h2>
+  <p>Pada <strong>19 Desember 2026</strong>, pemilik situs memasang file RC0 di X-M1 fisik dan melaporkan hasil di bawah. Proyek upstream juga sudah melaporkan pemasangan berhasil di kamera fisik pada 9 Oktober 2026; bukti uji di halaman ini adalah laporan pemilik.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Uji</th><th>Hasil yang dilaporkan pemilik</th></tr></thead>
+      <tbody>
+        <tr><td>Versi firmware bodi</td><td>1.50</td></tr>
+        <tr><td>Tujuh mode film di shooting menu</td><td>Lulus</td></tr>
+        <tr><td>Foto uji dengan PRO Neg. Std dan PRO Neg. Hi</td><td>Lulus</td></tr>
+        <tr><td>Kedua mode baru setelah kamera dimatikan lalu dinyalakan</td><td>Lulus</td></tr>
+        <tr><td>Kedua mode baru setelah baterai dilepas 30 detik</td><td>Lulus</td></tr>
+        <tr><td>Lima mode asli masih bekerja</td><td>Lulus</td></tr>
+        <tr><td>Playback, penyimpanan, dan operasi kamera normal</td><td>Lulus</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout cool">
+    <h3><span class="k">BUKTI · PEMERIKSAAN FUNGSIONAL LAPORAN PEMILIK</span>Yang tidak ditunjukkan oleh uji ini</h3>
+    <p>Tidak ada foto atau tangkapan layar yang disertakan di halaman ini. Tidak ada pengukuran warna dengan alat, pembacaan memori perangkat keras, percobaan rollback, atau uji pemulihan brick pada proses ini. Proyek upstream punya laporan teknis dan pengamatan perangkat keras terpisah; tautannya ada di bawah.</p>
+  </div>
+</section>
+
+<section id="id-batas">
+  <h2>Batas dan hal yang perlu diketahui</h2>
+  <ul>
+    <li><strong>Q menu dan daftar lain:</strong> hanya <code>SHOOTING MENU → FILM SIMULATION</code> yang diperluas. Sel di Q menu, <code>FILM 1–3</code>, dan RAW conversion tetap menampilkan lima mode stok.</li>
+    <li><strong>Mode khusus:</strong> mode scene dan mode khusus lain bisa menimpa atau menyembunyikan simulasi film. Resep dan unlock ini lazimnya diuji di P, A, S, M, atau C.</li>
+    <li><strong>EXIF dan perangkat lunak RAW:</strong> penulis EXIF tidak diubah, jadi aplikasi komputer mungkin tidak mengenali nama kedua mode baru.</li>
+    <li><strong>Ada catatan teoretis kecil soal persistensi:</strong> mode tetap ada setelah kamera dimatikan-nyalakan dan baterai dilepas dalam pengujian. Analisis upstream mencatat bahwa pembacaan ulang tidak bisa membuktikan semua jalur firmware di masa depan tidak akan pernah menimpa data menu yang diubah. Sejauh ini hal itu belum pernah teramati.</li>
+    <li><strong>Tidak ada simulasi yang lebih baru:</strong> Classic Chrome, Acros, Eterna, Classic Neg, Nostalgic Neg, Reala Ace, dan sejenisnya tidak ada di firmware resmi 1.50 dan tidak di-unlock di sini.</li>
+    <li><strong>Tidak ada pembatalan universal:</strong> memasang firmware modifikasi membawa risiko penulisan flash seperti perubahan firmware tidak resmi lainnya. Baterai penuh mengurangi satu bahaya yang bisa dihindari; itu tidak membuat prosesnya aman.</li>
+  </ul>
+</section>
+
+<section id="id-pemulihan">
+  <h2>Risiko, rollback, dan pemulihan</h2>
+  <p>Memahami situasi ini sebelum flashing jauh lebih penting daripada mencoba memperbaikinya setelah terjadi masalah.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Situasi</th><th>Artinya</th><th>Yang harus dilakukan</th></tr></thead>
+      <tbody>
+        <tr><td>Anda berhenti sebelum konfirmasi akhir</td><td>Kamera baru membaca kartu; firmware internal belum ditulis</td><td>Matikan kamera, keluarkan kartu, dan berhenti. Kamera stok seharusnya tetap menyala normal.</td></tr>
+        <tr><td>Penulisan selesai, kamera bekerja, dan Anda ingin kembali ke firmware stok</td><td>Rollback yang disarankan adalah memasang lagi file resmi 1.50 lewat layar update yang sama</td><td>Verifikasi file resmi, siapkan kartu, tahan <code>DISP/BACK</code>, periksa 1.50 → 1.50 dan BODY, lalu ikuti aturan berhenti yang sama. <strong>Arah kembali ke stok ini belum pernah dicoba di perangkat keras oleh proyek.</strong> Proses ini juga berisiko saat menulis flash.</td></tr>
+        <tr><td>Kamera tidak menyala setelah update</td><td>Updater normal tidak bisa berjalan kalau kamera tidak bisa boot. Ini kasus brick yang serius.</td><td>Berhenti mencoba ulang secara buta. Proyek upstream punya catatan pemulihan eksperimental lewat SD BOOT. Keberhasilannya tidak dijamin; lihat di bawah.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Yang perlu diketahui tentang pemulihan</h3>
+  <ul>
+    <li>Sebuah perbaikan SD BOOT sempit pernah memulihkan satu X-M1 yang brick, tetapi jalur kartu restore umum baru diuji di model host proyek dan <strong>belum didemonstrasikan di kamera fisik</strong>.</li>
+    <li>Urutan tombol SD BOOT bukan kombinasi pemulihan universal untuk X-M1. Kalau kamera tidak mau masuk ke sana, tidak ada cara mundur lewat software yang diketahui.</li>
+    <li>Pemulihan mungkin tidak mengembalikan kalibrasi atau setelan khusus kamera, dan tidak selalu bisa memperbaiki hardware atau area boot yang rusak. Servis Fujifilm mungkin diperlukan.</li>
+    <li>Jangan pernah menulis firmware mentah atau file hasil ekstraksi langsung ke penyimpanan internal atau ke kartu sebagai "gambar pemulihan". Ikuti petunjuk pemulihan upstream persis, atau jangan mencoba pemulihan sama sekali.</li>
+  </ul>
+  <div class="callout miss">
+    <h3><span class="k">TIDAK ADA JAMINAN PEMULIHAN</span>Pemasangan berhasil ≠ prosedur aman</h3>
+    <p>RC0 berhasil dipasang di kamera yang diuji, tetapi <strong>tidak ada yang bisa menjamin setiap percobaan, setiap kamera, atau setiap gangguan di masa depan bisa dipulihkan</strong>. Kalau kamera ini penting dan tidak bisa diganti, jangan flash.</p>
+  </div>
+</section>
+
+<section id="id-referensi">
+  <h2>Referensi dan kredit</h2>
+  <h3>Halaman resmi Fujifilm</h3>
+  <ul>
+    <li><a href="https://www.fujifilm-x.com/global/support/download/firmware/cameras/x-m1/" target="_blank" rel="noopener noreferrer">Unduhan firmware Fujifilm X-M1</a></li>
+    <li><a href="https://dl.fujifilm-x.com/support/manual/x/fujifilm_xm1_manual_en.pdf" target="_blank" rel="noopener noreferrer">Manual Pemilik FUJIFILM X-M1, BL03801-100</a></li>
+  </ul>
+  <h3>Latent Image — commit yang dipatok</h3>
+  <p><code>3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100</code></p>
+  <div class="refs">
+    <a class="ref" href="https://github.com/skeet70/latent-image" target="_blank" rel="noopener noreferrer"><span>Repositori</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/LICENSE" target="_blank" rel="noopener noreferrer"><span>Lisensi: AGPL-3.0-only</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/extensions/rc0.json" target="_blank" rel="noopener noreferrer"><span>Manifest ekstensi RC0</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/reports/filmsim-patch-01.md" target="_blank" rel="noopener noreferrer"><span>Laporan teknis RC0</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/reports/film-simulation.md" target="_blank" rel="noopener noreferrer"><span>Laporan simulasi film dan rendering</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/extensions/README.md" target="_blank" rel="noopener noreferrer"><span>Catatan format dan build ekstensi</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/reports/install-procedure.md" target="_blank" rel="noopener noreferrer"><span>Prosedur pemasangan dan analisis gangguan</span><span class="go" aria-hidden="true">↗</span></a>
+    <a class="ref" href="https://github.com/skeet70/latent-image/blob/3662c2f5ab0c33e45fd68eff8e4dcfbf82d33100/recovery/README.md" target="_blank" rel="noopener noreferrer"><span>Catatan kit pemulihan</span><span class="go" aria-hidden="true">↗</span></a>
+  </div>
+  <div class="note">
+    <h3>Kredit dan lisensi</h3>
+    <p>Laporan ini adalah ringkasan independen yang ditulis untuk <code>cam_receipt</code>. Latent Image adalah proyek terpisah dengan lisensi AGPL-3.0-only; kode dan dokumentasinya ditautkan, bukan disalin ke sini. Fujifilm dan X-M1 adalah merek dagang pemiliknya masing-masing. Proyek ini tidak berafiliasi dengan atau didukung oleh Fujifilm. Tidak ada biner firmware, kode firmware hasil ekstraksi, atau byte patch yang di-host di repositori ini.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Proyek independen, tidak berafiliasi dengan atau didukung Fujifilm. Fujifilm dan X-M1 adalah merek dagang pemiliknya masing-masing. Kode situs berlisensi MIT; Latent Image berlisensi AGPL-3.0-only dan ditautkan, bukan disalin. Resep adalah titik awal, bukan jaminan.</p>
+  <div class="links">
+    <a href="../">Panduan X-M1 stok</a>
+    <a href="../../">Katalog</a>
+    <a href="../../ricoh_gx100/">Ricoh GX100</a>
+    <a href="#id-top">Ke atas</a>
+  </div>
+</footer>
+
+</div>
+
+</body>
+</html>
