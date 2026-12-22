@@ -36,7 +36,7 @@ Saat ini ada dua kamera dan **28 resep** yang seluruhnya bisa dimasukkan ke kame
 | Kamera | Sensor | Karakter warna | Resep |
 |---|---|---|---|
 | Ricoh Caplio GX100 (2007) | 10 MP CCD 1/1.75" | Profil `IMG SET`, 2 slot | 12 |
-| Fujifilm X-M1 (2013) | 16,3 MP APS-C X-Trans CMOS I | 5 simulasi film bawaan | 16 |
+| Fujifilm X-M1 (2013) | 16,3 MP APS-C X-Trans CMOS I | 5 simulasi film bawaan (stok) | 16 |
 
 ### Tujuan project
 
@@ -117,6 +117,7 @@ Panduan langkah demi langkah, checklist, dan cara rollback ada di **[docs/CARA_U
 | [docs/CARA_UPDATE.md](docs/CARA_UPDATE.md) | Cara memperbarui resep, menambah kamera, menguji, publish, dan troubleshooting |
 | [docs/TEMPLATE_README_KAMERA.md](docs/TEMPLATE_README_KAMERA.md) | Template README siap salin untuk kamera baru |
 | [docs/PROJECT_CONTINUITY.md](docs/PROJECT_CONTINUITY.md) | Status project, keputusan yang harus dijaga, dan langkah berikutnya |
+| [docs/XM1_FILMSIM_UNLOCK.md](docs/XM1_FILMSIM_UNLOCK.md) | Laporan riset eksperimental: unlock PRO Neg. Std/Hi dengan firmware 1.50 yang dimodifikasi — bukan resep kamera standar |
 | [ricoh_gx100/README.md](ricoh_gx100/README.md) | Dokumentasi lengkap resep & manual Ricoh Caplio GX100 |
 | [fujifilm_xm1/README.md](fujifilm_xm1/README.md) | Dokumentasi lengkap resep & manual Fujifilm X-M1 |
 
@@ -126,7 +127,7 @@ Panduan langkah demi langkah, checklist, dan cara rollback ada di **[docs/CARA_U
 - **Nilai eksplisit.** Tulis `F5.6`, `ISO 400`, `EV -0.3` — bukan "gunakan aperture sedang".
 - **Terverifikasi.** Sebelum sebuah resep dipublikasikan, setiap nama menu, rentang nilai, dan batas ISO dicocokkan dengan kamera/manualnya. Kalau tidak bisa diverifikasi, tulis sebagai estimasi.
 - **Jujur pada gambar.** Foto atau render yang merupakan ilustrasi diberi keterangan "ilustrasi", bukan diklaim sebagai hasil kamera.
-- **Jujur soal white balance.** Kamera yang tidak punya entri Kelvin atau grid shift ditulis apa adanya; angka Kelvin hanya tampil sebagai pendekatan berlabel. X-M1 hanya punya 5 simulasi film bawaan; GX100 hanya punya 6 opsi WB + sekali-tekan M.
+- **Jujur soal white balance.** Kamera yang tidak punya entri Kelvin atau grid shift ditulis apa adanya; angka Kelvin hanya tampil sebagai pendekatan berlabel. X-M1 stok hanya punya 5 simulasi film bawaan; GX100 hanya punya 6 opsi WB + sekali-tekan M.
 - **Dua bahasa, satu isi.** Perubahan di versi ID wajib diikuti versi EN, dan sebaliknya.
 - **Tanpa JavaScript.** Bahasa, navigasi, checklist, lookup, kuis, dan tautan bagian bekerja dengan CSS dan anchor biasa; panduan tetap ringan, aman, dan bisa dibuka offline.
 - **Gambar relatif + lazy-load.** Hindari base64 di dalam HTML agar halaman cepat dibuka.
@@ -138,6 +139,7 @@ Panduan langkah demi langkah, checklist, dan cara rollback ada di **[docs/CARA_U
 - Nama produk, merek, dan kutipan manual adalah milik pemegang hak masing-masing.
 - Resep bersifat **titik awal**; kondisi cahaya, lensa, dan selera tetap menentukan hasil akhir.
 - Gambar ilustrasi di repository ini digunakan untuk memperjelas karakter visual, bukan reproduksi foto resmi pabrikan.
+- Laporan unlock simulasi film X-M1 membahas firmware modifikasi eksperimental. Itu **bukan** resep kamera standar; 28 resep di situs ini tetap bisa dimasukkan ke kamera stok.
 
 ---
 
@@ -157,7 +159,7 @@ There are currently two cameras and **28 recipes**, all enterable on a stock cam
 | Camera | Sensor | Colour system | Recipes |
 |---|---|---|---|
 | Ricoh Caplio GX100 (2007) | 10 MP CCD, 1/1.75" | `IMG SET` profiles, 2 slots | 12 |
-| Fujifilm X-M1 (2013) | 16.3 MP APS-C X-Trans CMOS I | 5 built-in film simulations | 16 |
+| Fujifilm X-M1 (2013) | 16.3 MP APS-C X-Trans CMOS I | 5 built-in film simulations (stock) | 16 |
 
 ### Project goals
 
@@ -238,6 +240,7 @@ The full step-by-step guide, checklist, and rollback instructions live in **[doc
 | [docs/CARA_UPDATE.md](docs/CARA_UPDATE.md) | How to update recipes, add a camera, test, publish, and troubleshoot |
 | [docs/TEMPLATE_README_KAMERA.md](docs/TEMPLATE_README_KAMERA.md) | Copy-ready README template for a new camera |
 | [docs/PROJECT_CONTINUITY.md](docs/PROJECT_CONTINUITY.md) | Project status, invariants, and next steps |
+| [docs/XM1_FILMSIM_UNLOCK.md](docs/XM1_FILMSIM_UNLOCK.md) | Experimental research report: PRO Neg. Std/Hi unlock with modified 1.50 firmware — not a stock-camera recipe |
 | [ricoh_gx100/README.md](ricoh_gx100/README.md) | Full recipe & manual documentation for the Ricoh Caplio GX100 |
 | [fujifilm_xm1/README.md](fujifilm_xm1/README.md) | Full recipe & manual documentation for the Fujifilm X-M1 |
 
@@ -247,7 +250,7 @@ The full step-by-step guide, checklist, and rollback instructions live in **[doc
 - **Use explicit values.** Write `F5.6`, `ISO 400`, `EV -0.3` — not "use a medium aperture".
 - **Verify before publishing.** Every menu name, value range, and ISO limit is checked against the camera or its manual. If it cannot be verified, it is labelled as an estimate.
 - **Be honest about images.** Photos or renders that are illustrations are captioned as such, never presented as camera output.
-- **Be honest about white balance.** Cameras without Kelvin entry or a shift grid are described as they are; Kelvin figures appear only as labelled approximations. The X-M1 has only 5 built-in film simulations; the GX100 has only 6 WB options plus one-push M.
+- **Be honest about white balance.** Cameras without Kelvin entry or a shift grid are described as they are; Kelvin figures appear only as labelled approximations. The stock X-M1 has only 5 built-in film simulations; the GX100 has only 6 WB options plus one-push M.
 - **Two languages, one content.** Every Indonesian change must be mirrored in English, and vice versa.
 - **No JavaScript.** Language switching, navigation, checklists, lookups, the quiz, and section links work with plain CSS and anchors; the guides stay light, safe, and usable offline.
 - **Relative, lazy-loaded images.** Avoid base64 inside HTML so pages load quickly.
@@ -259,6 +262,7 @@ The full step-by-step guide, checklist, and rollback instructions live in **[doc
 - Product names, trademarks, and manual quotations belong to their respective owners.
 - Recipes are **starting points**; lighting, lens sample variation, and personal taste still shape the final image.
 - Illustrative images are used to demonstrate visual character, not to reproduce official manufacturer photography.
+- The X-M1 film-simulation unlock report covers experimental modified firmware. It is **not** a stock-camera recipe; all 28 recipes on this site remain usable on stock cameras.
 
 ---
 

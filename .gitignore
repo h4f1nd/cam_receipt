@@ -19,3 +19,9 @@ node_modules/
 # Local environment
 .env
 .env.*
+
+# Firmware files and private camera data (never commit)
+private-data/
+*.DAT
+*.dat
+*.img

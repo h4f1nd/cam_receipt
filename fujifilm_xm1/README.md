@@ -14,6 +14,12 @@
 **Panduan interaktif / Interactive guide:** <https://h4f1nd.github.io/cam_receipt/fujifilm_xm1/>  
 **File sumber / Source file:** [`index.html`](index.html) · **Gambar / Images:** `images/`
 
+> **Catatan firmware modifikasi / Modified-firmware note**
+>
+> **ID:** Semua 16 resep dan panduan ini untuk X-M1 **stok** dengan lima simulasi film bawaan. Ada laporan riset terpisah tentang firmware 1.50 yang dimodifikasi secara eksperimental untuk menampilkan PRO Neg. Std dan PRO Neg. Hi. Itu **bukan** bagian dari resep ini dan berisiko merusak kamera. Baca [laporan terpisah](../docs/XM1_FILMSIM_UNLOCK.md).
+>
+> **EN:** All 16 recipes and this guide are for a **stock** X-M1 with five built-in film simulations. A separate research report covers experimentally modified 1.50 firmware that exposes PRO Neg. Std and PRO Neg. Hi. It is **not** part of these recipes and carries a risk of permanently damaging the camera. Read the [separate report](../docs/XM1_FILMSIM_UNLOCK.md).
+
 ---
 
 ## Daftar Isi / Contents
@@ -43,7 +49,7 @@
 **Yang membedakan X-M1 / What makes the X-M1 special:**
 
 - Sensor APS-C 16,3 MP X-Trans CMOS I tanpa filter anti-alias / 16.3 MP APS-C X-Trans CMOS I with no optical low-pass filter.
-- Lima simulasi film bawaan: PROVIA/STANDARD, Velvia/VIVID, ASTIA/SOFT, MONOCHROME, SEPIA / Five built-in film simulations.
+- Lima simulasi film bawaan (stok): PROVIA/STANDARD, Velvia/VIVID, ASTIA/SOFT, MONOCHROME, SEPIA / Five built-in film simulations (stock).
 - Layar 3 inci 920 ribu titik yang bisa dilipat, tanpa viewfinder / Tilting 3-inch 920k-dot screen, no viewfinder.
 - Dial mode 12 posisi, dua command dial, dan mode C untuk menyimpan satu set kustom / 12-position mode dial, two command dials, and C mode for one custom set.
 - Wi-Fi bawaan, geotagging, dan PC AutoSave (aplikasi lama) / Built-in Wi-Fi, geotagging, and PC AutoSave (legacy app).
@@ -76,23 +82,23 @@
 
 **ID:** X-M1 adalah kamera 2013. Resep di halaman ini tidak pernah meminta fitur yang tidak ada:
 
-- **Tidak ada** Classic Chrome, Pro Neg, Acros, Eterna, Grain Effect, Clarity, atau filter B&W (kuning/merah/hijau). Itu fitur sensor generasi berikutnya. Simulasi yang tersedia hanya PROVIA, VELVIA, ASTIA, MONOCHROME, dan SEPIA.
+- **Di kamera stok tidak ada** Classic Chrome, Pro Neg, Acros, Eterna, Grain Effect, Clarity, atau filter B&W (kuning/merah/hijau). Itu fitur sensor generasi berikutnya. Simulasi yang tersedia di kamera stok hanya PROVIA, VELVIA, ASTIA, MONOCHROME, dan SEPIA.
 - **Tidak ada entri Kelvin atau slider suhu warna.** WB adalah daftar 8 preset (AUTO, CUSTOM, FINE, SHADE, FL-1, FL-2, FL-3, INCANDESCENT) dengan kotak fine-tune R/B; fine-tune dibuka lewat selector kanan (►) → pilih preset → `MENU/OK`, dan shift disimpan per preset.
 - **Tidak ada viewfinder.** Layar lipat adalah satu-satunya pembidik.
 - **DR terikat ISO.** DR200% butuh ISO ≥400; DR400% butuh ISO ≥800. Di bawah itu kamera tetap DR100%.
 - **ISO ekstensi hanya JPEG.** L(100), H(12800), dan H(25600) kembali ke 200/6400 saat memilih RAW.
 - **Mode scene menimpa simulasi film.** Resep hanya berlaku di P, A, S, M, dan C.
-- **Firmware 1.50 bukan pintu masuk resep.** Itu update terakhir (2017) untuk kompatibilitas lensa dan akurasi AF, bukan simulasi baru.
+- **Firmware 1.50 bukan pintu masuk resep.** Itu update terakhir (2017) untuk kompatibilitas lensa dan akurasi AF, bukan simulasi baru. Laporan firmware modifikasi eksperimental untuk PRO Neg. Std/Hi dibahas terpisah dan bukan bagian panduan ini.
 
 **EN:** The X-M1 is a 2013 camera. No recipe here asks for a feature it does not have:
 
-- **No** Classic Chrome, Pro Neg, Acros, Eterna, Grain Effect, Clarity, or B&W filters (yellow/red/green). Those belong to later sensors. The only simulations available are PROVIA, VELVIA, ASTIA, MONOCHROME, and SEPIA.
+- **A stock camera has no** Classic Chrome, Pro Neg, Acros, Eterna, Grain Effect, Clarity, or B&W filters (yellow/red/green). Those belong to later sensors. The only simulations available on a stock X-M1 are PROVIA, VELVIA, ASTIA, MONOCHROME, and SEPIA.
 - **No Kelvin entry and no colour-temperature slider.** WB is a list of 8 presets (AUTO, CUSTOM, FINE, SHADE, FL-1, FL-2, FL-3, INCANDESCENT) with an R/B fine-tune box; fine-tune opens via the selector right (►) → pick a preset → `MENU/OK`, and the shift is stored per preset.
 - **No viewfinder.** The tilting screen is the only finder.
 - **DR is tied to ISO.** DR200% needs ISO ≥400; DR400% needs ISO ≥800. Below that the camera stays at DR100%.
 - **Extended ISO is JPEG-only.** L(100), H(12800) and H(25600) reset to 200/6400 when RAW is selected.
 - **Scene modes override the film simulation.** Recipes only apply in P, A, S, M and C.
-- **Firmware 1.50 is not a recipe unlock.** It is the last update (2017) for lens compatibility and AF accuracy, not new simulations.
+- **Firmware 1.50 is not a recipe unlock.** It is the last update (2017) for lens compatibility and AF accuracy, not new simulations. The separate report about experimentally modified firmware for PRO Neg. Std/Hi is not part of this guide.
 
 ---
 

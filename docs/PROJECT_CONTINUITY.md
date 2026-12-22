@@ -1,7 +1,7 @@
 # 🧭 Project continuity — cam_receipt
 
-Dokumen status untuk sesi berikutnya. Terakhir diperbarui: **18 Desember 2026**.
-Status document for the next session. Last updated: **18 December 2026**.
+Dokumen status untuk sesi berikutnya. Terakhir diperbarui: **22 Desember 2026**.
+Status document for the next session. Last updated: **22 December 2026**.
 
 - **Repo:** <https://github.com/h4f1nd/cam_receipt>
 - **Situs:** <https://h4f1nd.github.io/cam_receipt/>
@@ -16,6 +16,9 @@ Status document for the next session. Last updated: **18 December 2026**.
 `cam_receipt` is a zero-JS bilingual (ID/EN) camera recipe book. Each camera has one folder with a self-contained HTML guide, a recipe README, and images. The root page is a catalogue that ties them together.
 
 **Visi / Vision:** nilai setingan yang benar-benar bisa dimasukkan ke kamera standar, ditulis eksplisit, dengan rujukan halaman manual resmi — bukan teori atau fitur yang tidak ada.
+
+**Pengecualian berlabel / Labelled exception:** [`XM1_FILMSIM_UNLOCK.md`](XM1_FILMSIM_UNLOCK.md) adalah laporan riset firmware modifikasi eksperimental untuk X-M1. Itu **bukan** resep dan tidak mengubah janji bahwa 28 resep di situs ini bisa dimasukkan ke kamera stok.
+[`XM1_FILMSIM_UNLOCK.md`](XM1_FILMSIM_UNLOCK.md) is an experimental modified-firmware research report for the X-M1. It is **not** a recipe and does not change the promise that the site's 28 recipes work on stock cameras.
 
 **Gaya visual / Visual style:** stiker/scrapbook — kertas krem berbintik, kartu bergaris tebal dengan bayangan keras, chip dan stempel. Semua halaman memakai satu lembar gaya bersama `styles.css`.
 
@@ -49,8 +52,8 @@ cam_receipt/
 1. **Nol JavaScript** — jangan menambah script, framework, atau build tool. Widget hanya checkbox/radio + `:has()`.
 2. **Hash-prefix bahasa** (`id-`/`en-`) — jangan kembali ke `:target` tunggal atau tombol form.
 3. **Satu sistem desain stiker/scrapbook** — token warna di `styles.css`: latar `#F6ECE0` + dua lapis titik radial 28 px; kartu `#FBF6EF`; `--mid #ECDAC4`, `--brown #DFC3A3`, `--brown-2 #EAD7C0`, `--deep #B89470`; tinta `#1F1B18` / `#5B4F45`; merah `#D13B32` / `#A82A23` / `#FDE8E6`; mustard `#E5B25D`; sage `#5C8A6D`; mint `#E3EFE7`; kertas catatan `#FDF4DF`. Border 2,5 px / 2 px, bayangan keras, radius `1.5rem` / `1rem`. Display **Fredoka**, body **Nunito**, mono font sistem. Jangan kembalikan palet gelap atau font lama (Instrument Serif / Plus Jakarta Sans / Google Sans Code).
-4. **X-M1 hanya punya 5 simulasi film:** PROVIA, VELVIA, ASTIA, MONOCHROME, SEPIA. Look Leica, Ricoh GR, dan Classic Chrome adalah **tiruan** dan harus diberi label.
-5. **X-M1 tidak punya entri Kelvin** atau slider suhu warna. WB = 8 preset (AUTO, CUSTOM, FINE, SHADE, FL-1, FL-2, FL-3, INCANDESCENT); fine-tune R/B dibuka lewat selector kanan (►) → pilih preset → `MENU/OK`; shift disimpan per preset. Tidak ada Classic Chrome/Pro Neg/Acros/Eterna/Grain/Clarity/filter B&W di kamera.
+4. **X-M1 stok hanya punya 5 simulasi film:** PROVIA, VELVIA, ASTIA, MONOCHROME, SEPIA. Look Leica, Ricoh GR, dan Classic Chrome adalah **tiruan** dan harus diberi label. Laporan eksperimental [`XM1_FILMSIM_UNLOCK.md`](XM1_FILMSIM_UNLOCK.md) mendokumentasikan dua mode tersembunyi (PRO Neg. Std/Hi) di luar panduan stok; jangan menghitungnya sebagai resep atau fitur kamera stok.
+5. **X-M1 tidak punya entri Kelvin** atau slider suhu warna. WB = 8 preset (AUTO, CUSTOM, FINE, SHADE, FL-1, FL-2, FL-3, INCANDESCENT); fine-tune R/B dibuka lewat selector kanan (►) → pilih preset → `MENU/OK`; shift disimpan per preset. Di kamera stok tidak ada Classic Chrome/Pro Neg/Acros/Eterna/Grain/Clarity/filter B&W; PRO Neg. hanya dibahas di laporan firmware eksperimental.
 6. **GX100 tidak punya entri Kelvin, slider Kelvin, atau kotak shift R/B.** WB = AUTO, OUTDOORS, CLOUDY, INCANDESCENT LAMP, FLUORESCENT LAMP, MANUAL SETTINGS (M) sekali-tekan. Angka Kelvin di panduan adalah pendekatan fotografis, bukan angka manual.
 7. **X-M1 DR–ISO:** DR200% wajib ISO ≥ 400; DR400% wajib ISO ≥ 800. Nilai tone/color/sharp/NR selalu `−2 … +2`.
 8. **Jumlah resep:** GX100 12 resep (tabel), X-M1 16 resep (kartu); katalog menyebut 28 resep dan 12/16 per kamera.
@@ -71,7 +74,8 @@ cam_receipt/
 | Panduan Fujifilm X-M1 (ID/EN) | ✅ 16 resep (checklist + catatan), WB & Kelvin (8 preset + lookup 8 band), peta 16 titik, tabel 8 preset, perbandingan simulasi + filter, callout BKT/RAW, 7 referensi, kuis, 6 genre, ringkasan manual |
 | Katalog halaman depan | ✅ desain baru, 28 resep, X-M1 16, indeks lengkap 01–16 / 01–12 |
 | Halaman 404 | ✅ `body.err`, kartu stiker, tombol `.btn` / `.btn.primary` |
-| Dokumentasi | ✅ README root, README kedua kamera, CARA_UPDATE, template, dokumen ini |
+| Dokumentasi | ✅ README root, README kedua kamera, CARA_UPDATE, template, laporan unlock, dokumen ini |
+| Laporan unlock X-M1 (ID/EN) | ✅ [`XM1_FILMSIM_UNLOCK.md`](XM1_FILMSIM_UNLOCK.md) — riset firmware eksperimental, build/install, hasil pemilik 19 Des 2026, risiko & pemulihan; bukan resep stok |
 | Verifikasi | ✅ `validate_site.py`: 0 script, 0 data-URI, 0 path lokal, 0 ID ganda, 0 anchor rusak; widget diuji CDP (checklist, lookup, filter, kuis) di 1440 px dan 390 px |
 | Deep link | ✅ mendarat tepat di `--anchor: 94px` (muat dingin via HTTP), tanpa overflow horizontal di 390 px |
 
@@ -125,7 +129,7 @@ Checklist minimum: dua bahasa tampil, anchor pindah bahasa, gambar dan font loka
 
 **Fujifilm X-M1**
 
-- 5 simulasi film bawaan: PROVIA, VELVIA, ASTIA, MONOCHROME, SEPIA. Tanpa Classic Chrome, Pro Neg, Acros, Eterna, Grain Effect, Clarity, atau filter B&W.
+- Kamera **stok**: 5 simulasi film bawaan — PROVIA, VELVIA, ASTIA, MONOCHROME, SEPIA. Tanpa Classic Chrome, Acros, Eterna, Grain Effect, Clarity, atau filter B&W. PRO Neg. Std/Hi adalah dua mode tersembunyi di firmware 1.50 yang dibahas di [laporan modifikasi eksperimental](XM1_FILMSIM_UNLOCK.md), bukan fitur kamera stok.
 - WB: 8 preset (AUTO, CUSTOM, FINE, SHADE, FL-1, FL-2, FL-3, INCANDESCENT), tanpa entri Kelvin. Fine-tune R/B per preset lewat selector kanan (►); shift disimpan per preset.
 - Dial mode **12 posisi**; tanpa viewfinder; layar lipat 3".
 - RAW conversion ada di **playback** (`MENU/OK → RAW CONVERSION`), bukan menu shooting.
@@ -152,4 +156,5 @@ Checklist minimum: dua bahasa tampil, anchor pindah bahasa, gambar dan font loka
 - Jangan mengubah arah desain: kertas krem `#F6ECE0`, kartu `#FBF6EF`, aksen merah `#D13B32` dan mustard `#E5B25D`, display **Fredoka**, body **Nunito**, border tebal + bayangan keras.
 - Jangan menambah dependensi, script, atau proses build. Widget baru harus CSS-only (radio/checkbox + `:has()`) dan punya padanan `id-`/`en-`.
 - Setiap perubahan konten wajib muncul di versi ID dan EN.
+- [`XM1_FILMSIM_UNLOCK.md`](XM1_FILMSIM_UNLOCK.md) adalah laporan firmware eksperimental, bukan resep stok. Jangan menambahkan file firmware, byte patch, alamat internal, data kalibrasi, atau log mentah ke repo; setiap hasil uji baru harus diberi tanggal dan label tingkat bukti yang jelas.
 - Setelah perubahan: uji lokal (termasuk 390 px dan anchor muat dingin), commit dengan pesan jelas, push `main`, lalu cek situs live dengan hard refresh.
